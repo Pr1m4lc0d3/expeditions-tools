@@ -15,12 +15,12 @@ Not affiliated with or endorsed by Saber Interactive.
 |---|---|
 | `add_ds_nutz.py` | Measures the truck's rear hitch, saves a picture of it, then gives the truck an empty D's Nutz hitch slot and the eight pairs that fit it |
 | `test_ds_nutz.py` | Checks that need no game: `python -m pytest test_ds_nutz.py` |
-| `build_exe.py` | Builds **D's Nutz for Truck Mods.exe** from this folder |
+| `build_exe.py` | Builds **DsNutz-for-Truck-Mods.exe** from this folder |
 
 It is an ordinary command-line program. It does not use AI or the internet. It needs no Blender
 and no editor: the meshes and textures come ready-made from the D's Nutz you installed.
 
-**No Python?** Download **D's Nutz for Truck Mods.exe** from this repository's
+**No Python?** Download **DsNutz-for-Truck-Mods.exe** from this repository's
 [Releases](https://github.com/Pr1m4lc0d3/expeditions-tools/releases) and double-click it. It asks
 which mod and which truck, shows you the picture, and asks before it changes anything.
 

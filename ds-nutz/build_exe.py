@@ -1,6 +1,6 @@
-"""Build "D's Nutz for Truck Mods.exe": the tool as one Windows program, so nobody needs Python.
+"""Build "DsNutz-for-Truck-Mods.exe": the tool as one Windows program, so nobody needs Python.
 
-    python build_exe.py            -> out/D's Nutz for Truck Mods.exe
+    python build_exe.py            -> out/DsNutz-for-Truck-Mods.exe
 
 Needs PyInstaller (pip install pyinstaller). Build it from a CLEAN checkout of a commit (git worktree), never
 from a working tree with other people's uncommitted edits.
@@ -14,7 +14,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 STAGE = HERE / "out" / "stage"
-NAME = "D's Nutz for Truck Mods"
+NAME = "DsNutz-for-Truck-Mods"     # GitHub turns an apostrophe in a release file name into dots
 SPEC_NAME = "DsNutzForTruckMods"     # an apostrophe breaks PyInstaller's spec file: build plain, rename after
 
 
