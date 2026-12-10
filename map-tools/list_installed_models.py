@@ -16,7 +16,7 @@ The manifest adds provenance (title, licence, author) for anything fetched by
 listed, marked with an unknown source, because the editor will show them either way.
 
     python list_installed_models.py                 # print
-    python list_installed_models.py --write         # also write F:\\Expeditions\\installed-models.md
+    python list_installed_models.py --write         # also write I:\\Expeditions\\installed-models.md
     python list_installed_models.py --verify        # re-run ResourceConverter on each (slow)
 """
 from __future__ import annotations

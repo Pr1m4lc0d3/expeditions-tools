@@ -17,7 +17,8 @@ the README). What it must be:
   * at most 65,534 vertices and 65,534 faces per mesh, counted in the FILE, which
     splits vertices at every UV and normal seam (remesh at the source; decimating
     here scrambles the texture);
-  * textures that fit 2048 x 2048 (larger ones are scaled down);
+  * textures that fit 2048 x 2048 (larger ones are scaled down; --tex-max 4096
+    keeps a 4096, which the game's own large rocks use);
   * no object, mesh or material named the same as --name. The game's check
     rejects any converted file that carries the model's own name inside it, and
     the error ("wrapper empty") does not say why.
@@ -71,16 +72,21 @@ def problems(glb: Path, name: str) -> list[str]:
     return out
 
 
-def stray_bake(media: Path, name: str) -> Path | None:
-    """glb_to_fbx bakes a normal map for every model and leaves it behind when the
-    model ships its own (13 MB each). Return it when nothing uses it."""
-    bake = media / "textures" / "models" / f"{name}_baked__n_d.tga"
+def stray_textures(media: Path, name: str) -> list[Path]:
+    """Textures glb_to_fbx generated for this model that its mesh XML does not use.
+
+    It bakes a normal map for every model and leaves it behind when the model ships
+    its own (13 MB each); it writes a flat shading map that a gametex_ material then
+    does without; and it exports a copy of a gametex_ material's texture, which is
+    the game's own art and must never ship. Only those generated names are touched:
+    another model's files can share this name as a prefix (adit_portal /
+    adit_portal_sandstone)."""
+    tex = media / "textures" / "models"
     xml = media / "meshes" / "models" / f"{name}.xml"
-    if not bake.is_file():
-        return None
-    if xml.is_file() and bake.name in xml.read_text(encoding="utf8", errors="replace"):
-        return None
-    return bake
+    used = xml.read_text(encoding="utf8", errors="replace") if xml.is_file() else ""
+    cands = [tex / f"{name}_baked__n_d.tga", tex / f"{name}_flat__sh_d.tga",
+             *tex.glob(f"{name}_gametex_*.tga")]
+    return [p for p in cands if p.is_file() and p.name not in used]
 
 
 def main() -> int:
@@ -95,6 +101,8 @@ def main() -> int:
     ap.add_argument("--keep-origin", action="store_true", help="keep the authored origin (kit pieces)")
     ap.add_argument("--two-sided", action="store_true",
                     help="draw faces from both sides (single-sided walls you can see from inside)")
+    ap.add_argument("--tex-max", type=int, default=2048, choices=[1024, 2048, 4096],
+                    help="largest texture side kept (default 2048)")
     ap.add_argument("--dry-run", action="store_true", help="convert and report; install nothing")
     a = ap.parse_args()
 
@@ -107,7 +115,7 @@ def main() -> int:
         return 2
 
     cmd = [sys.executable, str(FOB / "glb_to_fbx.py"), str(a.glb.resolve()), "--name", a.name,
-           "--collider", a.collider, "--tex-max", "2048"]
+           "--collider", a.collider, "--tex-max", str(a.tex_max)]
     if a.height:
         cmd += ["--height", str(a.height)]
     if a.length:
@@ -121,10 +129,9 @@ def main() -> int:
     r = subprocess.run(cmd, cwd=FOB)
 
     media = gamepaths.media_root("expeditions")
-    bake = stray_bake(media, a.name)
-    if bake:
-        bake.unlink()
-        print(f"removed unused {bake.name}")
+    for stray in stray_textures(media, a.name):
+        stray.unlink()
+        print(f"removed unused {stray.name}")
     if r.returncode:
         print(f"\nFAILED (exit {r.returncode}); read the lines above. Nothing to place yet.")
         return r.returncode

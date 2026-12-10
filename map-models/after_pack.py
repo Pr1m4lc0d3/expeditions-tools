@@ -8,8 +8,10 @@
 WHY. A custom Media model placed on a map drops the map back to the main menu:
 the game registers the model under one name and looks it up under another, so it
 never finds it. fix_map_model_brands.py renames the model in the packed scene to
-the name the game registers (verified in game 2026-10-28). Packing rebuilds the
-pak and erases the fix, so it has to run again after every pack.
+the name the game registers (verified in game 2026-10-28). A custom road overlay
+has the same fault and shows as a levelled roadbed with no pavement;
+fix_map_overlay_brands.py renames it (verified in game 2026-11-01). Packing
+rebuilds the pak and erases both fixes, so this has to run again after every pack.
 
 It is safe to run when it is not needed. A pak with no custom models, or one that
 is already fixed, is reported and left alone. Close the game first: a running game
@@ -60,21 +62,25 @@ def main() -> int:
     fixed = failed = unsafe = 0
     for p in paks:
         print(f"\n--- {p.name}")
-        if getattr(sys, "frozen", False):   # the packaged Map Fix exe runs the fix through itself
-            cmd = [sys.executable, "--brands", str(p)]
-        else:
-            cmd = [sys.executable, str(HERE / "fix_map_model_brands.py"), str(p)]
-        if not a.check:
-            cmd.append("--apply")
-        r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
-        out = (r.stdout + r.stderr).strip()
-        print("\n".join("   " + line.strip() for line in out.splitlines()))
-        if r.returncode:
-            failed += 1
-        if "do not upload" in out:
-            unsafe += 1
-        if "wrote " in out:
-            fixed += 1
+        wrote = False
+        # models (data_for_ssl.bin), then road overlays (data.stg): the same key mismatch
+        for flag, script in (("--brands", "fix_map_model_brands.py"),
+                             ("--overlays", "fix_map_overlay_brands.py")):
+            if getattr(sys, "frozen", False):   # the packaged Map Fix exe runs the fix through itself
+                cmd = [sys.executable, flag, str(p)]
+            else:
+                cmd = [sys.executable, str(HERE / script), str(p)]
+            if not a.check:
+                cmd.append("--apply")
+            r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+            out = (r.stdout + r.stderr).strip()
+            print("\n".join("   " + line.strip() for line in out.splitlines()))
+            if r.returncode:
+                failed += 1
+            if "do not upload" in out:
+                unsafe += 1
+            wrote = wrote or "wrote " in out
+        fixed += wrote
 
     print()
     if unsafe:

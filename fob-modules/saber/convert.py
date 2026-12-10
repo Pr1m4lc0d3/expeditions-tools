@@ -242,6 +242,20 @@ def convert(base: str, folder: str = "models", *, game: str | None = None,
     out = prebuild_target(base, folder, media)
     staged: list[str] = []
 
+    # SKIP UNCHANGED MESHES (owner 11-29: "every build is 400 chances to break something"). A mesh's conversion
+    # depends on meshes/<folder>/<base>.* (fbx + xml) and the converter; when those hash the same as the last
+    # successful run AND the converted file in Media is still the one that run wrote, there is nothing to do.
+    # Plants are excluded (their billboard pass depends on more than the mesh). SABER_NO_MESH_CACHE=1 turns it off.
+    key = None
+    if folder != "plants" and not os.environ.get("SABER_NO_MESH_CACHE"):
+        key = _mesh_key(base, folder, media, converter)
+        idx = _mesh_index_load(media)
+        if key and out.is_file() and idx.get(f"{folder}/{base}", {}).get("key") == key \
+                and idx[f"{folder}/{base}"].get("out") == _sha1(out):
+            return {"ok": True, "code": 0, "log": "mesh cache: inputs unchanged, conversion skipped",
+                    "output": out, "size": out.stat().st_size, "passes": 0, "staged": [],
+                    "armature_fixed": False, "cached": True}
+
     if folder == "plants":
         # DROP A STALE BILLBOARD FIRST. The billboard is a RENDER of the mesh,
         # so it goes out of date the moment the mesh is rebuilt -- and because
@@ -269,10 +283,57 @@ def convert(base: str, folder: str = "models", *, game: str | None = None,
 
     size = out.stat().st_size if out.is_file() else 0
     armature_fixed = _normalise_armature(out) if size else False
+    if key and code == 0 and size > 0:
+        idx = _mesh_index_load(media)
+        idx[f"{folder}/{base}"] = {"key": key, "out": _sha1(out)}
+        _mesh_index_save(media, idx)
     return {"ok": code == 0 and size > 0, "code": code, "log": log,
             "output": out if size else None, "size": size,
             "passes": passes, "staged": staged,
             "armature_fixed": armature_fixed}
+
+
+def _sha1(p: Path) -> str:
+    import hashlib
+    h = hashlib.sha1()
+    with open(p, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _mesh_key(base: str, folder: str, media: Path, converter: Path) -> str | None:
+    """sha1 over every meshes/<folder>/<base>.* input (name + bytes) and the converter's size + mtime."""
+    import hashlib
+    d = media / "meshes" / folder
+    files = sorted(p for p in d.glob(f"{base}.*") if p.is_file())
+    if not any(p.suffix.lower() == ".fbx" for p in files):
+        return None
+    h = hashlib.sha1()
+    for p in files:
+        h.update(p.name.encode()); h.update(_sha1(p).encode())
+    st = converter.stat(); h.update(f"{st.st_size}:{int(st.st_mtime)}".encode())
+    return h.hexdigest()
+
+
+def _mesh_index_path(media: Path) -> Path:
+    return media / "prebuild" / "meshes" / "_saber_mesh_cache.json"
+
+
+def _mesh_index_load(media: Path) -> dict:
+    import json
+    p = _mesh_index_path(media)
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def _mesh_index_save(media: Path, idx: dict) -> None:
+    import json
+    p = _mesh_index_path(media); p.parent.mkdir(parents=True, exist_ok=True)
+    tmp = p.with_suffix(".tmp"); tmp.write_text(json.dumps(idx, indent=0, sort_keys=True), encoding="utf-8")
+    os.replace(tmp, p)
 
 
 def _normalise_armature(out: Path) -> bool:

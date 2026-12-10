@@ -8,3 +8,6 @@ models/
 fob_build/
 *.pak
 *.pak.tmp
+
+# dated working backups (file.ext.pre_<what>_<date>)
+*.pre_*

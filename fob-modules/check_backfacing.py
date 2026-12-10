@@ -2,7 +2,7 @@
 
 Renders the model from 8 directions with every front face white and every face
 seen from its back red (Blender Geometry > Backfacing), and counts red pixels as
-a share of all model pixels. Run it on Meshy's GLB and on our built FBX: the FBX
+a share of all model pixels. Run it on the source GLB and on our built FBX: the FBX
 must not show more than the GLB.
 
 Why this exists (2026-10-24): under TwoSided="true" a face seen from behind is lit
@@ -30,7 +30,7 @@ BLENDER = gamepaths.blender()
 # install_model_to_mod.py demands before it will put a model into a mod.
 REPORTS = Path(__file__).resolve().parent / "build_reports"
 
-# The FBX may show at most this much MORE than Meshy's GLB (percentage points),
+# The FBX may show at most this much MORE than the source GLB (percentage points),
 # and never more than ABS_MAX overall. Calibrated 2026-10-25: every build the owner
 # judged clean in game measured <= 0.17%; Doc's base with visible wall scramble
 # measured 0.25%. See the skill's custom-model.md for the table.
@@ -120,11 +120,11 @@ def verdict(glb_pct: float, fbx_pct: float) -> tuple[bool, str]:
     """The built model may not show more faces from behind than Meshy's original."""
     if fbx_pct > glb_pct + MARGIN:
         return False, (f"built model shows {fbx_pct:.2f}% of its pixels from behind, "
-                       f"Meshy's GLB {glb_pct:.2f}%: the conversion turned faces around")
+                       f"the source GLB {glb_pct:.2f}%: the conversion turned faces around")
     if fbx_pct > ABS_MAX:
         return False, (f"built model shows {fbx_pct:.2f}% of its pixels from behind "
-                       f"(limit {ABS_MAX}%), even though Meshy's GLB has {glb_pct:.2f}%")
-    return True, f"seen from behind: built {fbx_pct:.2f}%, Meshy's GLB {glb_pct:.2f}%"
+                       f"(limit {ABS_MAX}%), even though the source GLB has {glb_pct:.2f}%")
+    return True, f"seen from behind: built {fbx_pct:.2f}%, the source GLB {glb_pct:.2f}%"
 
 
 def holes(out_dir: Path, yaw: float = 0.0) -> float:
@@ -175,7 +175,7 @@ def passed(brand: str, fbx: Path) -> tuple[bool, str]:
                        "rebuild with glb_to_fbx.py --check")
     if not r.get("pass"):
         return False, (f"FAILED its back-face check: built {r['fbx_pct']:.2f}% seen from "
-                       f"behind vs Meshy's GLB {r['glb_pct']:.2f}% (renders: {rec.parent})")
+                       f"behind vs the source GLB {r['glb_pct']:.2f}% (renders: {rec.parent})")
     return True, f"back-face check passed: built {r['fbx_pct']:.2f}%, GLB {r['glb_pct']:.2f}%"
 
 

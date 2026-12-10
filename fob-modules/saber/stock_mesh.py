@@ -12,6 +12,7 @@ rock-lights/add_rock_lights.py to find a truck's frame and floor.
 """
 from __future__ import annotations
 
+import re
 import struct
 from dataclasses import dataclass
 
@@ -69,20 +70,33 @@ def blocks(blob: bytes) -> list[Block]:
     g = _geometry(blob)
     out: list[Block] = []
     p = 24
+    # the u32 after the bbox counts the block's materials: 1 on most stock meshes, 2+ on a multi-material
+    # mod mesh (measured 11-20 on the CJ-7 Abrams rim: 2). The checks below reject false hits.
+    head = re.compile(rb"[\x01-\x10]\x00{11}")
     while True:
-        p = g.find(b"\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00", p)
+        m = head.search(g, p)
+        p = m.start() if m else -1
         if p < 0 or p + 28 > len(g):
             break
         hit, p = p, p + 4
         if hit < 24:
             continue
         bb = np.array(struct.unpack_from("<6f", g, hit - 24))
-        ic, z1, vc, ne = struct.unpack_from("<IIII", g, hit + 12)
-        if (z1 or not (0 < vc < 1_000_000) or not (0 < ic < 1_000_000) or not (1 <= ne <= 16)
+        # u32 n, then n x (material slot, first tri, tri count, first vertex, vertex count), then u32 ne
+        # (measured 11-20: n = 1 on stock meshes, n = 2 on the CJ-7 Abrams rim)
+        n = struct.unpack_from("<I", g, hit)[0]
+        if hit + 4 + 20 * n + 4 > len(g):
+            continue
+        ent = [struct.unpack_from("<5I", g, hit + 4 + 20 * k) for k in range(n)]
+        ne = struct.unpack_from("<I", g, hit + 4 + 20 * n)[0]
+        ic, vc = sum(e[2] for e in ent), sum(e[4] for e in ent)
+        chained = all(ent[k][1] == sum(e[2] for e in ent[:k]) and ent[k][3] == sum(e[4] for e in ent[:k])
+                      for k in range(n))
+        if (not chained or not (0 < vc < 1_000_000) or not (0 < ic < 1_000_000) or not (1 <= ne <= 16)
                 or not np.isfinite(bb).all() or (np.abs(bb) > 100).any()
                 or (bb[3:] < bb[:3]).any()):
             continue
-        q = hit + 28
+        q = hit + 4 + 20 * n + 4
         elems, ok = [], False
         for _ in range(ne + 1):
             st, off, typ, _m, use, ui = struct.unpack_from("<HHBBBB", g, q)
@@ -103,13 +117,17 @@ def blocks(blob: bytes) -> list[Block]:
         if not ((pos >= bb[:3] - 1e-2) & (pos <= bb[3:] + 1e-2)).all():
             continue
         idx = np.frombuffer(g[vend:iend], "<u2").astype(np.int64)
+        for slot, ts, tc, vs, vn in ent[1:]:   # a later material's indices may count from its own first vertex
+            seg = idx[3 * ts:3 * (ts + tc)]
+            if len(seg) and seg.min() < vs and seg.max() < vn:
+                idx[3 * ts:3 * (ts + tc)] += vs
         if idx.max(initial=0) >= vc:
             continue
         uv = None
         for o, t, u, i in elems:
             if u == 5 and i == 0 and t == 1:
                 uv = raw[:, o:o + 8].copy().view("<f4").reshape(vc, 2)
-        subs = _submeshes(g, hit - 24, ic, vc)
+        subs = _submeshes(g, hit - 24, ic, vc) if n == 1 else [(e[0], e[1], e[2]) for e in ent]
         out.append(Block(q, bb, pos, idx.reshape(-1, 3), uv, subs))
         p = iend
     return out

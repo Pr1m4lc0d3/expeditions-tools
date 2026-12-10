@@ -63,7 +63,11 @@ RESOURCE_CONVERTER = GAME / "Sources" / "Bin" / "ResourceConverter.exe"
 BIN_EDITOR = GAME / "Sources" / "BinEditor"
 
 CEIL = 65534          # 16-bit index buffer, applies to BOTH faces and verts
-TEX_MAX = 2048        # engine texture limit
+# Saber's guide says textures "should not exceed 2048"; the engine itself ships
+# 308 textures at 4096 in editor.pak (128 of them model maps, the granite rock's
+# rock_block_04 among them; counted 11-01), so 4096 is a note, not a failure.
+TEX_MAX = 4096
+TEX_GUIDE = 2048
 
 # Names that mean an importer's scaffolding survived into the export.
 SCAFFOLDING = re.compile(
@@ -129,6 +133,21 @@ def parse_converted(path: Path) -> dict:
             "size": len(d)}
 
 
+_GAME_TEX: set[str] | None = None
+
+
+def game_texture(ref: str) -> bool:
+    """True if the game itself ships models/<ref> (the editor's copy is in editor.pak)."""
+    global _GAME_TEX
+    if _GAME_TEX is None:
+        import zipfile
+        _GAME_TEX = set()
+        game = gamepaths.game_dir("expeditions")
+        for pak in (sorted(game.rglob("editor.pak")) if game else []):
+            _GAME_TEX |= {n for n in zipfile.ZipFile(pak).namelist() if n.startswith("[textures]/dds/models_")}
+    return f"[textures]/dds/models_{ref.rsplit('.', 1)[0]}.dds" in _GAME_TEX
+
+
 def tga_size(p: Path) -> tuple[int, int]:
     with open(p, "rb") as f:
         h = f.read(18)
@@ -161,7 +180,10 @@ def verify(base: str, keep: bool = False) -> tuple[bool, list[str], list[str]]:
     for ref in sorted(set(refs)):
         tga = MEDIA / "textures" / "models" / ref
         if not tga.is_file():
-            fails.append(f"texture referenced but not installed: {ref}")
+            if game_texture(ref):   # a gametex_ material: the game's own map (glb_to_fbx GAME_PREFIX)
+                notes.append(f"uses the game's own texture {ref}")
+            else:
+                fails.append(f"texture referenced but not installed: {ref}")
             continue
         try:
             w, h = tga_size(tga)
@@ -172,6 +194,8 @@ def verify(base: str, keep: bool = False) -> tuple[bool, list[str], list[str]]:
             fails.append(f"texture {ref} is {w}x{h}, over the {TEX_MAX} limit")
         elif not (is_pow2(w) and is_pow2(h)):
             fails.append(f"texture {ref} is {w}x{h}, not power-of-two")
+        elif w > TEX_GUIDE or h > TEX_GUIDE:
+            notes.append(f"texture {ref} is {w}x{h}, over Saber's {TEX_GUIDE} guide (the game ships 4096s)")
 
     # --- every material must DECLARE the full map floor, not merely resolve
     # what it declares. This check was absent, and its absence is why Doc

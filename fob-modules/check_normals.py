@@ -8,7 +8,7 @@ two diagonal tones. Reported for the largest faces, area-weighted.
 
     blender -b -P check_normals.py -- <model.glb|fbx> [...]
 
-Compare the built FBX (Media\meshes\models\<brand>.fbx) against Meshy's GLB.
+Compare the built FBX (Media\meshes\models\<brand>.fbx) against the source GLB.
 A healthy build matches the GLB (0-1% leaning >25 deg on the largest faces); the
 weld-damaged builds before 2026-10-24 measured 36-60%, and looked sloppy in game.
 """

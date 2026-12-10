@@ -10,6 +10,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import after_pack
 import fix_map_model_brands as fmb
+import fix_map_overlay_brands as fob
 import import_model
 
 
@@ -55,6 +56,39 @@ def test_rewrite_refuses_a_scene_whose_size_field_is_wrong():
         fmb.rewrite(bytes(s), fmb.plan(bytes(s), ["my_pump"], "mod_level_x.pak"))
 
 
+# --- the road overlay fix ---------------------------------------------------
+
+def stg(*strings: str, tail: bytes = b"SECTION-A" + b"x" * 40 + b"SECTION-B" + b"y" * 40) -> bytes:
+    """A data.stg shaped like the editor's: magic, 2 offsets, size, brand table, sections."""
+    body = b"\0" * 13 + struct.pack("<I", len(strings)) + b"".join(rec(s) for s in strings)
+    d = bytearray(struct.pack("<4I", fob.MAGIC, 0, 0, 0) + body + tail)
+    a, b = d.find(b"SECTION-A"), d.find(b"SECTION-B")
+    struct.pack_into("<3I", d, 4, a, b, len(d))
+    return bytes(d)
+
+
+def test_overlay_key_keeps_the_whole_archive_name():
+    # measured 11-01: unlike a model, an overlay's key is NOT cut at the first "_"
+    assert fob.overlay_key("highway_2lane", "mod_level_objectives.pak") ==         "highway_2lane_mod_level_objectives.pak"
+
+
+def test_overlay_rename_shifts_every_header_offset_past_it():
+    s = stg("highway_2lane\\Media")
+    out = fob.rewrite(s, [(fob.record("highway_2lane\\Media"),
+                           fob.record("highway_2lane_mod_level_x.pak"))])
+    magic, a, b, size = struct.unpack_from("<4I", out, 0)
+    assert magic == fob.MAGIC and size == len(out)
+    assert out[a:a + 9] == b"SECTION-A" and out[b:b + 9] == b"SECTION-B"
+    assert fob.record("highway_2lane_mod_level_x.pak") in out
+
+
+def test_overlay_rewrite_refuses_an_unknown_header():
+    s = bytearray(stg("road\\Media"))
+    struct.pack_into("<I", s, 12, 5)
+    with pytest.raises(SystemExit):
+        fob.rewrite(bytes(s), [(fob.record("road\\Media"), fob.record("road_mod_level_x.pak"))])
+
+
 # --- after_pack -------------------------------------------------------------
 
 def test_only_master_paks_are_picked(tmp_path):
@@ -96,9 +130,23 @@ def test_the_unused_baked_normal_is_found_and_a_used_one_kept(tmp_path):
     bake.write_bytes(b"x")
     xml = tmp_path / "meshes" / "models" / "shed.xml"
     xml.write_text('<Material NormalMap="models/shed_kit__n_d.tga"/>')
-    assert import_model.stray_bake(tmp_path, "shed") == bake
+    assert import_model.stray_textures(tmp_path, "shed") == [bake]
     xml.write_text('<Material NormalMap="models/shed_baked__n_d.tga"/>')
-    assert import_model.stray_bake(tmp_path, "shed") is None
+    assert import_model.stray_textures(tmp_path, "shed") == []
+
+
+def test_a_game_texture_copy_goes_and_a_longer_named_model_is_left_alone(tmp_path):
+    tex = tmp_path / "textures" / "models"
+    tex.mkdir(parents=True)
+    (tmp_path / "meshes" / "models").mkdir(parents=True)
+    (tmp_path / "meshes" / "models" / "adit.xml").write_text(
+        '<Material AlbedoMap="models/adit_kit__d.tga"/><Material AlbedoMap="models/rock_block_04__d.tga"/>')
+    copy = tex / "adit_gametex_rock_block_04__d.tga"
+    flat = tex / "adit_flat__sh_d.tga"
+    other = tex / "adit_sandstone_baked__n_d.tga"      # another model's file
+    for f in (copy, flat, other, tex / "adit_kit__d.tga"):
+        f.write_bytes(b"x")
+    assert sorted(import_model.stray_textures(tmp_path, "adit")) == sorted([copy, flat])
 
 
 def test_a_real_pak_round_trips_through_the_splice(tmp_path):

@@ -97,6 +97,39 @@ MESHES = MEDIA / "meshes" / FOLDER
 CLASSES = MEDIA / "classes" / "models"      # classes always live under models/
 TEXTURES = MEDIA / "textures" / FOLDER
 
+# A material named gametex_<texture> (e.g. gametex_rock_block_04) uses the game's own
+# models/<texture> maps instead of a texture of ours: the model then matches the
+# vanilla rocks exactly, the package carries no copy of Saber's art, and every
+# player has the maps already. Its settings (the SnowUp moss on the granite rocks,
+# for one) are copied from the shipped mesh that uses the same texture. 2026-11-01:
+# the adit portal's stone, placed in the editor beside vanilla granite.
+GAME_PREFIX = "gametex_"   # not "game__": material names are cleaned and "__" collapses
+
+
+def game_material(name: str) -> str:
+    """<Material .../> for a gametex_<texture> material, settings from the shipped mesh."""
+    import zipfile
+    tex = name[len(GAME_PREFIX):]
+    want = f'AlbedoMap="models/{tex}__d.tga"'.encode()
+    found = []
+    for pak in sorted(gamepaths.game_dir().rglob("shared.pak")):
+        z = zipfile.ZipFile(pak)
+        for n in z.namelist():
+            if not n.startswith("[meshes]/"):
+                continue
+            b = z.read(n)
+            if want not in b:
+                continue
+            for m in re.finditer(rb"<Material\b[^>]*/>", b, re.S):
+                if want in m.group(0):
+                    found.append(re.sub(rb'\s+Name="[^"]*"', b"", m.group(0)).decode("latin1"))
+    if not found:
+        raise SystemExit(f"{name}: no shipped mesh uses models/{tex}__d.tga; check the texture name")
+    # several rocks share a texture; some leave the moss settings out (a _roof
+    # variant, say). Take the fullest, which is the look the texture was made for.
+    attrs = max(found, key=lambda s: s.count("="))
+    return re.sub(r"\s+", " ", attrs.replace("<Material", f'<Material Name="{name}"', 1))
+
 
 def set_folder(folder: str) -> None:
     """Point the install paths at `models` or `landmarks`.
@@ -1559,6 +1592,12 @@ def attempt(args, src: Path, base: str, collider: str) -> int:
         # material carries its own maps.
         mats = []
         for m in rep["materials"]:
+            if m["name"].startswith(GAME_PREFIX):
+                # a material that uses the game's own textures: no copy, no bake
+                mats.append("\t" + game_material(m["name"]))
+                for fn in m["maps"].values():
+                    (TEXTURES / fn).unlink(missing_ok=True)
+                continue
             # ⚠ I REMOVED `_template="DefaultNarrow"` HERE AND PUT IT BACK.
             #
             # The argument for removing it: across 600 shipped `models_` meshes,
