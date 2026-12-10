@@ -1,0 +1,20 @@
+{
+  "name": "tbird_mooneye",
+  "ui": "Mooneye Beadlock",
+  "desc": "Deep-dish Mooneye beadlock: chrome eye, {colour} disc and beadlock ring, chrome dish, 24 chrome bolts.",
+  "base": "wheels_heavy_single",
+  "profile": "deep_beadlock",
+  "tyre_prefix": "Mooneye",
+  "materials": {"trim": "tbird_mooneye_chrome", "back": "tbird_mooneye_dark", "paint": "tbird_mooneye_paint"},
+  "trim_rgb": [168, 168, 176], "trim_shading": [255, 13, 255],
+  "back_rgb": [16, 16, 16], "back_shading": [0, 140, 220],
+  "paint_shading": [51, 8, 235],
+  "colours": {
+    "tiffany": ["Tiffany Blue", [129, 216, 208]],
+    "white": ["White", [236, 236, 230]],
+    "wine": ["Wine Red", [98, 16, 34]],
+    "navy": ["Navy Blue", [20, 28, 50]],
+    "rose": ["Rose Pink", [230, 148, 170]]
+  },
+  "target": {"mod_dir": "%USERPROFILE%/Documents/My Games/Expeditions/base/Mods/.modio/mods/9100012", "truck": "tbird_57cc0"}
+}

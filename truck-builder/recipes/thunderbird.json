@@ -1,0 +1,124 @@
+{
+ "extends": "wanderer.json",
+ "name": "tbird_57",
+ "ui_name": "1957 Thunderbird Rig (Test)",
+ "ui_desc": "First test build from the Truck Builder tool.",
+ "mod_id": "9100010",
+ "category": "scout",
+ "body_glb": "I:/Expeditions/Custom 3D Assets/Thunderbird - Working Files/thunderbird_baked.glb",
+ "body_rust": "I:/Expeditions/Custom 3D Assets/Thunderbird - Working Files/body_bake__d.png",
+ "body_length": 5.76,
+ "body_chunks": 5,
+ "glass_part": 32,
+ "glass_solid": [[0.24, 0.40], [-0.16, 0.16], [1.93, 2.10]],
+ "glass": [69, 69, 66, 138],
+ "cage": {"side": [[-0.64, 0.755, 1.45], [-0.622, 0.75, 1.62], [-0.51, 0.726, 1.92], [-0.44, 0.712, 2.015], [0.1, 0.71, 2.015], [0.275, 0.712, 2.015]], "cross": [[0.275, 0.712, 2.015], [0.283, 0.6, 2.03], [0.285, 0.5, 2.048], [0.285, 0.0, 2.05]], "front_leg": [[0.275, 0.712, 2.015], [0.258, 0.723, 1.9], [0.231, 0.74, 1.7], [0.2, 0.75, 1.45]], "r": 0.031, "bend": 0.09, "cell": "steel"},
+ "windshield": {"bottom": [[0.857, 0, 1.688], [0.855, 0.13, 1.688], [0.85, 0.267, 1.685], [0.834, 0.436, 1.682], [0.805, 0.606, 1.657], [0.77, 0.725, 1.648], [0.711, 0.808, 1.644], [0.617, 0.839, 1.643], [0.527, 0.85, 1.643], [0.431, 0.856, 1.643], [0.343, 0.86, 1.644]], "top": [[0.41, 0, 2.102], [0.409, 0.147, 2.101], [0.41, 0.224, 2.095], [0.404, 0.342, 2.094], [0.401, 0.434, 2.083], [0.392, 0.592, 2.061], [0.379, 0.7, 2.03], [0.36, 0.755, 1.995]], "bow": [0.0134, 0.0137, 0.0138, 0.014, 0.0136, 0.0133, 0.0138, 0.0152, 0.0174, 0.02, 0.0235, 0.0269, 0.031, 0.0349, 0.0385, 0.0395, 0.0365, 0.0284, 0.0198, 0.0112], "glass_thick": 0.006, "grid": [128, 40], "moulding": [0.028, 0.016], "header": [0.05, 0.022], "clear": 0.04, "clear_edge": 0.11, "wing": {"front_bot": [0.322, 0.866, 1.645], "front_top": [0.343, 0.768, 1.985], "rear_top": [0.122, 0.776, 1.988], "rear_bot": [0.1, 0.884, 1.632], "frame": [0.018, 0.014], "post": [0.03, 0.042]}},
+ "visual_damage": false,
+ "top": {"parts": "I:/Expeditions/Custom 3D Assets/Thunderbird - Working Files/top_parts.npy", "roof_parts": [8, 43], "rebuilt": {"parts": [35, 36, 53, 43], "roof_beyond_y": 0.785, "roof_above_z": 1.655}, "with_top": [{"line": [[-1.40, 1.66], [-1.10, 2.01]], "thick": 0.06, "half_y": 0.76, "z_min": 1.668}], "base": {"z": 1.67, "x_max": -0.45}, "paint_at": [-0.4, 0.0, 2.235], "rear_window": {"origin": [-1.29, 0, 1.7], "up": [0.522, 0, 0.853], "out": [-0.853, 0, 0.522], "v": [0.0, 0.404], "hw": [0.705, 0.675], "r": [0.05, 0.1], "d0": 0.012, "wrap": 0.052, "bead": [0.012, 0.008], "bead_out": 0.004, "band": [0.06, 0.014], "band_out": 0.034}, "price": 500, "name": "Hardtop", "desc": "The factory removable hardtop."},
+ "hub_y": 0.534,
+ "tyre_max": 0.564,
+ "hub_f_x": 1.884,
+ "hub_r_x": -1.462,
+ "track": 0.99,
+ "floor": 0.888,
+ "check_floor": false,
+ "cut_cab": false,
+ "build_dash": false,
+ "build_nerf": false,
+ "build_rear_bumper": false,
+ "gear": false,
+ "paint": false,
+ "rear_door_seals": false,
+ "rusty_glass": false,
+ "bumper_worn": false,
+ "tail_lamps": false,
+ "tail": [
+  0.876,
+  1.14
+ ],
+ "headlamps": [
+  [
+   2.712,
+   0.864,
+   1.212
+  ],
+  [
+   2.712,
+   -0.864,
+   1.212
+  ]
+ ],
+ "cab_dx": -1.6,
+ "cab_dz": -0.4,
+ "cab_ys": 0.67,
+ "steer": [
+  0.02,
+  1.5,
+  0.4
+ ],
+ "cockpit": [
+  -0.28,
+  1.85,
+  0.4
+ ],
+ "ui_shot": {
+  "shot": "I:/Expeditions/Custom 3D Assets/Thunderbird - Working Files/reference/edit_front.png",
+  "base": "TBird57",
+  "box": [
+   20,
+   80,
+   1455,
+   960
+  ],
+  "safe": [
+   0,
+   0,
+   1475,
+   1066
+  ]
+ },
+ "ui_badge": "TB",
+ "size_limits": {
+  "length": [
+   5.3,
+   6.3
+  ],
+  "width": [
+   2.1,
+   2.8
+  ],
+  "roof": [
+   1.8,
+   2.5
+  ]
+ },
+ "tail_lamp_x": -2.748,
+ "body_normal": "I:/Expeditions/Custom 3D Assets/Thunderbird - Working Files/body_bake__n.png",
+ "engine": {"default": "e_us_scout_800_engine_2", "types": ["e_us_scout_old_harvester_scout_800", "e_scout_light_experimental"]},
+ "gearbox": {"default": "g_scout_800_default", "types": ["gearboxes_scouts_harvester_scout_800", "gearboxes_scouts_light_experimental"]},
+ "sounds": {
+  "GearFail": "trucks/common/truck_gear_wrong/truck_gear_wrong_small_old",
+  "Reverse": "",
+  "BrakePull": "",
+  "BrakeRelease": "trucks/harvester_scout_800/harvester_scout_800_brake_release",
+  "BrakesSqueal": "trucks/harvester_scout_800/harvester_scout_800_brakes_squeal",
+  "Honk": "trucks/harvester_scout_800/harvester_scout_800_honk",
+  "Handbrake": "trucks/harvester_scout_800/harvester_scout_800_handbrake_on",
+  "Gear": "trucks/harvester_scout_800/harvester_scout_800_gear_shift",
+  "EngineRev": "trucks/harvester_scout_800/harvester_scout_800_rev",
+  "EngineAccel": "trucks/harvester_scout_800/harvester_scout_800_acc",
+  "EngineStart": "trucks/harvester_scout_800/harvester_scout_800_start",
+  "EngineStop": "trucks/harvester_scout_800/harvester_scout_800_stop",
+  "EngineIdle": "trucks/harvester_scout_800/harvester_scout_800_idle",
+  "EngineIdle_2d": "trucks/harvester_scout_800/harvester_scout_800_idle_2d",
+  "EngineLow": "trucks/harvester_scout_800/harvester_scout_800_low",
+  "EngineLow_2d": "trucks/harvester_scout_800/harvester_scout_800_low_2d",
+  "EngineHigh": "trucks/harvester_scout_800/harvester_scout_800_high",
+  "EngineHigh_2d": "trucks/harvester_scout_800/harvester_scout_800_high_2d",
+  "EngineHeavy": "",
+  "EngineHeavy_2d": "",
+  "ChassisStress": "trucks/common/truck_stress_rnd_set/truck_stress_rnd",
+  "AbruptStop": "trucks/common/truck_swing_big_rnd_set/truck_swing_big_rnd"
+ }
+}

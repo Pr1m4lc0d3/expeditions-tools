@@ -1,0 +1,558 @@
+{
+ "wheels_afim_1960": [
+  {
+   "mesh": "wheels/rim_medium_offroad_double_3",
+   "from": "wheels_medium_double",
+   "name": "Medium Offroad Double 3",
+   "trucks": [
+    "afim_1960"
+   ]
+  }
+ ],
+ "wheels_ford_f150_raptor": [
+  {
+   "mesh": "wheels/rim_scout_offroad_1",
+   "from": "wheels_khan_317_sentinel",
+   "name": "Scout Offroad 1",
+   "trucks": [
+    "ford_f150_raptor"
+   ]
+  }
+ ],
+ "wheels_haukka_ns420": [
+  {
+   "mesh": "wheels/rim_ank_mk38_1",
+   "from": "wheels_medium_ank_mk38",
+   "name": "Ank MK38 1",
+   "trucks": [
+    "haukka_ns420"
+   ]
+  },
+  {
+   "mesh": "wheels/rim_collie_PUG_293_1",
+   "from": "wheels_scout_collie_PUG_293",
+   "name": "Collie Pug 293 1",
+   "trucks": [
+    "haukka_ns420"
+   ]
+  },
+  {
+   "mesh": "wheels/rim_gc_caravan",
+   "from": "wheels_medium_gc_caravan",
+   "name": "GC Caravan",
+   "trucks": [
+    "haukka_ns420"
+   ]
+  },
+  {
+   "mesh": "wheels/rim_heavy_offroad_double_3_tuz_93_kelpie",
+   "from": "wheels_tuz_93_kelpie",
+   "name": "Heavy Offroad Double 3",
+   "trucks": [
+    "haukka_ns420"
+   ]
+  },
+  {
+   "mesh": "wheels/rim_step_7249_albatross_tuz_93_kelpie",
+   "from": "wheels_tuz_93_kelpie",
+   "name": "Step 7249 Albatross",
+   "trucks": [
+    "haukka_ns420"
+   ]
+  }
+ ],
+ "wheels_heavy_single": [
+  {
+   "mesh": "wheels/rim_ank_mk38_1",
+   "from": "wheels_medium_ank_mk38",
+   "name": "Ank MK38 1",
+   "trucks": [
+    "step_7249_albatross",
+    "tatra_force_t815_7"
+   ]
+  },
+  {
+   "mesh": "wheels/rim_collie_PUG_293_1",
+   "from": "wheels_scout_collie_PUG_293",
+   "name": "Collie Pug 293 1",
+   "trucks": [
+    "step_7249_albatross",
+    "tatra_force_t815_7"
+   ]
+  },
+  {
+   "mesh": "wheels/rim_medium_offroad_double_front_4_tuz_93_kelpie",
+   "from": "wheels_tuz_93_kelpie",
+   "name": "Medium Offroad Double Front 4",
+   "trucks": [
+    "step_7249_albatross",
+    "tatra_force_t815_7"
+   ]
+  },
+  {
+   "mesh": "wheels/rim_medium_offroad_double_front_7",
+   "from": "wheels_medium_double_front",
+   "name": "Medium Offroad Double Front 7",
+   "trucks": [
+    "step_7249_albatross",
+    "tatra_force_t815_7"
+   ]
+  }
+ ],
+ "wheels_khan_317_sentinel": [
+  {
+   "mesh": "wheels/rim_shiba_overlander",
+   "from": "wheels_shiba_overlander",
+   "name": "Shiba Overlander",
+   "trucks": [
+    "khan_317_sentinel"
+   ]
+  }
+ ],
+ "wheels_medium_ank_mk38": [
+  {
+   "mesh": "wheels/rim_collie_PUG_293_1",
+   "from": "wheels_scout_collie_PUG_293",
+   "name": "Collie Pug 293 1",
+   "trucks": [
+    "ank_mk38_ht"
+   ]
+  },
+  {
+   "mesh": "wheels/rim_heavy_offroad_single_3",
+   "from": "wheels_haukka_ns420",
+   "name": "Heavy Offroad Single 3",
+   "trucks": [
+    "ank_mk38_ht"
+   ]
+  },
+  {
+   "mesh": "wheels/rim_heavy_offroad_single_4",
+   "from": "wheels_haukka_ns420",
+   "name": "Heavy Offroad Single 4",
+   "trucks": [
+    "ank_mk38_ht"
+   ]
+  }
+ ],
+ "wheels_medium_double_front": [
+  {
+   "mesh": "wheels/rim_heavy_offroad_single_2_gc_caravan_t2",
+   "from": "wheels_medium_gc_caravan",
+   "name": "Heavy Offroad Single 2",
+   "trucks": [
+    "krs_58_bandit",
+    "tuz_108_warthog",
+    "tuz_16_actaeon",
+    "tuz_16_actaeon_PT",
+    "tuz_16_actaeon_ultimate"
+   ]
+  }
+ ],
+ "wheels_medium_gc_caravan": [
+  {
+   "mesh": "wheels/rim_heavy_offroad_double_3_tuz_93_kelpie",
+   "from": "wheels_tuz_93_kelpie",
+   "name": "Heavy Offroad Double 3",
+   "trucks": [
+    "gc_caravan"
+   ]
+  },
+  {
+   "mesh": "wheels/rim_tatra_force_815_7_haukka",
+   "from": "wheels_haukka_ns420",
+   "name": "Tatra Force 815 7",
+   "trucks": [
+    "gc_caravan"
+   ]
+  }
+ ],
+ "wheels_mercedes_unimog_2450l": [
+  {
+   "mesh": "wheels/rim_step_7249_albatross",
+   "from": "wheels_step_7249_albatross",
+   "name": "Step 7249 Albatross",
+   "trucks": [
+    "mercedes_unimog_2450l"
+   ]
+  }
+ ],
+ "wheels_mercedes_unimog_2450l_2": [
+  {
+   "mesh": "wheels/rim_heavy_offroad_single_2_gc_caravan_t2",
+   "from": "wheels_medium_gc_caravan",
+   "name": "Heavy Offroad Single 2",
+   "trucks": [
+    "mercedes_unimog_2450l"
+   ]
+  }
+ ],
+ "wheels_mercedes_unimog_2450l_mudtires": [
+  {
+   "mesh": "wheels/rim_krs_63_pathfinder",
+   "from": "wheels_krs_63_pathfinder",
+   "name": "Krs 63 Pathfinder",
+   "trucks": [
+    "mercedes_unimog_2450l"
+   ]
+  }
+ ],
+ "wheels_scout2": [
+  {
+   "mesh": "wheels/rim_shiba_overlander",
+   "from": "wheels_shiba_overlander",
+   "name": "Shiba Overlander",
+   "trucks": [
+    "afim_hornet",
+    "cotco_canyon",
+    "don_71",
+    "don_71_ultimate",
+    "harvester_scout_800",
+    "khan_lo4f",
+    "shiba_overlander",
+    "siro_72"
+   ]
+  }
+ ],
+ "wheels_scout_collie_PUG_293": [
+  {
+   "mesh": "wheels/rim_ford_f150_raptor_scout_offroad_4",
+   "from": "wheels_ford_f150_raptor",
+   "name": "Scout Offroad 4",
+   "trucks": [
+    "collie_PUG_293"
+   ]
+  },
+  {
+   "mesh": "wheels/rim_heavy_offroad_single_3_tuz_93_kelpie",
+   "from": "wheels_tuz_93_kelpie",
+   "name": "Heavy Offroad Single 3",
+   "trucks": [
+    "collie_PUG_293"
+   ]
+  },
+  {
+   "mesh": "wheels/rim_scout_offroad_1",
+   "from": "wheels_khan_317_sentinel",
+   "name": "Scout Offroad 1",
+   "trucks": [
+    "collie_PUG_293"
+   ]
+  },
+  {
+   "mesh": "wheels/rim_scout_offroad_2",
+   "from": "wheels_khan_317_sentinel",
+   "name": "Scout Offroad 2",
+   "trucks": [
+    "collie_PUG_293"
+   ]
+  },
+  {
+   "mesh": "wheels/rim_scout_offroad_3",
+   "from": "wheels_khan_317_sentinel",
+   "name": "Scout Offroad 3",
+   "trucks": [
+    "collie_PUG_293"
+   ]
+  },
+  {
+   "mesh": "wheels/rim_shiba_overlander_shiba_dart_srv",
+   "from": "wheels_scout_shiba_dart_srv",
+   "name": "Shiba Overlander",
+   "trucks": [
+    "collie_PUG_293"
+   ]
+  }
+ ],
+ "wheels_scout_yar_87": [
+  {
+   "mesh": "wheels/rim_ford_f150_raptor_scout_offroad_4",
+   "from": "wheels_ford_f150_raptor",
+   "name": "Scout Offroad 4",
+   "trucks": [
+    "khan_39_marshall",
+    "tuz_302_capricon",
+    "yar_87"
+   ]
+  },
+  {
+   "mesh": "wheels/rim_heavy_offroad_single_3_tuz_93_kelpie",
+   "from": "wheels_tuz_93_kelpie",
+   "name": "Heavy Offroad Single 3",
+   "trucks": [
+    "khan_39_marshall",
+    "tuz_302_capricon",
+    "yar_87"
+   ]
+  },
+  {
+   "mesh": "wheels/rim_scout_offroad_1",
+   "from": "wheels_khan_317_sentinel",
+   "name": "Scout Offroad 1",
+   "trucks": [
+    "khan_39_marshall",
+    "tuz_302_capricon",
+    "yar_87"
+   ]
+  },
+  {
+   "mesh": "wheels/rim_scout_offroad_2",
+   "from": "wheels_khan_317_sentinel",
+   "name": "Scout Offroad 2",
+   "trucks": [
+    "khan_39_marshall",
+    "tuz_302_capricon",
+    "yar_87"
+   ]
+  },
+  {
+   "mesh": "wheels/rim_scout_offroad_3",
+   "from": "wheels_khan_317_sentinel",
+   "name": "Scout Offroad 3",
+   "trucks": [
+    "khan_39_marshall",
+    "tuz_302_capricon",
+    "yar_87"
+   ]
+  },
+  {
+   "mesh": "wheels/rim_shiba_overlander_shiba_dart_srv",
+   "from": "wheels_scout_shiba_dart_srv",
+   "name": "Shiba Overlander",
+   "trucks": [
+    "khan_39_marshall",
+    "tuz_302_capricon",
+    "yar_87"
+   ]
+  }
+ ],
+ "wheels_shiba_overlander": [
+  {
+   "mesh": "wheels/rim_scout_offroad_1",
+   "from": "wheels_khan_317_sentinel",
+   "name": "Scout Offroad 1",
+   "trucks": [
+    "shiba_overlander"
+   ]
+  },
+  {
+   "mesh": "wheels/rim_scout_offroad_3",
+   "from": "wheels_khan_317_sentinel",
+   "name": "Scout Offroad 3",
+   "trucks": [
+    "shiba_overlander"
+   ]
+  }
+ ],
+ "wheels_step_7249_albatross": [
+  {
+   "mesh": "wheels/rim_mercedes_unimog_2450l",
+   "from": "wheels_mercedes_unimog_2450l",
+   "name": "Mercedes Unimog 2450L",
+   "trucks": [
+    "step_7249_albatross"
+   ]
+  }
+ ],
+ "wheels_tatra_805": [
+  {
+   "mesh": "wheels/rim_heavy_offroad_single_2_gc_caravan_t2",
+   "from": "wheels_medium_gc_caravan",
+   "name": "Heavy Offroad Single 2",
+   "trucks": [
+    "tatra_805"
+   ]
+  }
+ ],
+ "wheels_tatra_force_815_7": [
+  {
+   "mesh": "wheels/rim_ank_mk38_1",
+   "from": "wheels_medium_ank_mk38",
+   "name": "Ank MK38 1",
+   "trucks": [
+    "step_7249_albatross",
+    "tatra_force_t815_7"
+   ]
+  },
+  {
+   "mesh": "wheels/rim_collie_PUG_293_1",
+   "from": "wheels_scout_collie_PUG_293",
+   "name": "Collie Pug 293 1",
+   "trucks": [
+    "step_7249_albatross",
+    "tatra_force_t815_7"
+   ]
+  },
+  {
+   "mesh": "wheels/rim_haukka_ns420",
+   "from": "wheels_haukka_ns420",
+   "name": "Haukka NS420",
+   "trucks": [
+    "step_7249_albatross",
+    "tatra_force_t815_7"
+   ]
+  },
+  {
+   "mesh": "wheels/rim_heavy_offroad_double_1_tuz_93_kelpie",
+   "from": "wheels_tuz_93_kelpie",
+   "name": "Heavy Offroad Double 1",
+   "trucks": [
+    "step_7249_albatross",
+    "tatra_force_t815_7"
+   ]
+  },
+  {
+   "mesh": "wheels/rim_heavy_offroad_double_3_tuz_93_kelpie",
+   "from": "wheels_tuz_93_kelpie",
+   "name": "Heavy Offroad Double 3",
+   "trucks": [
+    "step_7249_albatross",
+    "tatra_force_t815_7"
+   ]
+  },
+  {
+   "mesh": "wheels/rim_medium_offroad_double_front_4_tuz_93_kelpie",
+   "from": "wheels_tuz_93_kelpie",
+   "name": "Medium Offroad Double Front 4",
+   "trucks": [
+    "step_7249_albatross",
+    "tatra_force_t815_7"
+   ]
+  },
+  {
+   "mesh": "wheels/rim_medium_offroad_double_front_7",
+   "from": "wheels_medium_double_front",
+   "name": "Medium Offroad Double Front 7",
+   "trucks": [
+    "step_7249_albatross",
+    "tatra_force_t815_7"
+   ]
+  },
+  {
+   "mesh": "wheels/rim_mercedes_unimog_2450l",
+   "from": "wheels_mercedes_unimog_2450l",
+   "name": "Mercedes Unimog 2450L",
+   "trucks": [
+    "step_7249_albatross",
+    "tatra_force_t815_7"
+   ]
+  },
+  {
+   "mesh": "wheels/rim_step_7249_albatross_tuz_93_kelpie",
+   "from": "wheels_tuz_93_kelpie",
+   "name": "Step 7249 Albatross",
+   "trucks": [
+    "step_7249_albatross",
+    "tatra_force_t815_7"
+   ]
+  }
+ ],
+ "wheels_traun_br0d_medium_double_front": [
+  {
+   "mesh": "wheels/rim_afim_hornet",
+   "from": "wheels_afim_hornet",
+   "name": "Afim Hornet",
+   "trucks": [
+    "traun_br0d"
+   ]
+  },
+  {
+   "mesh": "wheels/rim_scout_offroad_2_shiba_dart_srv",
+   "from": "wheels_scout_shiba_dart_srv",
+   "name": "Scout Offroad 2",
+   "trucks": [
+    "traun_br0d"
+   ]
+  },
+  {
+   "mesh": "wheels/rim_scout_offroad_3_shiba_dart_srv",
+   "from": "wheels_scout_shiba_dart_srv",
+   "name": "Scout Offroad 3",
+   "trucks": [
+    "traun_br0d"
+   ]
+  },
+  {
+   "mesh": "wheels/rim_scout_offroad_4_shiba_dart_srv",
+   "from": "wheels_scout_shiba_dart_srv",
+   "name": "Scout Offroad 4",
+   "trucks": [
+    "traun_br0d"
+   ]
+  },
+  {
+   "mesh": "wheels/rim_shiba_dart_srv",
+   "from": "wheels_scout_shiba_dart_srv",
+   "name": "Shiba Dart Srv",
+   "trucks": [
+    "traun_br0d"
+   ]
+  },
+  {
+   "mesh": "wheels/rim_shiba_overlander_shiba_dart_srv",
+   "from": "wheels_scout_shiba_dart_srv",
+   "name": "Shiba Overlander",
+   "trucks": [
+    "traun_br0d"
+   ]
+  },
+  {
+   "mesh": "wheels/rim_traun_br0d",
+   "from": "wheels_traun_br0d",
+   "name": "Traun BR0D",
+   "trucks": [
+    "traun_br0d"
+   ]
+  }
+ ],
+ "wheels_tuz_93_kelpie": [
+  {
+   "mesh": "wheels/rim_ford_f150_raptor_scout_offroad_4",
+   "from": "wheels_ford_f150_raptor",
+   "name": "Scout Offroad 4",
+   "trucks": [
+    "tuz_93_kelpie"
+   ]
+  },
+  {
+   "mesh": "wheels/rim_scout_offroad_1",
+   "from": "wheels_khan_317_sentinel",
+   "name": "Scout Offroad 1",
+   "trucks": [
+    "tuz_93_kelpie"
+   ]
+  },
+  {
+   "mesh": "wheels/rim_scout_offroad_2",
+   "from": "wheels_khan_317_sentinel",
+   "name": "Scout Offroad 2",
+   "trucks": [
+    "tuz_93_kelpie"
+   ]
+  },
+  {
+   "mesh": "wheels/rim_scout_offroad_3",
+   "from": "wheels_khan_317_sentinel",
+   "name": "Scout Offroad 3",
+   "trucks": [
+    "tuz_93_kelpie"
+   ]
+  },
+  {
+   "mesh": "wheels/rim_shiba_dart_srv",
+   "from": "wheels_scout_shiba_dart_srv",
+   "name": "Shiba Dart Srv",
+   "trucks": [
+    "tuz_93_kelpie"
+   ]
+  },
+  {
+   "mesh": "wheels/rim_shiba_overlander_shiba_dart_srv",
+   "from": "wheels_scout_shiba_dart_srv",
+   "name": "Shiba Overlander",
+   "trucks": [
+    "tuz_93_kelpie"
+   ]
+  }
+ ]
+}

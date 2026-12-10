@@ -1,0 +1,863 @@
+{
+  "after_install": [["python", "I:/Expeditions/Toolkit/build_tbird_mooneye.py", "--install"], ["python", "-c", "import sys; sys.path[:0]=[r'I:/Expeditions/Toolkit/plates', r'I:/Expeditions/Toolkit']; import platemod as m; from PIL import Image; k=m.mods_kit; m.mods_kit=lambda: {a: b for a, b in k().items() if int(b['mod']) == 9100012}; P=m.saved_plates(); m.apply_mods(P, m.encode({'platemaker_%s__d' % q['id']: m.texture(q['png']) for q in P}) if P else {}, m.encode({m.NRM: Image.new('RGB', (64, 64), (128, 128, 255))}), m.fitted_classes())"]],
+  "extends": "thunderbird.json",
+  "name": "tbird_57cc0",
+  "mod_id": "9100012",
+  "springs": {
+  "rear": 1.25
+ },
+ "engine_bay": {
+    "sound": [
+   1.12,
+   0.89,
+   0
+  ],
+  "steam": [
+      1.12,
+      0.85,
+      0
+    ],
+    "damage": [
+      [
+        0.85,
+        0.62,
+        -0.45
+      ],
+      [
+        2.15,
+        1.2,
+        0.45
+      ]
+    ]
+  },
+  "ui_name": "1957 Espolón Off Road Especial",
+  "ui_desc": "The CC0 '57 off-road build with the model's own factory hardtop. Test truck.",
+  "ui_badge": "TB3",
+  "body_glb": "I:/Expeditions/Custom 3D Assets/Thunderbird - Working Files/game_cc0/tube_heal/tbird57_cc0_game.glb",
+  "body_rust": "I:/Expeditions/Custom 3D Assets/Thunderbird - Working Files/game_cc0/tube_heal/paint/base_albedo.png",
+  "body_normal": null,
+  "body_length": 4.7901,
+  "body_chunks": 6,
+  "glass_part": 1,
+  "glass_solid": null,
+  "windshield": null,
+  "cage": {
+    "r": 0.022,
+    "cell": "steel",
+    "tubes": [
+      {
+        "name": "side",
+        "mirror": "copy",
+        "path": [
+          [
+            0.13,
+            0.625,
+            0.7
+          ],
+          [
+            0.13,
+            0.625,
+            1.3,
+            0.25
+          ],
+          [
+            0.13,
+            0.5,
+            1.63,
+            0.15
+          ],
+          [
+            -0.61,
+            0.5,
+            1.598,
+            0.25
+          ],
+          [
+            -0.88,
+            0.58,
+            1.335
+          ]
+        ]
+      },
+      {
+        "name": "header",
+        "mirror": "join",
+        "path": [
+          [
+            0.0,
+            0.5,
+            1.627
+          ],
+          [
+            0.12,
+            0.3,
+            1.672,
+            0.4
+          ],
+          [
+            0.12,
+            0.0,
+            1.672
+          ]
+        ]
+      },
+      {
+        "name": "rear",
+        "mirror": "join",
+        "path": [
+          [
+            -0.52,
+            0.5,
+            1.6
+          ],
+          [
+            -0.52,
+            0.28,
+            1.655,
+            0.35
+          ],
+          [
+            -0.52,
+            0.0,
+            1.655
+          ]
+        ]
+      },
+      {
+        "name": "rearx",
+        "mirror": "copy",
+        "path": [
+          [
+            -0.52,
+            0.5,
+            1.6
+          ],
+          [
+            -0.88,
+            -0.58,
+            1.335
+          ]
+        ]
+      }
+    ],
+    "plates": [
+      [
+        0.13,
+        0.625,
+        0.7
+      ],
+      [
+        -0.88,
+        0.58,
+        1.335
+      ]
+    ],
+    "addon": true,
+    "name": "Roll Cage",
+    "price": 1500,
+    "mass": 45,
+    "desc": "A bent-tube roll cage over the cab, its feet bolted inside. The roof rack clamps to its side rails."
+  },
+  "top": {
+    "price": 500,
+    "name": "Hardtop",
+    "desc": "The factory removable hardtop.",
+    "clear_header": 0.003
+  },
+  "hub_f_x": 1.436,
+  "hub_r_x": -1.21,
+  "arch_rise": 0.649,
+  "track": 0.876,
+  "headlamps": [
+    [
+      1.984,
+      0.7,
+      1.157
+    ],
+    [
+      1.984,
+      -0.7,
+      1.157
+    ]
+  ],
+  "tail_lamp_x": -2.144,
+  "tail": [
+    0.75,
+    1.03
+  ],
+  "steer": [
+    0.11,
+    1.28,
+    0.3
+  ],
+  "cockpit": [
+    -0.35,
+    1.7,
+    0.3
+  ],
+  "size_limits": {
+    "length": [
+      4.3,
+      5.8
+    ],
+    "width": [
+      1.6,
+      2.4
+    ],
+    "roof": [
+      1.6,
+      2.3
+    ],
+    "_note": "11-15: width min 1.8 -> 1.6. The flat-fender body is 1.80 wide (+-0.90); the old one measured 1.94 only because the black flares were part of it. The tube fenders are an add-on now."
+  },
+  "cab_dx": -1.6,
+  "cab_dz": -0.4,
+  "cab_ys": 0.67,
+  "coil_z": [
+    0.624,
+    0.95
+  ],
+  "shock_z": [
+    0.594,
+    0.95
+  ],
+  "ui_shot": {
+    "shot": "I:/Expeditions/Custom 3D Assets/Thunderbird - Working Files/reference/edit_front.png",
+    "base": "TBird57cc0",
+    "box": [
+      20,
+      80,
+      1455,
+      960
+    ],
+    "safe": [
+      0,
+      0,
+      1475,
+      1066
+    ]
+  },
+  "cdt_body": [
+    [
+      -2.3,
+      0.839,
+      -0.95
+    ],
+    [
+      2.34,
+      1.8,
+      0.95
+    ]
+  ],
+  "cdt_frame": [
+    [
+      -2.3,
+      0.654,
+      -0.65
+    ],
+    [
+      2.54,
+      0.667,
+      0.65
+    ]
+  ],
+  "driver": {
+    "pos": [
+      -0.31,
+      0.85,
+      0.3
+    ],
+    "wheel": [
+      0.11,
+      1.278,
+      0.3
+    ],
+    "view": [
+      -0.29,
+      1.48,
+      0.3
+    ],
+    "anim": "Scout"
+  },
+  "glass_cut": false,
+  "paint_sets": {
+    "base_shading": "I:/Expeditions/Custom 3D Assets/Thunderbird - Working Files/game_cc0/tube_heal/paint/base_sh.png",
+    "sets": [
+      {
+        "skin": "rust",
+        "albedo": "I:/Expeditions/Custom 3D Assets/Thunderbird - Working Files/game_cc0/tube_heal/paint/rust_wt.png",
+        "tint": "I:/Expeditions/Custom 3D Assets/Thunderbird - Working Files/game_cc0/tube_heal/paint/rust_cc.png",
+        "shading": "I:/Expeditions/Custom 3D Assets/Thunderbird - Working Files/game_cc0/tube_heal/paint/rust_sh.png",
+        "presets": [
+          [
+            "Tiffany Blue, swamp find",
+            [
+              148,
+              204,
+              198
+            ]
+          ]
+        ]
+      },
+      {
+        "skin": "clean",
+        "albedo": "I:/Expeditions/Custom 3D Assets/Thunderbird - Working Files/game_cc0/tube_heal/paint/clean_wt.png",
+        "tint": "I:/Expeditions/Custom 3D Assets/Thunderbird - Working Files/game_cc0/tube_heal/paint/clean_cc.png",
+        "shading": "I:/Expeditions/Custom 3D Assets/Thunderbird - Working Files/game_cc0/tube_heal/paint/clean_sh.png",
+        "presets": [
+          [
+            "Tiffany Blue, white and navy interior",
+            [
+              129,
+              216,
+              208
+            ],
+            [
+              236,
+              236,
+              230
+            ],
+            [20, 28, 50]
+          ],
+          [
+            "White, white and red interior",
+            [
+              236,
+              236,
+              230
+            ],
+            [
+              236,
+              236,
+              230
+            ],
+            [
+              150,
+              18,
+              30
+            ]
+          ],
+          [
+            "Wine Red, solid white interior",
+            [
+              98,
+              16,
+              34
+            ],
+            [
+              236,
+              236,
+              230
+            ],
+            [
+              236,
+              236,
+              230
+            ]
+          ],
+          [
+            "Navy Blue, white and Tiffany interior",
+            [20, 28, 50],
+            [
+              236,
+              236,
+              230
+            ],
+            [
+              129,
+              216,
+              208
+            ]
+          ],
+          [
+            "Rose Pink, white and red interior",
+            [
+              230,
+              148,
+              170
+            ],
+            [
+              236,
+              236,
+              230
+            ],
+            [
+              150,
+              18,
+              30
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  "rail_tail_inset": 0.32,
+  "tyres": {
+    "sizes": [
+      0.457,
+      0.483,
+      0.495
+    ],
+    "no_lift_max": 0.46
+  },
+  "rack": {
+    "price": 1200,
+    "name": "Roof Rack",
+    "desc": "A low rack shaped to the hardtop, clamped to the roll cage.",
+    "front": 0.2,
+    "back": -0.8,
+    "half_width": 0.52,
+    "gap": 0.014,
+    "feet": [
+      [
+        0.04,
+        1.627
+      ],
+      [
+        -0.46,
+        1.605
+      ]
+    ],
+    "rail_y": 0.5,
+    "cell": "steel",
+    "lightbar": {
+      "price": 800,
+      "name": "LED Light Bar",
+      "desc": "A 40-inch LED bar on the roof rack's front edge.",
+      "cells": 18,
+      "rows": 2,
+      "lift": 0.05
+    },
+    "gear": {
+      "inset": 0.04,
+      "items": {
+        "fuel": {
+          "glb": "I:/Expeditions/Custom Items/Espolon Rack Gear/Tripo/fuel_pack.glb",
+          "fit": 0.4,
+          "capacity": 15,
+          "price": 200,
+          "mass": 12
+        },
+        "parts": {
+          "glb": "I:/Expeditions/Custom Items/Espolon Rack Gear/Tripo/parts_case.glb",
+          "fit": 0.44,
+          "capacity": 50,
+          "price": 200,
+          "mass": 15
+        },
+        "battery": {
+          "glb": "I:/Expeditions/Custom Items/Espolon Rack Gear/Tripo/battery_pack.glb",
+          "fit": 0.44,
+          "capacity": 5,
+          "price": 200,
+          "mass": 15
+        }
+      }
+    }
+  },
+  "fullrack": {
+    "order": "orders/espolon.json",
+    "price": 2500,
+    "mass": 70,
+    "name": "Expedition Rack",
+    "desc": "A full-length rack styled with the car: raked prow, fin wings, chrome caps. Carries the metal detector or a drone carrier.",
+    "lightbar": {
+      "price": 800,
+      "cells": 18,
+      "rows": 2
+    },
+    "deck": {
+      "price": 400,
+      "mass": 12,
+      "name": "Cargo Deck (Expedition Rack)",
+      "desc": "Aluminium tie-down tracks on the expedition rack: four supply slots up front, and behind them the roof-top tent or the Rear Tie-Downs' nine slots."
+    },
+    "tent": {
+      "glb": "I:/Expeditions/Custom Items/CJ-7 Roof Top Tent/reference/rtt_source.glb",
+      "faces": 30000,
+      "tex": 2048,
+      "price": 2500,
+      "mass": 70,
+      "name": "Roof Top Tent (Expedition Rack)",
+      "desc": "A soft-shell roof-top tent in its travel cover on the Cargo Deck's tracks, with camp supplies packed round it: 45 fuel, 150 spare parts, 15 battery charge.",
+      "capacity": {
+        "FuelCapacity": 45,
+        "RepairsCapacity": 150,
+        "ElectricChargeCapacity": 15
+      },
+      "albedo": "I:/Expeditions/Custom Items/CJ-7 Roof Top Tent/tex_albedo.png",
+      "normal": "I:/Expeditions/Custom Items/CJ-7 Roof Top Tent/tex_normal.png"
+    },
+    "tiedowns": {
+      "price": 200,
+      "mass": 6,
+      "name": "Rear Tie-Downs (Expedition Rack)",
+      "desc": "Tie-down tracks across the back of the Cargo Deck: nine more supply slots in place of the roof-top tent."
+    },
+    "boards": {
+      "glb": "I:/Expeditions/Custom Items/CJ-7 Roof Rack/Tripo/maxtrax_mkii.glb",
+      "albedo": "I:/Expeditions/Custom Items/CJ-7 Roof Rack/tex_cj7_maxtrax_d.png",
+      "tex": 2048,
+      "faces": 15000,
+      "price": 600,
+      "mass": 16,
+      "name": "Recovery Boards (Expedition Rack)",
+      "desc": "Two pairs of recovery boards on the pins of the rack's side wings, one pair a side."
+    }
+  },
+  "inventory": 4,
+  "detector": false,
+  "lamps": {
+    "head": [
+      2.045,
+      0.703,
+      1.156
+    ],
+    "tail": [
+      -2.168,
+      0.75,
+      1.02
+    ],
+    "reverse": [
+      -2.168,
+      0.75,
+      1.02
+    ]
+  },
+  "rocker": {
+    "x": [
+      0.88,
+      -0.65
+    ],
+    "z": [
+      0.64,
+      0.74
+    ],
+    "lip": 0.06,
+    "cell": "steel",
+    "addon": true,
+    "name": "Rocker Plates and Nerf Bars",
+    "price": 900,
+    "mass": 35,
+    "desc": "Black steel plates along the sills from flare to flare, with tube nerf bars bolted to them."
+  },
+  "build_nerf": true,
+  "nerf": {
+    "mounts": [
+      -0.4,
+      0.55
+    ],
+    "out": 0.93,
+    "z": 0.58,
+    "r": 0.035
+  },
+  "carrier": {
+    "price": 900,
+    "name": "Swing-Out Tire Carrier",
+    "desc": "A swing-out carrier on the rear bumper, with a mount for one spare wheel.",
+    "spare": {
+      "wheel": "heavy_mudtires_single_2",
+      "radius": 0.457,
+      "sizes": [
+        0.457,
+        0.483,
+        0.495
+      ],
+      "hub": [
+        -2.36,
+        0.0,
+        1.076
+      ],
+      "price": 500,
+      "axis": [
+        -0.906,
+        0.0,
+        0.423
+      ]
+    }
+  },
+  "bumper_addons": {
+    "front": {
+      "stock": {
+        "name": "Factory Chrome Front Bumper",
+        "desc": "The 1957 factory chrome bumper, as the car left the line."
+      },
+      "offroad": {
+        "name": "Off-Road Front Bumper",
+        "desc": "A steel off-road bumper with a hoop, winch plate and shackle mounts.",
+        "price": 1800,
+        "mass": 70
+      }
+    },
+    "rear": {
+      "stock": {
+        "name": "Factory Chrome Rear Bumper",
+        "desc": "The 1957 factory chrome rear bumper."
+      },
+      "offroad": {
+        "name": "Off-Road Rear Bumper",
+        "desc": "A steel off-road rear bumper with shackle mounts. The swing-out tire carrier bolts to it.",
+        "price": 1500,
+        "mass": 55
+      }
+    }
+  },
+  "chassis": {
+    "blend": "I:/Expeditions/Custom Items/Espolon Chassis/work/gaz_espolon.blend",
+    "glb": "I:/Expeditions/Custom Items/Espolon Chassis/gaz69/gaz-69_vehicle_chassis__frame.glb",
+    "material": "M_Gaz69_Chassis_01",
+    "tex": 2048,
+    "case_x": 0.1,
+    "credit": "GAZ-69 Vehicle Chassis / Frame by petar.gachev (Sketchfab, CC BY 4.0)"
+  },
+  "powertrain": {
+    "lock": false,
+    "engines": [
+      {
+        "name": "y_block_312",
+        "ui_name": "312 Y-Block V8",
+        "ui_desc": "The '57's own 312 Thunderbird Special V8. Smooth and dependable, but tired after decades of sitting. Enough to get home, not enough to go far.",
+        "torque": 62000,
+        "fuel": 2.8,
+        "damage": 120,
+        "responsiveness": 0.06,
+        "price": 1000
+      },
+      {
+        "name": "windsor_351",
+        "ui_name": "351 Windsor V8",
+        "ui_desc": "Ford's 5.8-litre Windsor small-block from 1969, with a tall deck and long stroke built for low-end torque. Swapped in for the tired Y-block, it pulls hard through mud and up climbs, and burns more fuel doing it.",
+        "torque": 88000,
+        "fuel": 3.4,
+        "damage": 140,
+        "responsiveness": 0.05,
+        "price": 9000
+      }
+    ],
+    "gearboxes": [
+      {
+        "name": "fordomatic",
+        "ui_name": "Ford-O-Matic 3-Speed",
+        "ui_desc": "The factory Ford-O-Matic automatic: three speeds and a low hold. Easy to drive, but it slips and runs hot when the going gets deep.",
+        "gears": [
+          2.5,
+          6.0,
+          12.0
+        ],
+        "high": null,
+        "reverse": 2.0,
+        "fuel": 2.1,
+        "awd": 1.5,
+        "damage": 110,
+        "price": 1000
+      },
+      {
+        "name": "granny_4spd",
+        "ui_name": "Granny 4-Speed Manual",
+        "ui_desc": "A truck-pattern 4-speed with a deep granny first. Slow on the road, but it crawls over rock and through mud without stalling.",
+        "gears": [
+          1.2,
+          4.0,
+          8.0,
+          14.0
+        ],
+        "high": 9.0,
+        "reverse": 1.5,
+        "lower_plus": true,
+        "fuel": 2.4,
+        "awd": 1.55,
+        "damage": 140,
+        "price": 6000
+      },
+      {
+        "name": "c6_crawler",
+        "ui_name": "C6 Automatic + Crawler T-Case",
+        "ui_desc": "A heavy-duty C6 automatic behind a 4-speed crawler transfer case. Every range and gear is yours to pick, from a dead crawl to highway speed.",
+        "gears": [
+          1.5,
+          3.0,
+          5.5,
+          8.5,
+          12.0,
+          16.0
+        ],
+        "high": 12.0,
+        "reverse": 1.5,
+        "lower_plus": true,
+        "manual": true,
+        "fuel": 2.3,
+        "awd": 1.5,
+        "damage": 150,
+        "price": 14000
+      }
+    ],
+    "lockers": {
+      "ui_name": "Selectable Lockers",
+      "ui_desc": "Selectable lockers front and rear. Flip the switch and both wheels on an axle turn together, so one spinning tyre can't stop the truck.",
+      "price": 3500
+    }
+  },
+  "wheel_sets": {
+    "radius": 0.457,
+    "stock_width": 0.65,
+    "stock_offset": 0.0,
+    "mods": [
+      {
+        "dir": "~/Documents/My Games/Expeditions/base/Mods/.modio/mods/3814860",
+        "pak": "fjbruiser_Ultimate.pak",
+        "types": [
+          "Stock-ish KrawlerRunner",
+          "Stock-ish MudRunner-Terrain",
+          "Stock-ish SwampRunner SX2",
+          "Stock-ish BajaRunner Boss X",
+          "Stock-ish GrapplerRunner",
+          "Stock-ish TrepadorRunner",
+          "Stock-ish BajaRunner Pro X",
+          "Stock-ish SwampRunner",
+          "Stock-ish BogRunner",
+          "Redline KrawlerRunner",
+          "Redline MudRunner-Terrain",
+          "Redline SwampRunner SX2",
+          "Redline BajaRunner Boss X",
+          "Redline GrapplerRunner",
+          "Redline TrepadorRunner",
+          "Redline BajaRunner Pro X",
+          "Redline SwampRunner",
+          "Redline BogRunner",
+          "Cheater KrawlerRunner",
+          "Cheater MudRunner-Terrain",
+          "Cheater SwampRunner SX2",
+          "Cheater BajaRunner Boss X",
+          "Cheater GrapplerRunner",
+          "Cheater TrepadorRunner",
+          "Cheater BajaRunner Pro X",
+          "Cheater SwampRunner",
+          "Cheater BogRunner"
+        ],
+        "radius": 1.0,
+        "width": 0.73
+      },
+      {
+        "dir": "~/Documents/My Games/Expeditions/base/Mods/.modio/mods/4066201",
+        "pak": "ir69broncottc.pak",
+        "types": [
+          "wheels_mod_ir69broncottc"
+        ],
+        "radius": 1.05,
+        "width": 0.8
+      }
+    ]
+  },
+  "rock_lights": {
+    "price": 650,
+    "mass": 4,
+    "kingpin_z": 0.68,
+    "tyre_r": 0.495,
+    "tyre_half_w": 0.149,
+    "wheels": [
+      [
+        1.436,
+        0.534,
+        0.8
+      ],
+      [
+        -1.21,
+        0.534,
+        0.8
+      ]
+    ],
+    "_note": "GAZ frame ray-cast 11-14 (export space): front rail outer face flat at |z| 0.419 (height 0.78-0.80, x 0.80); rear rail outer face |z| 0.452 at x -0.55 h 0.60; rail bottoms 0.609 (x 0.25) and 0.593 (x -0.40)",
+    "pods": [
+      [
+        "front_well",
+        [
+          0.8,
+          0.785,
+          0.42
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0.35,
+          -0.8,
+          0.8
+        ],
+        0.03
+      ],
+      [
+        "rear_well",
+        [
+          -0.55,
+          0.6,
+          0.453
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          -0.35,
+          -0.8,
+          0.8
+        ],
+        0.03
+      ],
+      [
+        "under_front",
+        [
+          0.25,
+          0.609,
+          0.415
+        ],
+        [
+          0,
+          -1,
+          0
+        ],
+        [
+          0,
+          -1,
+          0.3
+        ],
+        0.012
+      ],
+      [
+        "under_rear",
+        [
+          -0.4,
+          0.593,
+          0.445
+        ],
+        [
+          0,
+          -1,
+          0
+        ],
+        [
+          0,
+          -1,
+          0.3
+        ],
+        0.012
+      ]
+    ]
+  },
+  "tube_fenders": {
+    "fit": "fits/espolon.json",
+    "order": "orders/espolon.json",
+    "name": "Tube Fenders",
+    "price": 1400,
+    "mass": 45,
+    "desc": "Flat-top tube fenders on two rails, built to the body's own lines, in place of the stock flares. They stand on the rock sliders.",
+    "stock": {
+      "name": "Stock Flares",
+      "desc": "The black bolt-on flares the Espolón came with.",
+      "price": 0,
+      "mass": 15
+    }
+  }
+}

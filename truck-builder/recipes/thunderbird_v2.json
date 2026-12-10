@@ -1,0 +1,56 @@
+{
+ "extends": "thunderbird.json",
+ "body_glb": "I:/Expeditions/Custom 3D Assets/Thunderbird - Working Files/views_v2/tbird_v2_game.glb",
+ "body_rust": "I:/Expeditions/Custom 3D Assets/Thunderbird - Working Files/views_v2/tbird_v2_game_albedo.png",
+ "body_normal": "I:/Expeditions/Custom 3D Assets/Thunderbird - Working Files/views_v2/tbird_v2_game_normal.png",
+ "glass_part": 1,
+ "glass_solid": null,
+ "windshield": null,
+ "top": {
+  "price": 500,
+  "name": "Hardtop",
+  "desc": "The factory removable hardtop."
+ },
+ "hub_f_x": 1.91,
+ "hub_r_x": -1.49,
+ "cab_dx": -1.6,
+ "cab_dz": -0.4,
+ "cab_ys": 0.67,
+ "cockpit": [
+  -0.28,
+  1.85,
+  0.4
+ ],
+ "steer": [
+  0.02,
+  1.5,
+  0.4
+ ],
+ "floor": 0.888,
+ "track": 0.99,
+ "tail": [
+  0.876,
+  1.14
+ ],
+ "name": "tbird_57v2",
+ "mod_id": "9100011",
+ "ui_name": "1957 Thunderbird Rig v2 (Test)",
+ "ui_desc": "Rebuilt from a clean four-view Tripo model; side-by-side test with the first Thunderbird.",
+ "ui_badge": "TB2",
+ "ui_shot": {
+  "shot": "I:/Expeditions/Custom 3D Assets/Thunderbird - Working Files/reference/edit_front.png",
+  "base": "TBird57v2",
+  "box": [
+   20,
+   80,
+   1455,
+   960
+  ],
+  "safe": [
+   0,
+   0,
+   1475,
+   1066
+  ]
+ }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "md1_beadlock",
+  "ui": "MD-1 Beadlock",
+  "desc": "Drone beadlock: {colour} beadlock ring on a black rim, black bolts.",
+  "base": "wheels_drone_cargo",
+  "profile": "window_beadlock",
+  "tyre_prefix": "MD-1",
+  "trim_rgb": [22, 22, 24], "trim_shading": [180, 120, 255],
+  "back_rgb": [14, 14, 14], "back_shading": [0, 140, 220],
+  "bolt_rgb": [30, 30, 32], "bolt_shading": [220, 60, 255],
+  "cap_rgb": [22, 22, 24],
+  "colours": {
+    "orange": ["Safety Orange", [242, 92, 8]],
+    "black": ["Black", [24, 24, 26]]
+  },
+  "lug_pattern": [8, 0],
+  "target": {"media_truck": "md1_detector"}
+}

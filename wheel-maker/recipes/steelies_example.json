@@ -1,0 +1,11 @@
+{
+  "name": "my_steelies",
+  "ui": "Steelie",
+  "base": "wheels_heavy_single",
+  "profile": "steelie",
+  "colours": {
+    "black": ["Gloss Black", [18, 18, 20]],
+    "white": ["White", [236, 236, 230]]
+  },
+  "target": {"mod_dir": "%USERPROFILE%/Documents/My Games/Expeditions/base/Mods/.modio/mods/<id>", "truck": "my_truck"}
+}

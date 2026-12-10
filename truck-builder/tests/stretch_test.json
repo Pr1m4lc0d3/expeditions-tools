@@ -1,0 +1,25 @@
+{
+ "extends": "../recipes/wanderer.json",
+ "name": "tb_stretch_test",
+ "ui_name": "Truck Builder Test",
+ "mod_id": "9100099",
+ "ui_desc": "Test build.",
+ "body_length": 4.4,
+ "cut_cab": true,
+ "rear_door_seals": false,
+ "rusty_glass": false,
+ "size_limits": {
+  "length": [
+   3.9,
+   5.2
+  ],
+  "width": [
+   2.0,
+   3.3
+  ],
+  "roof": [
+   2.0,
+   2.85
+  ]
+ }
+}

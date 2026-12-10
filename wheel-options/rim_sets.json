@@ -1,0 +1,113 @@
+{
+ "wlib_scout800": {
+  "stock": "wheels_scout2",
+  "trucks": [
+   "harvester_scout_800"
+  ],
+  "rims": 19
+ },
+ "wlib_actaeon": {
+  "stock": "wheels_medium_double_front",
+  "trucks": [
+   "tuz_16_actaeon",
+   "tuz_16_actaeon_PT",
+   "tuz_16_actaeon_ultimate"
+  ],
+  "rims": 13
+ },
+ "wlib_c5": {
+  "stock": "wheels_scout2",
+  "trucks": [
+   "don_71",
+   "don_71_ultimate",
+   "afim_hornet",
+   "siro_72",
+   "cotco_canyon"
+  ],
+  "rims": 18
+ },
+ "wlib_c5_khan317": {
+  "stock": "wheels_khan_317_sentinel",
+  "trucks": [
+   "khan_317_sentinel"
+  ],
+  "rims": 18
+ },
+ "wlib_l5": {
+  "stock": "wheels_scout2",
+  "trucks": [
+   "khan_lo4f"
+  ],
+  "rims": 18
+ },
+ "wlib_l6": {
+  "stock": "wheels_scout2",
+  "trucks": [
+   "shiba_overlander"
+  ],
+  "rims": 18
+ },
+ "wlib_dart": {
+  "stock": "wheels_scout_shiba_dart_srv",
+  "trucks": [
+   "shiba_dart_srv"
+  ],
+  "rims": 18
+ },
+ "wlib_raptor": {
+  "stock": "wheels_ford_f150_raptor",
+  "trucks": [
+   "ford_f150_raptor"
+  ],
+  "rims": 18
+ },
+ "wlib_y10": {
+  "stock": "wheels_scout_yar_87",
+  "trucks": [
+   "yar_87"
+  ],
+  "rims": 13
+ },
+ "wlib_y10_pug": {
+  "stock": "wheels_scout_collie_PUG_293",
+  "trucks": [
+   "collie_PUG_293"
+  ],
+  "rims": 13
+ },
+ "wlib_g6": {
+  "stock": "wheels_scout_yar_87",
+  "trucks": [
+   "tuz_302_capricon"
+  ],
+  "rims": 13
+ },
+ "wlib_m5": {
+  "stock": "wheels_scout_yar_87",
+  "trucks": [
+   "khan_39_marshall"
+  ],
+  "rims": 18
+ },
+ "wlib_k6": {
+  "stock": "wheels_tuz_93_kelpie",
+  "trucks": [
+   "tuz_93_kelpie"
+  ],
+  "rims": 13
+ },
+ "wlib_traun": {
+  "stock": "wheels_traun_br0d",
+  "trucks": [
+   "traun_br0d"
+  ],
+  "rims": 18
+ },
+ "wlib_f450": {
+  "stock": "wheels_ford_f450_limited",
+  "trucks": [
+   "ford_f450_limited"
+  ],
+  "rims": 8
+ }
+}

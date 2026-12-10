@@ -1,0 +1,182 @@
+{
+  "truck": "thunderbird_cc0",
+  "recipe": "recipes/thunderbird_cc0.json",
+  "fit": "fits/espolon.json",
+  "style": {
+    "family": "espolon"
+  },
+  "request": "Tube fender armor upgrading the Espol\u00f3n's flares: the CJ-7 front flare's build (two rails, flat sheet), flat like the Jeep, fit seamlessly against the body, heal the fenders, black inside the flare, a straight jaunt to the back hump.",
+  "pieces": [
+    {
+      "kind": "tube_flares",
+      "corner": 0.05,
+      "flat": true,
+      "hug": true,
+      "heal": true,
+      "liner": true,
+      "lands": {
+        "front": [
+          "post on the body under the headlamp",
+          "the rock slider's top plate"
+        ],
+        "rear": [
+          "the rock slider's top plate",
+          "into the body"
+        ]
+      },
+      "needs": [
+        "rocker"
+      ],
+      "replaces": "flares",
+      "lines": {
+        "front": {
+          "pts": [
+            [
+              1.88,
+              1.02
+            ],
+            [
+              1.855,
+              1.12
+            ],
+            [
+              1.18,
+              1.245
+            ],
+            [
+              0.9,
+              0.965
+            ],
+            [
+              0.807,
+              0.745
+            ]
+          ],
+          "reach": [
+            [
+              0.0,
+              0.0762
+            ],
+            [
+              0.069,
+              0.0762
+            ],
+            [
+              0.552,
+              0.1524
+            ],
+            [
+              1.0,
+              0.1524
+            ]
+          ],
+          "leg": 0.16,
+          "post": true
+        },
+        "rear": {
+          "pts": [
+            [
+              -0.625,
+              0.785
+            ],
+            [
+              -0.84,
+              1.14
+            ],
+            [
+              -1.415,
+              1.14
+            ],
+            [
+              -1.7,
+              0.94
+            ],
+            [
+              -1.78,
+              0.75
+            ]
+          ],
+          "reach": [
+            [
+              0.0,
+              0.1524
+            ],
+            [
+              1.0,
+              0.1524
+            ]
+          ],
+          "leg": 0.16
+        }
+      }
+    },
+    {
+      "kind": "roof_rack",
+      "length": "full",
+      "request": "full-length rack, raked prow, fin wings, rear legs to the bumper, spread front rail, clamped to the cage (owner 11-15)",
+      "shape": {
+        "lip": 0.08,
+        "w0": 0.55,
+        "ws": 0.66,
+        "ww": 0.8,
+        "front": 0.26,
+        "tail": -2.39,
+        "tip": 0.44,
+        "drop": 0.17,
+        "flare": [
+          -0.5,
+          -1.4
+        ],
+        "kick": [
+          -0.45,
+          -0.7
+        ]
+      },
+      "front": {
+        "mount": "cage_clamp",
+        "rail": "spread",
+        "clamps": [
+          0.04,
+          -0.46
+        ]
+      },
+      "rear": {
+        "legs": "to_bumper_ends",
+        "top": [
+          -1.88,
+          0.8
+        ],
+        "elbow": [
+          -2.2,
+          1.025,
+          1.06
+        ],
+        "foot_at": -2.115,
+        "foot_in": 0.022,
+        "foot_size": 0.044
+      },
+      "wings": true,
+      "carry": [
+        "detector",
+        "drone"
+      ],
+      "needs": [
+        "cage"
+      ]
+    }
+  ],
+  "approved": {
+    "tube_flares": {
+      "by": "owner",
+      "date": "2026-11-17",
+      "geometry": "57a817a5d6eea4f7f41673cd06e744f1b09955edbd6c7534c0be0d30fcd90aae",
+      "note": "owner in game 2026-11-17 05:41: \"Looks right\" (install 20:36, this geometry)"
+    },
+    "roof_rack": {
+      "by": "owner",
+      "date": "2026-11-17",
+      "geometry": "7fda309431eefdfd47f060064aa5e77dd45a77d86df2b2f2869efb2f0035e54b",
+      "note": "owner 2026-11-17 19:41 \"Yes, switch it\": the designed rack, within 1.17 mm of the installed one, all six checks passing"
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+ "_note": "The Espolón ('57 Thunderbird, mod 9100012) as installed 11-15, for the tube fender work. Wheels: 39 in (r 0.495), the biggest the truck offers (11-15: the owner's drawn fender lines and the per-size spares are 36/38/39; the 11-08 '42 in for certain' no longer drives the fenders); half width 0.20 (wheels_heavy_single Width 0.65 x 0.533 = 0.35; the Bronco TSL's 0.85 would be 0.45); centre z 0.8 + the largest OffsetZ 0.025; up = the largest SuspensionMax (Crawler 0.085); steer 33 deg (truck XML). Flares are baked into the body; their labels come from the builder's blend. 11-15 20:52: track widened 3 in a side (owner: tyres poke ~1 in past the 6 in flares): centre z 0.876 + 0.025.",
+ "mod_dir": "~/Documents/My Games/Expeditions/base/Mods/.modio/mods/9100012",
+ "pak": "tbird_57cc0.pak",
+ "truck_mesh": "trucks_tbird_57cc0",
+ "truck_frames": {
+  "glass": "glass"
+ },
+ "addons": {
+  "hardtop": {
+   "mesh": "trucks_tuning_tbird_57cc0_roof"
+  },
+  "cage": {
+   "mesh": "trucks_tuning_tbird_57cc0_cage"
+  },
+  "fullrack": {
+   "mesh": "trucks_tuning_tbird_57cc0_fullrack"
+  },
+  "front_bumper": {
+   "mesh": "trucks_tuning_tbird_57cc0_fbumper"
+  },
+  "rear_bumper": {
+   "mesh": "trucks_tuning_tbird_57cc0_rbumper"
+  },
+  "carrier": {
+   "mesh": "trucks_tuning_tbird_57cc0_carrier"
+  },
+  "spare": {
+   "mesh": "trucks_tuning_tbird_57cc0_spare"
+  },
+  "rockers": {
+   "mesh": "trucks_tuning_tbird_57cc0_rocker"
+  }
+ },
+ "blend": {
+  "file": "I:/Expeditions/Custom 3D Assets/Thunderbird - Working Files/tbird57_cc0_offroad_tripo.blend",
+  "labels": {
+   "skin": [
+    "body",
+    "door-left",
+    "door-right",
+    "hood",
+    "trunkhood"
+   ],
+   "flares": [
+    "flare_LF",
+    "flare_LR",
+    "flare_RF",
+    "flare_RR"
+   ],
+   "flare_bolts": [
+    "flare_bolts_"
+   ],
+   "wheeltubs": [
+    "wheeltub_"
+   ]
+  },
+  "to_engine": {
+   "dy": 0.433
+  }
+ },
+ "wheels": {
+  "hub_f_x": 1.436,
+  "hub_r_x": -1.21,
+  "hub_y": 0.534,
+  "radius": 0.495,
+  "half_width": 0.2,
+  "centre_z": 0.9012,
+  "up": 0.085,
+  "steer_deg": 33
+ }
+}

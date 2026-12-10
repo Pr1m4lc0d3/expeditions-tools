@@ -1,0 +1,20 @@
+{
+  "name": "expedition_beadlock",
+  "ui": "Expedition Beadlock",
+  "desc": "Cast beadlock: black face with nine windows, black centre cap, {colour} beadlock ring, 36 zinc bolts.",
+  "base": "wheels_krs_63_pathfinder",
+  "profile": "window_beadlock",
+  "trim_rgb": [22, 22, 24], "trim_shading": [0, 115, 235],
+  "back_rgb": [14, 14, 15],
+  "paint_shading": [0, 50, 235],
+  "bolt_rgb": [196, 178, 112], "bolt_shading": [255, 70, 235],
+  "cap_rgb": [16, 16, 18], "cap_shading": [0, 30, 235],
+  "colours": {
+    "orange": ["Orange", [232, 96, 18]],
+    "black": ["Black", [24, 24, 26]],
+    "red": ["Red", [170, 24, 24]],
+    "blue": ["Blue", [24, 70, 170]],
+    "green": ["Green", [40, 120, 50]],
+    "white": ["White", [232, 232, 228]]
+  }
+}

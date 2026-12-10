@@ -1,0 +1,3340 @@
+{
+ "extends": "wanderer.json",
+ "name": "cybertruck",
+ "ui_name": "OREV Overlander",
+ "ui_desc": "Off Road Electric Vehicle. A stainless wedge on nine inches of long-travel lift and mud tires up to 48 in, caged in tube from the bumper back. Three motors give full torque from a dead stop, and there's no engine note to warn the mud it's coming. The bed carries the tent, the detector or the drones. The nearest charger is a long way back.",
+ "mod_id": "9100070",
+ "category": "scout",
+ "ui_badge": "CT",
+ "ui_shot": {
+  "shot": "I:/Expeditions/Custom Items/Cybertruck/Reference/garage_shot_1126_clean.png",
+  "base": "Cybertruck",
+  "box": [
+   820,
+   150,
+   1740,
+   900
+  ],
+  "safe": [
+   490,
+   175,
+   2000,
+   1030
+  ]
+ },
+ "body_glb": "I:/Expeditions/Custom Items/Cybertruck/work/game/cybertruck_game_open_noint_m.glb",
+ "interior": {
+  "glb": "I:/Expeditions/Custom Items/Cybertruck/Interior/interior.glb",
+  "d": "I:/Expeditions/Custom Items/Cybertruck/Interior/tex/interior_d.png",
+  "n": "I:/Expeditions/Custom Items/Cybertruck/Interior/tex/interior_n.png",
+  "sh": "I:/Expeditions/Custom Items/Cybertruck/Interior/tex/interior_sh.png",
+  "variants": {
+   "red": "I:/Expeditions/Custom Items/Cybertruck/Interior/tex/interior_d_red.png",
+   "tan": "I:/Expeditions/Custom Items/Cybertruck/Interior/tex/interior_d_tan.png",
+   "light": "I:/Expeditions/Custom Items/Cybertruck/Interior/tex/interior_d_light.png"
+  },
+  "skins": {
+   "wrap_aa1818": "red",
+   "wrap_4b5320": "tan",
+   "wrap_1846aa": "light"
+  },
+  "_e_note": "11-29 15:5x restored: the 15:2x glass test was a misread (owner meant the bed cap glass); screen glow back",
+  "e": "I:/Expeditions/Custom Items/Cybertruck/Interior/tex/interior_e.png"
+ },
+ "body_rust": "I:/Expeditions/Custom Items/Cybertruck/work/game/paint/base_albedo.png",
+ "body_normal": "I:/Expeditions/Custom Items/Cybertruck/work/game/body_albedo_normal.png",
+ "body_length": 5.885,
+ "body_front": "-y",
+ "body_chunks": 4,
+ "glass_part": 1,
+ "glass_cut": false,
+ "glass_solid": null,
+ "windshield": null,
+ "glass": [
+  40,
+  46,
+  48,
+  120
+ ],
+ "glass_outside": [
+  9,
+  11,
+  13,
+  208
+ ],
+ "cut_cab": false,
+ "build_dash": false,
+ "build_nerf": false,
+ "build_rear_bumper": false,
+ "gear": false,
+ "paint": false,
+ "detector": false,
+ "check_floor": false,
+ "rear_door_seals": false,
+ "rusty_glass": false,
+ "bumper_worn": false,
+ "tail_lamps": false,
+ "independent": true,
+ "chassis": {
+  "blend": "I:/Expeditions/Custom Items/Cybertruck/Frame/chassis/cyber_chassis_lt_beefy.blend",
+  "glb": "I:/Expeditions/Custom Items/Cybertruck/Frame/chassis/cyber_chassis_longtravel.glb",
+  "material": "cyber_chassis",
+  "drop": [
+   "pack"
+  ],
+  "tex": 4096,
+  "case_x": 0.16,
+  "_note": "11-22 owner: coilover long-travel set in as the truck's suspension, laid out against the real game wheel (Frame/review_v11/lt/PARAMS.txt): 44 cm scout mud tyre + beadlock on it, track 0.9695 (LT +2.5 in + 2 cm spacer). Before: cyber_chassis_stock (11-21). Rails, shafts, coilovers and links below are the builder's own solid-axle parts: the chassis replaces them, so they only have to be plausible. 11-26: arms = Frame/beefy_arms.py tube A-arms (owner \"Yes, all three\"), blend cyber_chassis_lt_beefy (was cyber_chassis_lt_wide.blend)."
+ },
+ "tyres": {
+  "sizes": [
+   0.508,
+   0.6096
+  ],
+  "no_lift_max": 0.508
+ },
+ "size_limits": {
+  "length": [
+   5.4,
+   6.6
+  ],
+  "width": [
+   1.9,
+   2.75
+  ],
+  "roof": [
+   1.9,
+   2.4
+  ]
+ },
+ "headlamps": [
+  [
+   2.81,
+   0.7,
+   1.215
+  ],
+  [
+   2.81,
+   -0.7,
+   1.215
+  ]
+ ],
+ "tail_lamp_x": -2.95,
+ "lamps": {
+  "head": [
+   2.81,
+   0.7,
+   1.215
+  ],
+  "tail": [
+   -2.95,
+   0.8,
+   1.52
+  ],
+  "reverse": [
+   -2.95,
+   0.5,
+   1.52
+  ],
+  "_note": "(forward, side +left, up), as truck_xml.place_lamps reads them. 11-21 first build had side and up swapped: stop lamps 1.52 m out and 0.8 m up (owner screenshot). Head on the front light bar (up 1.17-1.26, +-0.90), tail/stop at the ends of the tailgate light bar (Rear_light.002: up 1.51-1.54, +-0.85), reverse inboard on the same bar."
+ },
+ "driver": {
+  "pos": [
+   0.79,
+   0.88,
+   0.535
+  ],
+  "wheel": [
+   1.1,
+   1.27,
+   0.535
+  ],
+  "view": [
+   0.73,
+   1.85,
+   0.535
+  ],
+  "anim": "Scout",
+  "view_dir": [
+   1,
+   -0.2,
+   0
+  ],
+  "legs": [
+   0,
+   0,
+   -0.1
+  ],
+  "_note_1129": "owner 19:06 'Dude needs to sit differently', 19:14 'Yes, move them': vanilla Scout trucks put the wheel ~0.31 ahead / 0.39 above Pos (OREV had 0.62 / 0.41) -> Pos (0.48,0.86) -> (0.79,0.88), front seats +0.31 (Interior/build_interior.py SEAT_FWD), camera +0.31 (keeps its place relative to the head), LegsOffset (0;.15;.05) -> (0;0;-0.1)"
+ },
+ "sb": 1.0,
+ "suspension_xml": "I:/Expeditions/Custom Items/Cybertruck/work/s_cybertruck_src.xml",
+ "hub_y": 0.508,
+ "tyre_max": 0.508,
+ "arch_rise": 0.6098,
+ "hub_f_x": 2.1263,
+ "hub_r_x": -1.7399,
+ "track": 1.0995,
+ "floor": 0.467,
+ "roof_y": 2.03,
+ "nose_x": 2.9425,
+ "tail_x": -2.9425,
+ "half_width": 1.015,
+ "rail_x": [
+  -2.4,
+  2.5
+ ],
+ "rail_top": [
+  [
+   -2.4,
+   0.56
+  ],
+  [
+   2.5,
+   0.56
+  ]
+ ],
+ "cross": [
+  [
+   -1.6,
+   0.45,
+   0.55
+  ],
+  [
+   0.16,
+   0.45,
+   0.55
+  ],
+  [
+   1.9,
+   0.45,
+   0.55
+  ]
+ ],
+ "coilover": {
+  "F": {
+   "coil": [
+    2.13,
+    0.655
+   ],
+   "shock": [
+    2.0,
+    0.645
+   ]
+  },
+  "R": {
+   "coil": [
+    -1.84,
+    0.65
+   ],
+   "shock": [
+    -1.7,
+    0.645
+   ]
+  }
+ },
+ "coil_z": [
+  0.6,
+  0.9
+ ],
+ "shock_z": [
+  0.57,
+  0.9
+ ],
+ "shaft_a": [
+  0.36,
+  0.63,
+  0.0
+ ],
+ "shaft_b": [
+  1.73,
+  0.508,
+  0.0
+ ],
+ "shaft_ra": [
+  -0.02,
+  0.63,
+  0.0
+ ],
+ "shaft_rb": [
+  -1.41,
+  0.508,
+  0.0
+ ],
+ "link_pivot_y": 0.668,
+ "link_pivot_x": {
+  "F": 0.46,
+  "R": -0.12
+ },
+ "nerf": {
+  "mounts": [
+   0.0,
+   0.55
+  ],
+  "out": 1.14,
+  "z": 0.57,
+  "r": 0.035
+ },
+ "bumper_r": [
+  -2.79,
+  -3.03,
+  0.69,
+  0.93,
+  1.1
+ ],
+ "tail": [
+  0.8,
+  1.52
+ ],
+ "ch_zones": {
+  "mounts": [
+   -0.54,
+   -0.14,
+   0.26,
+   0.66
+  ]
+ },
+ "steer": [
+  1.1,
+  1.27,
+  0.535
+ ],
+ "cockpit": [
+  0.42,
+  1.55,
+  0.535
+ ],
+ "cab_dx": 0.0,
+ "cab_dz": 0.0,
+ "cab_ys": 1.0,
+ "glass_fit": null,
+ "cdt_body": [
+  [
+   -2.92,
+   0.62,
+   -1.0
+  ],
+  [
+   2.92,
+   1.86,
+   1.0
+  ]
+ ],
+ "cdt_frame": [
+  [
+   -2.4,
+   0.47,
+   -0.6
+  ],
+  [
+   2.6,
+   0.62,
+   0.6
+  ]
+ ],
+ "powertrain": {
+  "lock": false,
+  "engines": [
+   {
+    "name": "cyber_dual_motor",
+    "ui_name": "Dual-Motor Drive",
+    "ui_desc": "One motor on each axle. Less pull than the Tri-Motor, but the battery goes further.",
+    "torque": 70000,
+    "fuel": 1.9,
+    "damage": 140,
+    "responsiveness": 0.08,
+    "price": 1000
+   },
+   {
+    "name": "cyber_tri_motor",
+    "ui_name": "Tri-Motor Electric Drive",
+    "ui_desc": "One motor up front and two at the rear, one per rear wheel, on a flat battery pack. Full torque from a standstill.",
+    "torque": 85000,
+    "fuel": 2.6,
+    "damage": 140,
+    "responsiveness": 0.08,
+    "price": 3000
+   },
+   {
+    "name": "cyber_quad_motor",
+    "ui_name": "Quad-Motor Crawler Drive",
+    "ui_desc": "A motor at every wheel. The most pull at a crawl, and the fastest drain on the battery.",
+    "torque": 110000,
+    "fuel": 3.3,
+    "damage": 160,
+    "responsiveness": 0.1,
+    "price": 7000
+   }
+  ],
+  "gearboxes": [
+   {
+    "name": "cyber_single_speed",
+    "ui_name": "Electric Drive Range Box",
+    "ui_desc": "A single-speed electric drive with a low range for crawling.",
+    "gears": [
+     1.6,
+     4.0,
+     9.0
+    ],
+    "high": 9.0,
+    "reverse": 1.6,
+    "lower_plus": true,
+    "fuel": 2.2,
+    "awd": 1.4,
+    "damage": 140,
+    "price": 1000
+   },
+   {
+    "name": "cyber_direct_drive",
+    "ui_name": "Direct Drive",
+    "ui_desc": "The road setup: no low range, longer legs on the highway, easier on the battery.",
+    "gears": [
+     2.2,
+     5.5
+    ],
+    "high": 10.5,
+    "reverse": 2.0,
+    "lower_plus": false,
+    "fuel": 2.0,
+    "awd": 1.6,
+    "damage": 120,
+    "price": 3000
+   },
+   {
+    "name": "cyber_crawl_box",
+    "ui_name": "Crawl Reduction Box",
+    "ui_desc": "A deep reduction stage ahead of the drive for rock and mud. Slow, strong, and hard to stall.",
+    "gears": [
+     1.0,
+     2.6,
+     6.0,
+     8.0
+    ],
+    "high": 9.0,
+    "reverse": 1.2,
+    "lower_plus": true,
+    "fuel": 2.4,
+    "awd": 1.2,
+    "damage": 170,
+    "price": 7000
+   }
+  ],
+  "only_own": true,
+  "_polish_1128": "torque into the vanilla scout range (stock motors 30k-100k, upgrades to 140k); upgrade prices = vanilla scout medians (engines/gearboxes 5,000: 3,000 + 7,000)",
+  "_default_note": "owner 11-29 08:13: Dual-Motor is the stock motor (first engine = EngineSocket Default), Tri-Motor the upgrade; prices climb 1000/3000/7000. Class names unchanged (Tri fitted in saves)."
+ },
+ "sound_files": {
+  "folder": "cybertruck",
+  "src": "I:/Expeditions/Custom Items/Cybertruck/Sound/out/game48"
+ },
+ "sounds": {
+  "BrakeRelease": "",
+  "BrakesSqueal": "trucks/tatra_805/tatra_805_brakes_squeal",
+  "Handbrake": "trucks/tatra_805/tatra_805_handbrake_on",
+  "HandbrakeOff": "trucks/common/truck_handbrake_switch_off",
+  "Honk": "trucks/tatra_805/tatra_805_honk",
+  "Reverse": "",
+  "Gear": "",
+  "ExhaustShot": "",
+  "WaterGurgle": "",
+  "EngineRev": "cybertruck/cybertruck_rev",
+  "EngineAccel": "cybertruck/cybertruck_acc",
+  "EngineStart": "cybertruck/cybertruck_start",
+  "EngineStop": "cybertruck/cybertruck_stop",
+  "EngineIdle": "cybertruck/cybertruck_idle",
+  "EngineIdle_2d": "cybertruck/cybertruck_idle_2d",
+  "EngineLow": "cybertruck/cybertruck_low",
+  "EngineLow_2d": "cybertruck/cybertruck_low_2d",
+  "EngineHigh": "cybertruck/cybertruck_high",
+  "EngineHigh_2d": "cybertruck/cybertruck_high_2d",
+  "EngineHeavy": "cybertruck/cybertruck_heavy",
+  "EngineHeavy_2d": "cybertruck/cybertruck_heavy_2d",
+  "HeadLight": "trucks/common/truck_headlight_switch",
+  "AWD": "trucks/common/truck_awd_rnd_set/truck_awd_rnd",
+  "ChassisStress": "trucks/common/truck_stress_rnd_set/truck_stress_rnd",
+  "AbruptStop": "trucks/common/truck_swing_big_rnd_set/truck_swing_big_rnd",
+  "DamagedEngine": "trucks/common/truck_engine_damaged",
+  "BrakePull": ""
+ },
+ "paint_sets": {
+  "base_shading": "I:/Expeditions/Custom Items/Cybertruck/work/game/paint/base_sh.png",
+  "sets": [
+   {
+    "skin": "steel",
+    "albedo": "I:/Expeditions/Custom Items/Cybertruck/work/game/paint/steel_wt.png",
+    "tint": "I:/Expeditions/Custom Items/Cybertruck/work/game/paint/steel_cc.png",
+    "shading": "I:/Expeditions/Custom Items/Cybertruck/work/game/paint/steel_sh.png",
+    "presets": [
+     [
+      "Brushed Stainless",
+      [
+       220,
+       220,
+       220
+      ],
+      [
+       232,
+       112,
+       18
+      ]
+     ]
+    ]
+   },
+   {
+    "skin": "dark",
+    "albedo": "I:/Expeditions/Custom Items/Cybertruck/work/game/paint/dark_wt.png",
+    "tint": "I:/Expeditions/Custom Items/Cybertruck/work/game/paint/dark_cc.png",
+    "shading": "I:/Expeditions/Custom Items/Cybertruck/work/game/paint/dark_sh.png",
+    "presets": [
+     [
+      "Dark Brushed Steel",
+      [
+       220,
+       220,
+       220
+      ],
+      [
+       232,
+       112,
+       18
+      ]
+     ]
+    ]
+   },
+   {
+    "skin": "wrap",
+    "albedo": "I:/Expeditions/Custom Items/Cybertruck/work/game/paint/wrap_wt.png",
+    "tint": "I:/Expeditions/Custom Items/Cybertruck/work/game/paint/wrap_cc.png",
+    "shading": "I:/Expeditions/Custom Items/Cybertruck/work/game/paint/wrap_sh.png",
+    "presets": [
+     [
+      "Satin Black Wrap",
+      [
+       28,
+       28,
+       30
+      ],
+      [
+       232,
+       112,
+       18
+      ]
+     ],
+     [
+      "Gunmetal Wrap",
+      [
+       72,
+       76,
+       80
+      ],
+      [
+       232,
+       112,
+       18
+      ]
+     ],
+     [
+      "Desert Tan Wrap",
+      [
+       176,
+       150,
+       112
+      ],
+      [
+       75,
+       83,
+       32
+      ]
+     ],
+     [
+      "Olive Drab Wrap",
+      [
+       84,
+       90,
+       60
+      ],
+      [
+       232,
+       112,
+       18
+      ]
+     ],
+     [
+      "Arctic White Wrap",
+      [
+       228,
+       228,
+       226
+      ],
+      [
+       232,
+       112,
+       18
+      ]
+     ],
+     [
+      "Expedition Orange Wrap",
+      [
+       214,
+       96,
+       22
+      ],
+      [
+       232,
+       112,
+       18
+      ]
+     ]
+    ]
+   }
+  ],
+  "schemes": [
+   [
+    "Glacier (White / Blue)",
+    "wrap",
+    [
+     228,
+     228,
+     226
+    ],
+    [
+     24,
+     70,
+     170
+    ]
+   ],
+   [
+    "Ranger (Orange / OD Green)",
+    "wrap",
+    [
+     214,
+     96,
+     22
+    ],
+    [
+     75,
+     83,
+     32
+    ]
+   ],
+   [
+    "Factory (Stainless / Black)",
+    "steel",
+    [
+     220,
+     220,
+     220
+    ],
+    [
+     24,
+     24,
+     26
+    ]
+   ],
+   [
+    "Ember (Gunmetal / Red)",
+    "wrap",
+    [
+     72,
+     76,
+     80
+    ],
+    [
+     170,
+     24,
+     24
+    ]
+   ],
+   [
+    "Overland (Tan / Black)",
+    "wrap",
+    [
+     176,
+     150,
+     112
+    ],
+    [
+     24,
+     24,
+     26
+    ]
+   ],
+   [
+    "Night Ops (Dark Steel / Green)",
+    "dark",
+    [
+     220,
+     220,
+     220
+    ],
+    [
+     40,
+     120,
+     50
+    ]
+   ],
+   [
+    "Rally (White / Red)",
+    "wrap",
+    [
+     228,
+     228,
+     226
+    ],
+    [
+     170,
+     24,
+     24
+    ]
+   ]
+  ],
+  "_schemes_note": "owner 11-28 20:56: cage/bumper/gear accents follow the preset (TintColor3, model_addons accents); match the beadlock ring of the same colour (rims never take paint). Stealth = preset 2 Satin Black Wrap, Patrol = preset 5 Olive Drab Wrap (both already orange accents)",
+  "explicit_accents": true,
+  "_explicit_note": "11-29 owner: plain presets set their accent explicitly (Olive Drab = orange, Desert Tan = OD green, Expedition Orange = orange on orange: Ranger is the orange/OD green one)"
+ },
+ "visual_damage": true,
+ "ghost": {
+  "glb": "I:/Expeditions/Custom Items/Cybertruck/Ghost/cybertruck_ghost.glb",
+  "origin": [
+   2.056,
+   0.75,
+   0.0
+  ],
+  "scale": 1.0
+ },
+ "light_bars": {
+  "_note": "traced 11-21 from the installed mesh's lamp texels (engine x, up, side), 1 cm proud; step 3 cm so the flares merge into one line",
+  "head": {
+   "path": [
+    [
+     2.705,
+     1.245,
+     0.896
+    ],
+    [
+     2.722,
+     1.24,
+     0.862
+    ],
+    [
+     2.856,
+     1.204,
+     0.598
+    ],
+    [
+     2.91,
+     1.195,
+     0.0
+    ],
+    [
+     2.856,
+     1.204,
+     -0.598
+    ],
+    [
+     2.722,
+     1.24,
+     -0.862
+    ],
+    [
+     2.705,
+     1.245,
+     -0.896
+    ]
+   ],
+   "step": 0.03,
+   "size": 0.09
+  },
+  "stop": {
+   "path": [
+    [
+     -2.945,
+     1.523,
+     0.849
+    ],
+    [
+     -2.945,
+     1.523,
+     -0.849
+    ]
+   ],
+   "step": 0.03,
+   "size": 0.07
+  },
+  "running": {
+   "path": [
+    [
+     -2.945,
+     1.523,
+     0.849
+    ],
+    [
+     -2.945,
+     1.523,
+     -0.849
+    ]
+   ],
+   "step": 0.03,
+   "size": 0.05
+  },
+  "running_front": {
+   "path": [
+    [
+     2.705,
+     1.245,
+     0.896
+    ],
+    [
+     2.722,
+     1.24,
+     0.862
+    ],
+    [
+     2.856,
+     1.204,
+     0.598
+    ],
+    [
+     2.91,
+     1.195,
+     0.0
+    ],
+    [
+     2.856,
+     1.204,
+     -0.598
+    ],
+    [
+     2.722,
+     1.24,
+     -0.862
+    ],
+    [
+     2.705,
+     1.245,
+     -0.896
+    ]
+   ],
+   "step": 0.03,
+   "size": 0.05
+  }
+ },
+ "outfit": {
+  "layout": "I:/Expeditions/Custom Items/Cybertruck/work/game/addons/outfit_layout.json",
+  "supplies": {
+   "rack": {
+    "fuel": {
+     "mesh": "og_fuel",
+     "capacity": 45,
+     "mass": 40,
+     "price": 600
+    },
+    "parts": {
+     "mesh": "og_parts",
+     "capacity": 150,
+     "mass": 40,
+     "price": 600
+    },
+    "battery": {
+     "mesh": "og_battery",
+     "capacity": 15,
+     "mass": 40,
+     "price": 600
+    }
+   },
+   "tail": {
+    "fuel": {
+     "mesh": "og_tfuel",
+     "capacity": 45,
+     "mass": 40,
+     "price": 600
+    },
+    "parts": {
+     "mesh": "og_tparts",
+     "capacity": 150,
+     "mass": 40,
+     "price": 600
+    },
+    "battery": {
+     "mesh": "og_tbattery",
+     "capacity": 15,
+     "mass": 40,
+     "price": 600
+    }
+   },
+   "bed": {
+    "fuel": {
+     "mesh": "bed_fuel",
+     "capacity": 45,
+     "mass": 40,
+     "price": 600
+    },
+    "parts": {
+     "mesh": "bed_parts",
+     "capacity": 150,
+     "mass": 40,
+     "price": 600
+    },
+    "battery": {
+     "mesh": "bed_battery",
+     "capacity": 15,
+     "mass": 40,
+     "price": 600
+    }
+   },
+   "box": {
+    "fuel": {
+     "mesh": "og_bfuel",
+     "capacity": 45,
+     "mass": 40,
+     "price": 600
+    },
+    "parts": {
+     "mesh": "og_bparts",
+     "capacity": 150,
+     "mass": 40,
+     "price": 600
+    },
+    "battery": {
+     "mesh": "og_bbattery",
+     "capacity": 15,
+     "mass": 40,
+     "price": 600
+    }
+   }
+  },
+  "groups": {
+   "front": {
+    "family": "rack",
+    "needs": "cybertruck_cargo"
+   },
+   "under": {
+    "family": "bed",
+    "needs": "cybertruck_cargo"
+   },
+   "tail": {
+    "family": "tail",
+    "needs": "cybertruck_cargo",
+    "category": "rear",
+    "camera": "supplies_default"
+   },
+   "box": {
+    "family": "box",
+    "needs": "cybertruck_cargo"
+   }
+  },
+  "main": {
+   "needs": "cybertruck_cargo",
+   "detector": "(-0.900; 2.063; 0.000)",
+   "drone": "(-1.000; 0.453; 0.000)",
+   "tent": {
+    "price": 3500,
+    "mass": 70,
+    "name": "Roof Top Tent",
+    "desc": "A soft-shell roof-top tent in its travel cover at the front of the rack, an 8 gal solar shower tube behind it, and camp supplies packed round it: 150 spare parts, 15 battery charge.",
+    "capacity": {
+     "RepairsCapacity": 150,
+     "ElectricChargeCapacity": 15
+    }
+   },
+   "names": {
+    "metal_detector": [
+     "Metal Detector",
+     "The metal detector in the main bay of the roof rack."
+    ],
+    "drone_cargo": [
+     "Cargo Drone Carrier",
+     "A cargo drone on its own carrier frame in the main bay. Needs the cargo drone DLC."
+    ],
+    "drone_scout": [
+     "Scout Drone Carrier",
+     "A scout drone on its own carrier frame in the main bay. Needs the drone DLC."
+    ],
+    "drone_anchor": [
+     "Anchor Drone Carrier",
+     "An anchor drone on its own carrier frame in the main bay. Needs the drone DLC."
+    ]
+   }
+  },
+  "spare": {
+   "needs": "cybertruck_spare_mount",
+   "items": [
+    {
+     "mesh": "og_spare48",
+     "name": "Spare Wheel (48 in)",
+     "price": 1000,
+     "mass": 30
+    },
+    {
+     "mesh": "og_spare40",
+     "name": "Spare Wheel (40 in)",
+     "price": 1000,
+     "mass": 20
+    }
+   ]
+  },
+  "fuel_as": "battery",
+  "_polish_1128": "owner 11-28 'fewer, LARGER items': 6 large slots (front 1-2 roof, under 1-2 bed, tail 1-2), vanilla large tier 45/150/15 at 600 (KHAN Lo4F / F-450 bed slots). Cargo Deck + main_1..15 dropped (never fitted). front_3-4 + under_3-9 sockets gone: owner unequips them before the install.",
+  "paintable": true,
+  "fuel_cargo": true,
+  "_fuel_cargo_note": "owner 11-29 08:08 'Yes': fuel can (45, vanilla large tier) as a 3rd choice per slot, NEW classes <slot>_fuelcan; *_fuel stay battery twins (fuel_as); truck + tent carry no FuelCapacity",
+  "reserve": [
+   {
+    "key": "estock_default",
+    "price": 0,
+    "ui": "UI_ADDON_EMERGENCY_RESERVE",
+    "data": {
+     "RepairsCapacity": 50,
+     "WheelRepairsCapacity": 1,
+     "ElectricChargeCapacity": "5.0"
+    }
+   },
+   {
+    "key": "estock_medium",
+    "price": 5000,
+    "ui": "UI_ADDON_EMERGENCY_RESERVE_1",
+    "data": {
+     "RepairsCapacity": 75,
+     "WheelRepairsCapacity": 1,
+     "ElectricChargeCapacity": "7.5"
+    }
+   },
+   {
+    "key": "estock_large",
+    "price": 10000,
+    "ui": "UI_ADDON_EMERGENCY_RESERVE_2",
+    "data": {
+     "RepairsCapacity": 100,
+     "WheelRepairsCapacity": 1,
+     "ElectricChargeCapacity": "10.0"
+    }
+   }
+  ],
+  "_reserve_note": "11-29 owner 'Yes, both': vanilla emergency reserve (Collie PUG 293 values, fuel dropped on the electric truck); without it the truck had 0 spare parts with no parts box fitted"
+ },
+ "after_install": [
+  [
+   "python",
+   "I:/Expeditions/expeditions-tools/wheel-maker/make_wheels.py",
+   "I:/Expeditions/Custom Items/Cybertruck/Wheels/cyber_beadlock.json",
+   "--install"
+  ],
+  [
+   "python",
+   "I:/Expeditions/expeditions-tools/wheel-maker/make_wheels.py",
+   "I:/Expeditions/Custom Items/Cybertruck Stock Wheels/core_stock.json",
+   "--install"
+  ],
+  [
+   "python",
+   "I:/Expeditions/expeditions-tools/wheel-maker/make_wheels.py",
+   "I:/Expeditions/Custom Items/Cybertruck Stock Wheels/core_aero.json",
+   "--install"
+  ],
+  [
+   "python",
+   "I:/Expeditions/expeditions-tools/wheel-maker/make_wheels.py",
+   "I:/Expeditions/Custom Items/Cybertruck Stock Wheels/core_beadlock.json",
+   "--install"
+  ],
+  [
+   "python",
+   "I:/Expeditions/Custom Items/Cybertruck/Wheels/merge_set.py",
+   "~/Documents/My Games/Expeditions/base/Mods/.modio/mods/9100070"
+  ]
+ ],
+ "electric": {
+  "_note": "owner 11-21: battery, not fuel. 110 charge / waste 1.0 = the 110 L tank's range on the same 2.6 consumption",
+  "capacity": 110,
+  "waste": 1.0
+ },
+ "wheel_types": {
+  "default": "cyber_beadlock",
+  "types": [
+   "wheels_scout_shiba_dart_srv_2"
+  ],
+  "_note": "11-22 owner 'Scout mud tyre, 44 cm': the corners are laid out for this tyre's width and rim; wider classes (tayga 62 cm) or smaller sizes (smaller rim) would hit the knuckles. cyber_beadlock is added by after_install (make_wheels, base = this class)."
+ },
+ "body_skin_mask": "I:/Expeditions/Custom Items/Cybertruck/work/game/body_albedo_id.png",
+ "model_addons": {
+  "fstock": {
+   "glb": "I:/Expeditions/Custom Items/Cybertruck/Front Bumper/built/stock_front.glb",
+   "name": "Factory Front Fascia",
+   "desc": "The factory lower front: black cladding with fog lamps and amber corner markers.",
+   "price": 0,
+   "mass": 15,
+   "category": "bumper",
+   "camera": "hoods",
+   "socket": "fbumper",
+   "default": true,
+   "shared_materials": [
+    "cybertruck_body"
+   ],
+   "collision": "none"
+  },
+  "fbumper": {
+   "bar_leds": [
+    [
+     3.118,
+     0.93,
+     -0.264,
+     1.0,
+     -0.0,
+     0.0,
+     0.06
+    ],
+    [
+     3.118,
+     0.976,
+     -0.264,
+     1.0,
+     -0.0,
+     0.0,
+     0.06
+    ],
+    [
+     3.118,
+     0.93,
+     -0.216,
+     1.0,
+     -0.0,
+     0.0,
+     0.06
+    ],
+    [
+     3.118,
+     0.976,
+     -0.216,
+     1.0,
+     -0.0,
+     0.0,
+     0.06
+    ],
+    [
+     3.118,
+     0.93,
+     -0.168,
+     1.0,
+     -0.0,
+     0.0,
+     0.06
+    ],
+    [
+     3.118,
+     0.976,
+     -0.168,
+     1.0,
+     -0.0,
+     0.0,
+     0.06
+    ],
+    [
+     3.118,
+     0.93,
+     -0.12,
+     1.0,
+     -0.0,
+     0.0,
+     0.06
+    ],
+    [
+     3.118,
+     0.976,
+     -0.12,
+     1.0,
+     -0.0,
+     0.0,
+     0.06
+    ],
+    [
+     3.118,
+     0.93,
+     -0.072,
+     1.0,
+     -0.0,
+     0.0,
+     0.06
+    ],
+    [
+     3.118,
+     0.976,
+     -0.072,
+     1.0,
+     -0.0,
+     0.0,
+     0.06
+    ],
+    [
+     3.118,
+     0.93,
+     -0.024,
+     1.0,
+     -0.0,
+     0.0,
+     0.06
+    ],
+    [
+     3.118,
+     0.976,
+     -0.024,
+     1.0,
+     -0.0,
+     0.0,
+     0.06
+    ],
+    [
+     3.118,
+     0.93,
+     0.024,
+     1.0,
+     -0.0,
+     0.0,
+     0.06
+    ],
+    [
+     3.118,
+     0.976,
+     0.024,
+     1.0,
+     -0.0,
+     0.0,
+     0.06
+    ],
+    [
+     3.118,
+     0.93,
+     0.072,
+     1.0,
+     -0.0,
+     0.0,
+     0.06
+    ],
+    [
+     3.118,
+     0.976,
+     0.072,
+     1.0,
+     -0.0,
+     0.0,
+     0.06
+    ],
+    [
+     3.118,
+     0.93,
+     0.12,
+     1.0,
+     -0.0,
+     0.0,
+     0.06
+    ],
+    [
+     3.118,
+     0.976,
+     0.12,
+     1.0,
+     -0.0,
+     0.0,
+     0.06
+    ],
+    [
+     3.118,
+     0.93,
+     0.168,
+     1.0,
+     -0.0,
+     0.0,
+     0.06
+    ],
+    [
+     3.118,
+     0.976,
+     0.168,
+     1.0,
+     -0.0,
+     0.0,
+     0.06
+    ],
+    [
+     3.118,
+     0.93,
+     0.216,
+     1.0,
+     -0.0,
+     0.0,
+     0.06
+    ],
+    [
+     3.118,
+     0.976,
+     0.216,
+     1.0,
+     -0.0,
+     0.0,
+     0.06
+    ],
+    [
+     3.118,
+     0.93,
+     0.264,
+     1.0,
+     -0.0,
+     0.0,
+     0.06
+    ],
+    [
+     3.118,
+     0.976,
+     0.264,
+     1.0,
+     -0.0,
+     0.0,
+     0.06
+    ],
+    [
+     3.08,
+     0.862,
+     0.696,
+     0.93,
+     0.01,
+     0.37,
+     0.06
+    ],
+    [
+     3.064,
+     0.862,
+     0.734,
+     0.93,
+     0.01,
+     0.37,
+     0.06
+    ],
+    [
+     3.05,
+     0.862,
+     0.774,
+     0.93,
+     0.01,
+     0.37,
+     0.06
+    ],
+    [
+     3.034,
+     0.862,
+     0.812,
+     0.93,
+     0.01,
+     0.37,
+     0.06
+    ],
+    [
+     3.019,
+     0.862,
+     0.851,
+     0.93,
+     0.01,
+     0.37,
+     0.06
+    ],
+    [
+     3.08,
+     0.82,
+     0.697,
+     0.93,
+     0.01,
+     0.37,
+     0.06
+    ],
+    [
+     3.065,
+     0.82,
+     0.735,
+     0.93,
+     0.01,
+     0.37,
+     0.06
+    ],
+    [
+     3.05,
+     0.82,
+     0.774,
+     0.93,
+     0.01,
+     0.37,
+     0.06
+    ],
+    [
+     3.035,
+     0.82,
+     0.812,
+     0.93,
+     0.01,
+     0.37,
+     0.06
+    ],
+    [
+     3.019,
+     0.82,
+     0.851,
+     0.93,
+     0.01,
+     0.37,
+     0.06
+    ],
+    [
+     3.081,
+     0.779,
+     0.697,
+     0.93,
+     0.01,
+     0.37,
+     0.06
+    ],
+    [
+     3.066,
+     0.779,
+     0.735,
+     0.93,
+     0.01,
+     0.37,
+     0.06
+    ],
+    [
+     3.051,
+     0.779,
+     0.773,
+     0.93,
+     0.01,
+     0.37,
+     0.06
+    ],
+    [
+     3.035,
+     0.779,
+     0.813,
+     0.93,
+     0.01,
+     0.37,
+     0.06
+    ],
+    [
+     3.08,
+     0.862,
+     -0.696,
+     0.93,
+     0.01,
+     -0.37,
+     0.06
+    ],
+    [
+     3.064,
+     0.862,
+     -0.734,
+     0.93,
+     0.01,
+     -0.37,
+     0.06
+    ],
+    [
+     3.05,
+     0.862,
+     -0.774,
+     0.93,
+     0.01,
+     -0.37,
+     0.06
+    ],
+    [
+     3.034,
+     0.862,
+     -0.812,
+     0.93,
+     0.01,
+     -0.37,
+     0.06
+    ],
+    [
+     3.019,
+     0.862,
+     -0.851,
+     0.93,
+     0.01,
+     -0.37,
+     0.06
+    ],
+    [
+     3.08,
+     0.82,
+     -0.697,
+     0.93,
+     0.01,
+     -0.37,
+     0.06
+    ],
+    [
+     3.065,
+     0.82,
+     -0.735,
+     0.93,
+     0.01,
+     -0.37,
+     0.06
+    ],
+    [
+     3.05,
+     0.82,
+     -0.774,
+     0.93,
+     0.01,
+     -0.37,
+     0.06
+    ],
+    [
+     3.035,
+     0.82,
+     -0.812,
+     0.93,
+     0.01,
+     -0.37,
+     0.06
+    ],
+    [
+     3.019,
+     0.82,
+     -0.851,
+     0.93,
+     0.01,
+     -0.37,
+     0.06
+    ],
+    [
+     3.081,
+     0.779,
+     -0.697,
+     0.93,
+     0.01,
+     -0.37,
+     0.06
+    ],
+    [
+     3.066,
+     0.779,
+     -0.735,
+     0.93,
+     0.01,
+     -0.37,
+     0.06
+    ],
+    [
+     3.051,
+     0.779,
+     -0.773,
+     0.93,
+     0.01,
+     -0.37,
+     0.06
+    ],
+    [
+     3.035,
+     0.779,
+     -0.813,
+     0.93,
+     0.01,
+     -0.37,
+     0.06
+    ],
+    [
+     3.003,
+     0.491,
+     -0.278,
+     0.43,
+     -0.9,
+     0.0,
+     0.06
+    ],
+    [
+     2.974,
+     0.477,
+     -0.278,
+     0.43,
+     -0.9,
+     0.0,
+     0.06
+    ],
+    [
+     3.003,
+     0.491,
+     -0.24,
+     0.43,
+     -0.9,
+     0.0,
+     0.06
+    ],
+    [
+     2.974,
+     0.477,
+     -0.24,
+     0.43,
+     -0.9,
+     0.0,
+     0.06
+    ],
+    [
+     3.003,
+     0.491,
+     -0.203,
+     0.43,
+     -0.9,
+     0.0,
+     0.06
+    ],
+    [
+     2.974,
+     0.477,
+     -0.203,
+     0.43,
+     -0.9,
+     0.0,
+     0.06
+    ],
+    [
+     3.003,
+     0.491,
+     -0.167,
+     0.43,
+     -0.9,
+     0.0,
+     0.06
+    ],
+    [
+     2.974,
+     0.477,
+     -0.167,
+     0.43,
+     -0.9,
+     0.0,
+     0.06
+    ],
+    [
+     3.003,
+     0.491,
+     -0.13,
+     0.43,
+     -0.9,
+     0.0,
+     0.06
+    ],
+    [
+     2.974,
+     0.477,
+     -0.13,
+     0.43,
+     -0.9,
+     0.0,
+     0.06
+    ],
+    [
+     3.003,
+     0.491,
+     -0.092,
+     0.43,
+     -0.9,
+     0.0,
+     0.06
+    ],
+    [
+     2.974,
+     0.477,
+     -0.092,
+     0.43,
+     -0.9,
+     0.0,
+     0.06
+    ],
+    [
+     3.003,
+     0.491,
+     -0.056,
+     0.43,
+     -0.9,
+     0.0,
+     0.06
+    ],
+    [
+     2.974,
+     0.477,
+     -0.056,
+     0.43,
+     -0.9,
+     0.0,
+     0.06
+    ],
+    [
+     3.003,
+     0.491,
+     -0.018,
+     0.43,
+     -0.9,
+     0.0,
+     0.06
+    ],
+    [
+     2.974,
+     0.477,
+     -0.018,
+     0.43,
+     -0.9,
+     0.0,
+     0.06
+    ],
+    [
+     3.003,
+     0.491,
+     0.018,
+     0.43,
+     -0.9,
+     0.0,
+     0.06
+    ],
+    [
+     2.974,
+     0.477,
+     0.018,
+     0.43,
+     -0.9,
+     0.0,
+     0.06
+    ],
+    [
+     3.003,
+     0.491,
+     0.056,
+     0.43,
+     -0.9,
+     0.0,
+     0.06
+    ],
+    [
+     2.974,
+     0.477,
+     0.056,
+     0.43,
+     -0.9,
+     0.0,
+     0.06
+    ],
+    [
+     3.003,
+     0.491,
+     0.092,
+     0.43,
+     -0.9,
+     0.0,
+     0.06
+    ],
+    [
+     2.974,
+     0.477,
+     0.092,
+     0.43,
+     -0.9,
+     0.0,
+     0.06
+    ],
+    [
+     3.003,
+     0.491,
+     0.13,
+     0.43,
+     -0.9,
+     0.0,
+     0.06
+    ],
+    [
+     2.974,
+     0.477,
+     0.13,
+     0.43,
+     -0.9,
+     0.0,
+     0.06
+    ],
+    [
+     3.003,
+     0.491,
+     0.167,
+     0.43,
+     -0.9,
+     0.0,
+     0.06
+    ],
+    [
+     2.974,
+     0.477,
+     0.167,
+     0.43,
+     -0.9,
+     0.0,
+     0.06
+    ],
+    [
+     3.003,
+     0.491,
+     0.203,
+     0.43,
+     -0.9,
+     0.0,
+     0.06
+    ],
+    [
+     2.974,
+     0.477,
+     0.203,
+     0.43,
+     -0.9,
+     0.0,
+     0.06
+    ],
+    [
+     3.003,
+     0.491,
+     0.24,
+     0.43,
+     -0.9,
+     0.0,
+     0.06
+    ],
+    [
+     2.974,
+     0.477,
+     0.24,
+     0.43,
+     -0.9,
+     0.0,
+     0.06
+    ],
+    [
+     3.003,
+     0.491,
+     0.278,
+     0.43,
+     -0.9,
+     0.0,
+     0.06
+    ],
+    [
+     2.974,
+     0.477,
+     0.278,
+     0.43,
+     -0.9,
+     0.0,
+     0.06
+    ]
+   ],
+   "main_light": "_template=\"Multiply2\" AttenEnd=\"110\" ExtraColor=\"g(255; 255; 255) x 4.0\"",
+   "spots": [
+    {
+     "pos": [
+      3.13,
+      0.95,
+      0
+     ],
+     "dir": [
+      1,
+      -0.12,
+      0
+     ],
+     "color": "g(255; 244; 225) x 9",
+     "reach": 70,
+     "inner": 20,
+     "outer": 110
+    }
+   ],
+   "glb": "I:/Expeditions/Custom Items/Cybertruck/work/game/addons/fbumper.glb",
+   "name": "Expedition Front Bumper",
+   "desc": "2.5 in tube winch bumper: a hoop over a dual-row LED bar, closed tube corner frames with angled LED pods, a plate winch panel with a roller fairlead, two recovery points and a full skid plate with an LED strip. Plated to the front cradle horns.",
+   "price": 800,
+   "mass": 70,
+   "category": "bumper",
+   "camera": "hoods",
+   "tex": 512,
+   "lights": [
+    [
+     3.115,
+     0.953,
+     0.0
+    ],
+    [
+     3.045,
+     0.823,
+     0.765
+    ],
+    [
+     3.045,
+     0.823,
+     -0.765
+    ],
+    [
+     3.008,
+     0.488,
+     0.0
+    ]
+   ],
+   "winch": [
+    3.15,
+    0.705,
+    0.0
+   ],
+   "socket": "fbumper",
+   "collision": "hull",
+   "accents": [
+    "cyber_fbumper_orange",
+    "cyber_fbumper_hw"
+   ]
+  },
+  "rbumper": {
+   "glb": "I:/Expeditions/Custom Items/Cybertruck/work/game/addons/rbumper.glb",
+   "name": "Expedition Rear Bumper",
+   "desc": "Plate winch bumper under the exoskeleton's tail frame: three round LED tail lamps in each wing (stop/tail, turn, reverse), a roller fairlead, two recovery points and a skid plate.",
+   "price": 1200,
+   "mass": 60,
+   "category": "rear",
+   "camera": "rear",
+   "tex": 256,
+   "winch": [
+    -3.11,
+    0.72,
+    0.0
+   ],
+   "requires": [],
+   "collision": "hull",
+   "alpha": {
+    "cyber_rb_tlred": 0.75,
+    "cyber_rb_tlamber": 0.7,
+    "cyber_rb_tlclear": 0.25
+   },
+   "accents": [
+    "cyber_rb_hw"
+   ]
+  },
+  "exogear": {
+   "glb": "I:/Expeditions/Custom Items/Cybertruck/work/game/addons/exogear.glb",
+   "name": "Recovery Boards, Axe, Shovel and Antenna",
+   "desc": "Two recovery boards on the bed-side cage, a shovel kit and an axe clamped to the roof rack rails, and a CB antenna.",
+   "price": 1000,
+   "mass": 80,
+   "category": "top",
+   "camera": "hoods",
+   "tex": 1024,
+   "requires": [
+    "cybertruck_cage"
+   ],
+   "collision": "none",
+   "accents": [
+    "cyber_load_board"
+   ]
+  },
+  "cargo": {
+   "glb": "I:/Expeditions/Custom Items/Cybertruck/work/game/addons/og_cargo.glb",
+   "name": "Expedition Cargo System",
+   "desc": "Roof slats with two large cases, a two-bay cargo box in the bed and two tail shelves: six large supply slots, and the roof bay for a drone carrier, the metal detector or the roof tent.",
+   "price": 3500,
+   "mass": 30,
+   "category": "top",
+   "camera": "roof",
+   "tex": 256,
+   "requires": [
+    "cybertruck_cage"
+   ],
+   "collision": "none",
+   "accents": [
+    "cyber_og_cargo_orange"
+   ]
+  },
+  "spare_mount": {
+   "glb": "I:/Expeditions/Custom Items/Cybertruck/work/game/addons/og_mount.glb",
+   "name": "Bed Tire Rack",
+   "desc": "A tube rack on the floor of the open bed. Holds one 48 in or 40 in spare, lying flat and strapped down. Takes the place of the bed cover.",
+   "price": 1000,
+   "mass": 18,
+   "category": "rear",
+   "camera": "supplies_default",
+   "tex": 256,
+   "requires": [],
+   "collision": "none",
+   "accents": [
+    "cyber_og_mount_orange"
+   ]
+  },
+  "bed_cover": {
+   "glb": "I:/Expeditions/Custom Items/Cybertruck/work/game/addons/bed_cover.glb",
+   "name": "Factory Bed Cover",
+   "desc": "The factory bed cover, closed over the bed and its cargo drawers. Cannot be fitted with the Bed Tire Rack.",
+   "price": 0,
+   "mass": 20,
+   "category": "rear",
+   "camera": "supplies_default",
+   "socket": "spare_mount",
+   "shared_materials": [
+    "cybertruck_body"
+   ],
+   "collision": "none"
+  },
+  "og_fuel": {
+   "glb": "I:/Expeditions/Custom Items/Cybertruck/work/game/addons/og_fuel.glb",
+   "name": "og_fuel",
+   "desc": "",
+   "tex": 1024,
+   "collision": "none",
+   "mesh_only": true
+  },
+  "og_parts": {
+   "glb": "I:/Expeditions/Custom Items/Cybertruck/work/game/addons/og_parts.glb",
+   "name": "og_parts",
+   "desc": "",
+   "tex": 1024,
+   "collision": "none",
+   "mesh_only": true
+  },
+  "og_battery": {
+   "glb": "I:/Expeditions/Custom Items/Cybertruck/work/game/addons/og_battery.glb",
+   "name": "og_battery",
+   "desc": "",
+   "tex": 1024,
+   "collision": "none",
+   "mesh_only": true
+  },
+  "bed_fuel": {
+   "glb": "I:/Expeditions/Custom Items/Cybertruck/work/game/addons/bed_fuel.glb",
+   "name": "bed_fuel",
+   "desc": "",
+   "tex": 256,
+   "collision": "none",
+   "mesh_only": true,
+   "accents": [
+    "cyber_bed_fuel_orange"
+   ]
+  },
+  "bed_parts": {
+   "glb": "I:/Expeditions/Custom Items/Cybertruck/work/game/addons/bed_parts.glb",
+   "name": "bed_parts",
+   "desc": "",
+   "tex": 256,
+   "collision": "none",
+   "mesh_only": true,
+   "accents": [
+    "cyber_bed_parts_orange"
+   ]
+  },
+  "bed_battery": {
+   "glb": "I:/Expeditions/Custom Items/Cybertruck/work/game/addons/bed_battery.glb",
+   "name": "bed_battery",
+   "desc": "",
+   "tex": 256,
+   "collision": "none",
+   "mesh_only": true,
+   "accents": [
+    "cyber_bed_battery_orange"
+   ]
+  },
+  "og_tfuel": {
+   "glb": "I:/Expeditions/Custom Items/Cybertruck/work/game/addons/og_tfuel.glb",
+   "name": "og_tfuel",
+   "desc": "",
+   "tex": 1024,
+   "collision": "none",
+   "mesh_only": true,
+   "accents": [
+    "cyber_og_tfuel"
+   ]
+  },
+  "og_tparts": {
+   "glb": "I:/Expeditions/Custom Items/Cybertruck/work/game/addons/og_tparts.glb",
+   "name": "og_tparts",
+   "desc": "",
+   "tex": 1024,
+   "collision": "none",
+   "mesh_only": true
+  },
+  "og_tbattery": {
+   "glb": "I:/Expeditions/Custom Items/Cybertruck/work/game/addons/og_tbattery.glb",
+   "name": "og_tbattery",
+   "desc": "",
+   "tex": 1024,
+   "collision": "none",
+   "mesh_only": true
+  },
+  "og_tent": {
+   "glb": "I:/Expeditions/Custom Items/Cybertruck/work/game/addons/og_tent.glb",
+   "name": "og_tent",
+   "desc": "",
+   "tex": 2048,
+   "collision": "none",
+   "mesh_only": true
+  },
+  "og_spare48": {
+   "glb": "I:/Expeditions/Custom Items/Cybertruck/work/game/addons/og_spare48.glb",
+   "name": "og_spare48",
+   "desc": "",
+   "tex": 1024,
+   "collision": "none",
+   "mesh_only": true,
+   "accents": [
+    "cyber_og_spare48_paint",
+    "cyber_og_spare48_orange"
+   ]
+  },
+  "og_spare40": {
+   "glb": "I:/Expeditions/Custom Items/Cybertruck/work/game/addons/og_spare40.glb",
+   "name": "og_spare40",
+   "desc": "",
+   "tex": 1024,
+   "collision": "none",
+   "mesh_only": true,
+   "accents": [
+    "cyber_og_spare40_paint",
+    "cyber_og_spare40_orange"
+   ]
+  },
+  "cage": {
+   "bar_leds": [
+    [
+     2.358,
+     1.4909,
+     1.0267,
+     1.0,
+     0.0,
+     -0.0,
+     0.055
+    ],
+    [
+     2.358,
+     1.5349,
+     1.0267,
+     1.0,
+     0.0,
+     -0.0,
+     0.055
+    ],
+    [
+     2.358,
+     1.4909,
+     1.0667,
+     1.0,
+     0.0,
+     -0.0,
+     0.055
+    ],
+    [
+     2.358,
+     1.5349,
+     1.0667,
+     1.0,
+     0.0,
+     -0.0,
+     0.055
+    ],
+    [
+     2.358,
+     1.4909,
+     1.1067,
+     1.0,
+     0.0,
+     -0.0,
+     0.055
+    ],
+    [
+     2.358,
+     1.5349,
+     1.1067,
+     1.0,
+     0.0,
+     -0.0,
+     0.055
+    ],
+    [
+     2.358,
+     1.4909,
+     1.1467,
+     1.0,
+     0.0,
+     -0.0,
+     0.055
+    ],
+    [
+     2.358,
+     1.5349,
+     1.1467,
+     1.0,
+     0.0,
+     -0.0,
+     0.055
+    ],
+    [
+     2.358,
+     1.4909,
+     -1.1467,
+     1.0,
+     0.0,
+     -0.0,
+     0.055
+    ],
+    [
+     2.358,
+     1.5349,
+     -1.1467,
+     1.0,
+     0.0,
+     -0.0,
+     0.055
+    ],
+    [
+     2.358,
+     1.4909,
+     -1.1067,
+     1.0,
+     0.0,
+     -0.0,
+     0.055
+    ],
+    [
+     2.358,
+     1.5349,
+     -1.1067,
+     1.0,
+     0.0,
+     -0.0,
+     0.055
+    ],
+    [
+     2.358,
+     1.4909,
+     -1.0667,
+     1.0,
+     0.0,
+     -0.0,
+     0.055
+    ],
+    [
+     2.358,
+     1.5349,
+     -1.0667,
+     1.0,
+     0.0,
+     -0.0,
+     0.055
+    ],
+    [
+     2.358,
+     1.4909,
+     -1.0267,
+     1.0,
+     0.0,
+     -0.0,
+     0.055
+    ],
+    [
+     2.358,
+     1.5349,
+     -1.0267,
+     1.0,
+     0.0,
+     -0.0,
+     0.055
+    ],
+    [
+     0.632,
+     2.1576,
+     -0.5591,
+     1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     0.632,
+     2.2016,
+     -0.5591,
+     1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     0.632,
+     2.1576,
+     -0.5137,
+     1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     0.632,
+     2.2016,
+     -0.5137,
+     1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     0.632,
+     2.1576,
+     -0.4683,
+     1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     0.632,
+     2.2016,
+     -0.4683,
+     1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     0.632,
+     2.1576,
+     -0.4229,
+     1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     0.632,
+     2.2016,
+     -0.4229,
+     1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     0.632,
+     2.1576,
+     -0.3774,
+     1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     0.632,
+     2.2016,
+     -0.3774,
+     1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     0.632,
+     2.1576,
+     -0.332,
+     1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     0.632,
+     2.2016,
+     -0.332,
+     1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     0.632,
+     2.1576,
+     -0.2572,
+     1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     0.632,
+     2.2016,
+     -0.2572,
+     1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     0.632,
+     2.1576,
+     -0.2117,
+     1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     0.632,
+     2.2016,
+     -0.2117,
+     1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     0.632,
+     2.1576,
+     -0.1663,
+     1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     0.632,
+     2.2016,
+     -0.1663,
+     1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     0.632,
+     2.1576,
+     -0.1209,
+     1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     0.632,
+     2.2016,
+     -0.1209,
+     1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     0.632,
+     2.1576,
+     -0.0755,
+     1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     0.632,
+     2.2016,
+     -0.0755,
+     1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     0.632,
+     2.1576,
+     -0.0301,
+     1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     0.632,
+     2.2016,
+     -0.0301,
+     1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     0.632,
+     2.1576,
+     0.0301,
+     1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     0.632,
+     2.2016,
+     0.0301,
+     1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     0.632,
+     2.1576,
+     0.0755,
+     1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     0.632,
+     2.2016,
+     0.0755,
+     1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     0.632,
+     2.1576,
+     0.1209,
+     1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     0.632,
+     2.2016,
+     0.1209,
+     1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     0.632,
+     2.1576,
+     0.1663,
+     1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     0.632,
+     2.2016,
+     0.1663,
+     1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     0.632,
+     2.1576,
+     0.2117,
+     1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     0.632,
+     2.2016,
+     0.2117,
+     1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     0.632,
+     2.1576,
+     0.2572,
+     1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     0.632,
+     2.2016,
+     0.2572,
+     1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     0.632,
+     2.1576,
+     0.332,
+     1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     0.632,
+     2.2016,
+     0.332,
+     1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     0.632,
+     2.1576,
+     0.3774,
+     1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     0.632,
+     2.2016,
+     0.3774,
+     1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     0.632,
+     2.1576,
+     0.4229,
+     1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     0.632,
+     2.2016,
+     0.4229,
+     1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     0.632,
+     2.1576,
+     0.4683,
+     1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     0.632,
+     2.2016,
+     0.4683,
+     1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     0.632,
+     2.1576,
+     0.5137,
+     1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     0.632,
+     2.2016,
+     0.5137,
+     1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     0.632,
+     2.1576,
+     0.5591,
+     1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     0.632,
+     2.2016,
+     0.5591,
+     1.0,
+     0.0,
+     0.0,
+     0.055
+    ]
+   ],
+   "main_light": "_template=\"Multiply2\" AttenEnd=\"130\" ExtraColor=\"g(255; 255; 255) x 4.0\"",
+   "spots": [
+    {
+     "pos": [
+      0.66,
+      2.18,
+      0.4
+     ],
+     "dir": [
+      1,
+      -0.16,
+      0.06
+     ],
+     "color": "g(255; 244; 225) x 9",
+     "reach": 90,
+     "inner": 20,
+     "outer": 100
+    },
+    {
+     "pos": [
+      0.66,
+      2.18,
+      -0.4
+     ],
+     "dir": [
+      1,
+      -0.16,
+      -0.06
+     ],
+     "color": "g(255; 244; 225) x 9",
+     "reach": 90,
+     "inner": 20,
+     "outer": 100
+    }
+   ],
+   "glb": "I:/Expeditions/Custom Items/Cybertruck/work/game/addons/cage.glb",
+   "name": "Expedition Exoskeleton",
+   "desc": "Tube exoskeleton: straight tubes from the roof corners to the nose, braced to the door posts, panelled tube flares, lit step sliders over the whole rocker, a two-tier roof rack, a full-width roof bar, side and rear pods, and a tube tail frame. Mounts to the Expedition Front Bumper.",
+   "price": 3500,
+   "mass": 120,
+   "category": "top",
+   "camera": "hoods",
+   "tex": 256,
+   "lights": [
+    [
+     2.346,
+     1.498,
+     1.124
+    ],
+    [
+     2.346,
+     1.498,
+     -1.124
+    ],
+    [
+     0.64,
+     2.18,
+     -0.45
+    ],
+    [
+     0.64,
+     2.18,
+     0.45
+    ]
+   ],
+   "leds": [
+    [
+     1.29,
+     0.534,
+     1.07
+    ],
+    [
+     1.25,
+     0.534,
+     1.07
+    ],
+    [
+     1.21,
+     0.534,
+     1.07
+    ],
+    [
+     1.17,
+     0.534,
+     1.07
+    ],
+    [
+     1.29,
+     0.534,
+     -1.07
+    ],
+    [
+     1.25,
+     0.534,
+     -1.07
+    ],
+    [
+     1.21,
+     0.534,
+     -1.07
+    ],
+    [
+     1.17,
+     0.534,
+     -1.07
+    ],
+    [
+     0.673,
+     0.534,
+     1.07
+    ],
+    [
+     0.633,
+     0.534,
+     1.07
+    ],
+    [
+     0.593,
+     0.534,
+     1.07
+    ],
+    [
+     0.553,
+     0.534,
+     1.07
+    ],
+    [
+     0.673,
+     0.534,
+     -1.07
+    ],
+    [
+     0.633,
+     0.534,
+     -1.07
+    ],
+    [
+     0.593,
+     0.534,
+     -1.07
+    ],
+    [
+     0.553,
+     0.534,
+     -1.07
+    ],
+    [
+     -0.047,
+     0.534,
+     1.07
+    ],
+    [
+     -0.087,
+     0.534,
+     1.07
+    ],
+    [
+     -0.126,
+     0.534,
+     1.07
+    ],
+    [
+     -0.167,
+     0.534,
+     1.07
+    ],
+    [
+     -0.047,
+     0.534,
+     -1.07
+    ],
+    [
+     -0.087,
+     0.534,
+     -1.07
+    ],
+    [
+     -0.126,
+     0.534,
+     -1.07
+    ],
+    [
+     -0.167,
+     0.534,
+     -1.07
+    ],
+    [
+     -0.561,
+     0.534,
+     1.07
+    ],
+    [
+     -0.601,
+     0.534,
+     1.07
+    ],
+    [
+     -0.641,
+     0.534,
+     1.07
+    ],
+    [
+     -0.681,
+     0.534,
+     1.07
+    ],
+    [
+     -0.561,
+     0.534,
+     -1.07
+    ],
+    [
+     -0.601,
+     0.534,
+     -1.07
+    ],
+    [
+     -0.641,
+     0.534,
+     -1.07
+    ],
+    [
+     -0.681,
+     0.534,
+     -1.07
+    ]
+   ],
+   "requires": [
+    "cybertruck_fbumper",
+    "cybertruck_rbumper"
+   ],
+   "collision": "none",
+   "reverse_leds": [
+    [
+     -2.915,
+     2.069,
+     0.454,
+     -1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     -2.915,
+     2.069,
+     0.498,
+     -1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     -2.915,
+     2.069,
+     0.542,
+     -1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     -2.915,
+     2.069,
+     0.586,
+     -1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     -2.915,
+     2.113,
+     0.454,
+     -1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     -2.915,
+     2.113,
+     0.498,
+     -1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     -2.915,
+     2.113,
+     0.542,
+     -1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     -2.915,
+     2.113,
+     0.586,
+     -1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     -2.915,
+     2.069,
+     -0.454,
+     -1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     -2.915,
+     2.069,
+     -0.498,
+     -1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     -2.915,
+     2.069,
+     -0.542,
+     -1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     -2.915,
+     2.069,
+     -0.586,
+     -1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     -2.915,
+     2.113,
+     -0.454,
+     -1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     -2.915,
+     2.113,
+     -0.498,
+     -1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     -2.915,
+     2.113,
+     -0.542,
+     -1.0,
+     0.0,
+     0.0,
+     0.055
+    ],
+    [
+     -2.915,
+     2.113,
+     -0.586,
+     -1.0,
+     0.0,
+     0.0,
+     0.055
+    ]
+   ],
+   "reverse_lights": [
+    {
+     "pos": [
+      -2.95,
+      2.091,
+      0.52
+     ],
+     "dir": [
+      -1.0,
+      -0.45,
+      0.12
+     ],
+     "reach": 55,
+     "start": -20,
+     "color": "g(255; 212; 154) x 6.5",
+     "inner": 0,
+     "outer": 80
+    },
+    {
+     "pos": [
+      -2.95,
+      2.091,
+      -0.52
+     ],
+     "dir": [
+      -1.0,
+      -0.45,
+      -0.12
+     ],
+     "reach": 55,
+     "start": -20,
+     "color": "g(255; 212; 154) x 6.5",
+     "inner": 0,
+     "outer": 80
+    }
+   ],
+   "accents": [
+    "cyber_exo_orange"
+   ],
+   "_requires_note": "11-29 owner 'I can't connect the rear bumper without the exocage. That's backward!': the cage bolts onto both bumpers (vanilla outer frames: two RequiredAddon lines = both)"
+  },
+  "topper": {
+   "glb": "I:/Expeditions/Custom Items/Cybertruck/Cap/built/topper.glb",
+   "name": "Expedition Bed Cap",
+   "desc": "A hard cap flush with the cab's peak: a level roof all the way back, two big side windows, a raked liftgate with its own glass and a third brake light. Painted to match the truck. Fits over the bed tire rack and spare, the bed cover or an empty bed.",
+   "price": 3500,
+   "mass": 110,
+   "category": "rear",
+   "camera": "supplies_default",
+   "socket": "bed_cap",
+   "shared_materials": [
+    "cybertruck_body"
+   ],
+   "tex": 256,
+   "collision": "none",
+   "_socket_note": "11-29 owner 'Why? The spare can fit inside.': own slot (was spare_mount); measured 0 overlaps with og_mount, spare48/40, bed_cover, bed boxes",
+   "alpha": {
+    "cyber_topper_glass": 0.816,
+    "cyber_topper_glass_in": 0.471
+   },
+   "_alpha_note": "11-29 owner 15:48 'Yes, like the cab': cab glass values (outer 9,11,13 a208; inner 40,46,48 a120), wall cut open behind the panes (topper_build v8)"
+  },
+  "og_bfuel": {
+   "glb": "I:/Expeditions/Custom Items/Cybertruck/work/game/addons/og_bfuel.glb",
+   "name": "og_bfuel",
+   "desc": "",
+   "tex": 1024,
+   "collision": "none",
+   "mesh_only": true
+  },
+  "og_bparts": {
+   "glb": "I:/Expeditions/Custom Items/Cybertruck/work/game/addons/og_bparts.glb",
+   "name": "og_bparts",
+   "desc": "",
+   "tex": 1024,
+   "collision": "none",
+   "mesh_only": true
+  },
+  "og_bbattery": {
+   "glb": "I:/Expeditions/Custom Items/Cybertruck/work/game/addons/og_bbattery.glb",
+   "name": "og_bbattery",
+   "desc": "",
+   "tex": 1024,
+   "collision": "none",
+   "mesh_only": true
+  }
+ },
+ "rock_lights": {
+  "price": 1000,
+  "mass": 4,
+  "kingpin_z": 0.97,
+  "tyre_r": 0.6096,
+  "tyre_half_w": 0.22,
+  "wheels": [
+   [
+    2.126,
+    0.508,
+    1.099
+   ],
+   [
+    -1.74,
+    0.508,
+    1.099
+   ]
+  ],
+  "_note": "11-28 owner 'Yes, reseat them': battery pack dropped from the chassis, pods now flush under the body's flat floor pan (ray: underside up .467-.474 out to side .80, Interior/measure_under.py). Well pods at side .74 near the wheels, under pods at side .55. Before (11-27): on the pack sides |z| .638/.603 and its underside .48-.493.",
+  "pods": [
+   [
+    "front_well",
+    [
+     1.15,
+     0.467,
+     0.74
+    ],
+    [
+     0,
+     -1,
+     0
+    ],
+    [
+     0.35,
+     -0.8,
+     0.8
+    ],
+    0.012
+   ],
+   [
+    "rear_well",
+    [
+     -0.85,
+     0.473,
+     0.74
+    ],
+    [
+     0,
+     -1,
+     0
+    ],
+    [
+     -0.35,
+     -0.8,
+     0.8
+    ],
+    0.012
+   ],
+   [
+    "under_front",
+    [
+     0.65,
+     0.469,
+     0.55
+    ],
+    [
+     0,
+     -1,
+     0
+    ],
+    [
+     0,
+     -1,
+     0.3
+    ],
+    0.012
+   ],
+   [
+    "under_rear",
+    [
+     -0.45,
+     0.472,
+     0.55
+    ],
+    [
+     0,
+     -1,
+     0
+    ],
+    [
+     0,
+     -1,
+     0.3
+    ],
+    0.012
+   ]
+  ]
+ },
+ "snorkel": [
+  0.48,
+  2.03,
+  0
+ ],
+ "mirrors": [
+  {
+   "frame": "mirror_left",
+   "box": [
+    [
+     1.12,
+     1.16
+    ],
+    [
+     0.98,
+     1.19
+    ],
+    [
+     1.53,
+     1.7
+    ]
+   ],
+   "pos": [
+    1.137,
+    1.616,
+    1.086
+   ],
+   "clip": [
+    -1,
+    0,
+    0
+   ],
+   "size": [
+    0.185,
+    0.15
+   ],
+   "look": [
+    -1,
+    0.02,
+    0.1
+   ],
+   "uv": [
+    0.6232,
+    0.7472
+   ]
+  },
+  {
+   "frame": "mirror_right",
+   "box": [
+    [
+     1.12,
+     1.16
+    ],
+    [
+     -1.19,
+     -0.98
+    ],
+    [
+     1.53,
+     1.7
+    ]
+   ],
+   "pos": [
+    1.137,
+    1.616,
+    -1.086
+   ],
+   "clip": [
+    -1,
+    0,
+    0
+   ],
+   "size": [
+    0.185,
+    0.15
+   ],
+   "look": [
+    -1,
+    0.02,
+    -0.1
+   ],
+   "uv": [
+    0.6232,
+    0.7472
+   ]
+  }
+ ],
+ "inventory": 5,
+ "store": {
+  "_note": "11-28 owner polish 'Yes, build it': price = Cyberbeast $114,990 x 0.50 (mean game/real of F-150 Raptor R 0.36, F-450 0.64); recovery 6% (scout median); mass x0.53 of the real 3,104 kg (vanilla scouts 650-2,700). Numbers: Custom Items/Cybertruck/Reference/polish_1128_numbers.md",
+  "price": 57000,
+  "recovery": 3400,
+  "mass": 1700,
+  "wheel_defaults": {
+   "rim": "cyber_core_aero_grey",
+   "tire": "allterrain_1"
+  },
+  "_after_install": "11-28 polish: stock Tesla rims (Cyber Core, Core Aero = the default, Core Beadlock) built by make_wheels, then merge_set folds every cyber_* rim into the one cyber_beadlock set (fitted in save) and sets the stock default (aero grey on allterrain_1)."
+ }
+}

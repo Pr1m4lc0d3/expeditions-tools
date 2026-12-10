@@ -1,0 +1,217 @@
+<!--
+	Alpine Rescue, second build. Model: build_alpine_truck.py.
+	Tatra 805 size: 4.99 m long, roof 2.65. Hubs at x 1.35 / -1.15, 0.54 up, wheel
+	centres 1.05 out. Own suspension (s_alpine_rescue.xml, level front and rear);
+	engine, gearbox and sounds are the Tatra 805's. Seat to roof 1.08 m, as the Tatra.
+-->
+<_templates Include="trucks">
+</_templates>
+<Truck>
+	<TruckData
+		_template="TruckDefaultVars"
+		SignalRadius="120.0"
+		ElectricChargeCapacity="10"
+		BackSteerSpeed="0.038"
+		DiffLockType="Installed"
+		EngineIconMesh="env/engine_default"
+		EngineIconScale="0.9"
+		EngineStartDelay="0.7"
+		ExhaustStartTime="0.8"
+		FuelCapacity="110"
+		Responsiveness="0.35"
+		SteerSpeed="0.038"
+		TruckImage="tatra805mchr"
+		TruckType="OFFROAD"
+	>
+		<Inventory MaxLimit="8" />
+		<DeployCost Cost="1" />
+		<WinchUpgradeSocket Default="w_scout_default" IsUpgradable="true" Type="winches_scouts" />
+		<Wheels
+			DefaultRim="rim_1"
+			DefaultTire="offroad_1"
+			DefaultWheelType="wheels_heavy_single"
+		>
+			<Wheel Location="front" SteeringAngle="33" SteeringCastor="2" Torque="full" CamberAnglePhysics="0" CamberAngleRender="0" Pos="(1.35; 0.54; 1.05)" />
+			<Wheel Location="front" SteeringAngle="33" SteeringCastor="2" Torque="full" CamberAnglePhysics="0" CamberAngleRender="0" RightSide="true" Pos="(1.35; 0.54; 1.05)" />
+			<Wheel Location="rear" ConnectedToHandbrake="true" Torque="default" CamberAnglePhysics="0" CamberAngleRender="0" Pos="(-1.15; 0.54; 1.05)" />
+			<Wheel Location="rear" ConnectedToHandbrake="true" Torque="default" CamberAnglePhysics="0" CamberAngleRender="0" RightSide="true" Pos="(-1.15; 0.54; 1.05)" />
+		</Wheels>
+		<!-- Scale is the tyre radius in metres (every set has Radius 1). The hubs are drawn
+		     for 0.54; the arches clear 0.58. Smaller sizes sit the truck lower. -->
+		<CompatibleWheels Scale="0.54" Type="wheels_heavy_single" />
+		<CompatibleWheels Scale="0.5" Type="wheels_heavy_single" />
+		<CompatibleWheels Scale="0.58" Type="wheels_heavy_single" />
+		<CompatibleWheels Scale="0.5" Type="wheels_heavy_single2" />
+		<CompatibleWheels Scale="0.54" Type="wheels_heavy_single2" />
+		<CompatibleWheels Scale="0.58" Type="wheels_heavy_single2" />
+		<CompatibleWheels Scale="0.5" Type="wheels_heavy_mudtires_tayga" />
+		<CompatibleWheels Scale="0.54" Type="wheels_heavy_mudtires_tayga" />
+		<CompatibleWheels Scale="0.54" Type="wheels_medium_ank_mk38" />
+		<CompatibleWheels Scale="0.58" Type="wheels_medium_ank_mk38" />
+		<CompatibleWheels Scale="0.5" Type="wheels_tatra_805" />
+		<CompatibleWheels Scale="0.54" Type="wheels_tatra_805" />
+		<CompatibleWheels Scale="0.58" Type="wheels_tatra_805" />	<!-- the first build's wheel: kept so a saved truck still matches -->
+		<SuspensionSocket
+			Default="alpine_rescue_suspension_default"
+			Type="s_alpine_rescue"
+			MaxWheelRadiusWithoutSuspension="0.7"
+		/>
+		<SteeringWheel Frame="SteeringBone" />
+		<SteeringRack
+			Frame="BoneRack"
+			FrameSteerLeft="BoneRackLeft"
+			FrameSteerRight="BoneRackRight"
+			RackHalfSizeZ="0.6"
+		/>
+		<Steam Origin="(2.1; 1.4; 0)" />
+		<SoundsWheels _template="Default" />
+		<SoundsDamage _template="Heavy" />
+		<Sounds
+			_template="Default"
+			AirHissInterval="12.0"
+			DisableReversePitch="false"
+			MinDist="10.0"
+			Origin="(1.4; 1.3; 0)"
+		>
+			<BrakeRelease	Sound="trucks/common/truck_brake_release_alt2_rnd_set/truck_brake_release_alt2_rnd" />
+			<BrakesSqueal	Sound="trucks/tatra_805/tatra_805_brakes_squeal" />
+			<Handbrake		Sound="trucks/tatra_805/tatra_805_handbrake_on" />
+			<HandbrakeOff	Sound="trucks/tatra_805/tatra_805_handbrake_off" />
+			<Honk			Sound="trucks/tatra_805/tatra_805_honk" />
+			<Reverse		Sound="trucks/tatra_805/tatra_805_reverse" />
+			<EngineRev		Sound="trucks/tatra_805/tatra_805_rev" />
+			<EngineAccel	Sound="trucks/tatra_805/tatra_805_acc" />
+			<EngineStart	Sound="trucks/tatra_805/tatra_805_start" />
+			<EngineStop		Sound="trucks/tatra_805/tatra_805_stop" />
+			<EngineIdle		Sound="trucks/tatra_805/tatra_805_idle" />
+			<EngineIdle_2d	Sound="trucks/tatra_805/tatra_805_idle_2d"	IsSound2D="true" />
+			<EngineLow		Sound="trucks/tatra_805/tatra_805_low" />
+			<EngineLow_2d	Sound="trucks/tatra_805/tatra_805_low_2d"	IsSound2D="true" />
+			<EngineHigh		Sound="trucks/tatra_805/tatra_805_high" />
+			<EngineHigh_2d	Sound="trucks/tatra_805/tatra_805_high_2d"	IsSound2D="true" />
+			<EngineHeavy	Sound="trucks/tatra_805/tatra_805_heavy" />
+			<EngineHeavy_2d	Sound="trucks/tatra_805/tatra_805_heavy_2d"	IsSound2D="true" />
+			<ChassisStress	Sound="trucks/common/truck_stress_rnd_set/truck_stress_rnd" />
+			<AbruptStop		Sound="trucks/common/truck_swing_big_rnd_set/truck_swing_big_rnd" />
+		</Sounds>
+		<OcclusionMap HalfSizeZ="1.45" MinX="-2.8" MaxX="2.8" />
+		<GearboxSocket Default="g_scout_tatra_805_default" Type="gearboxes_scouts_tatra_805, gearboxes_scouts_heavy_experimental" />
+		<FuelTank DamageCapacity="80" />
+		<Exhaust Dir="(-1; -0.2; 0)" Origin="(-2.25; 0.55; 0.85)" Speed="2.0" IsLight="true" />
+		<EngineSocket Default="ru_scout_tatra_805_engine_0" Type="e_ru_scout_tatra_805, e_truck_light_experimental" />
+		<Driver
+			AnimationSet="Truck"
+			LegsOffset="(0; 0.15; 0.05)"
+			Pos="(1.30; 1.57; 0.60)"
+			SteeringWheelPos="(1.62; 1.90; 0.60)"
+		/>
+		<Damage>
+			<DamageArea Type="Engine" Min="(0.7; 0.85; -0.45)" Max="(1.9; 1.4; 0.45)" ParentFrame="ChassisBone_cdt" />
+			<DamageArea Type="FuelTank" Min="(-0.7; 0.75; 0.6)" Max="(0.2; 1.0; 0.95)" ParentFrame="ChassisBone_cdt" />
+			<DamageArea Type="Gearbox" Min="(0.0; 0.75; -0.3)" Max="(0.8; 1.0; 0.3)" ParentFrame="ChassisBone_cdt" />
+		</Damage>
+		<Camera Center="(0; 0; 0)" RadiusMultiplier="1.0">
+			<Cockpit
+				_template="Default"
+				ViewPos="(1.32; 2.32; 0.60)"
+				LimitsHor="(-2.8; 2.2)"
+				LimitsVer="(-0.7; 0.3)"
+				ViewDir="(1; -0.05; 0)"
+				ZoomViewPosOffset="(0.4; 0.0; 0)"
+			/>
+			<Roof
+				ViewPos="(0.6; 3.6; 0.000)"
+				LimitsHor="(-3.5; 3.5)"
+				LimitsVer="(-0.8; 0.5)"
+				ViewDir="(1; -0.05; 0)"
+			/>
+		</Camera>
+		<Axles>
+			<Axle Frame="BoneFF" />
+			<Axle Frame="BoneRR" />
+		</Axles>
+	</TruckData>
+	<Snorkel Origin="(2.0; 2.2; 0)" />
+	<PhysicsModel Mesh="trucks/alpine_rescue">
+		<NetSync Legacy="false" />
+		<Body
+			CenterOfMassOffset="(0.1; -0.25; 0.0)"
+			ImpactType="Truck"
+			Mass="3800"
+			NetSync="pv"
+		/>
+	</PhysicsModel>
+	<!-- Lamps, laid out as the Tatra 805's (stop, ignition, headlight beams and flares),
+	     on this body's own lamps: headlamps 1.17 up, 0.89 out on the front face (x 2.45);
+	     no fog lamps (the front bumpers are stock addons); tail
+	     lamps in the rear bumper, 0.88 up, 1.05 out (the restored truck moves them back to
+	     its body lamps, build_alpine_truck.variant_xml). -->
+	<ModelAttachments>
+		<StopSignals>
+			<Light _template="StopSignal" Pos="(-2.62; 0.88; -1.05)" />
+			<Light _template="StopSignal" Pos="(-2.62; 0.88; 1.05)" />
+			<Flare _template="StopSignal" Color="g(255; 0; 0)x 1.5" Size="0.2" Pos="(-2.565; 0.88; -1.05)" />
+			<Flare _template="StopSignal" Color="g(255; 0; 0)x 1.5" Size="0.2" Pos="(-2.565; 0.88; 1.05)" />
+		</StopSignals>
+		<!-- reversing lamps: the white lenses inboard of the bumper tail lamps, 0.83 up, 0.88 out
+		     (the flares sit on the lens face, x -2.558; owner 11-03: they floated 13 cm behind) -->
+		<ReverseSignals>
+			<Light _template="ReverseSignal" Pos="(-2.62; 0.83; -0.88)" />
+			<Light _template="ReverseSignal" Pos="(-2.62; 0.83; 0.88)" />
+			<Flare _template="ReverseSignal" Color="g(255; 255; 255) x 1.0" Size="0.2" Pos="(-2.565; 0.83; -0.88)" />
+			<Flare _template="ReverseSignal" Color="g(255; 255; 255) x 1.0" Size="0.2" Pos="(-2.565; 0.83; 0.88)" />
+			<Flare _template="BlueStreak" Color="g(220; 220; 255) x 0.2" Dir="(-1; 0; 0)" Size="0.3" Pos="(-2.565; 0.83; -0.88)" />
+			<Flare _template="BlueStreak" Color="g(220; 220; 255) x 0.2" Dir="(-1; 0; 0)" Size="0.3" Pos="(-2.565; 0.83; 0.88)" />
+		</ReverseSignals>
+		<Ignition>
+			<Light _template="IgnitionSignalWhite" Size="0.2" Pos="(2.7; 1.0; 0)" />
+			<Flare _template="IgnitionSignalWhite" Color="g(255; 225; 180) x 0.4" DirAngle="120" Size="0.4" Pos="(2.47; 1.17; -0.89)" />
+			<Flare _template="IgnitionSignalWhite" Color="g(255; 225; 180) x 0.4" DirAngle="120" Size="0.4" Pos="(2.47; 1.17; 0.89)" />
+			<Light _template="IgnitionSignalRed" Color="g(255; 0; 0)x 0.4" Pos="(-2.62; 0.88; 0)" />
+			<Flare _template="IgnitionSignalRed" Dir="(-1; 0; 0)" Size="0.2" Pos="(-2.565; 0.88; -1.05)" />
+			<Flare _template="IgnitionSignalRed" Dir="(-1; 0; 0)" Size="0.2" Pos="(-2.565; 0.88; 1.05)" />
+		</Ignition>
+		<HeadLight>
+			<Model _template="HeadLightRay" Org="(2.47; 1.17; -0.89)" />
+			<Model _template="HeadLightRay" Org="(2.47; 1.17; 0.89)" />
+			<Flare _template="HeadLight" Color="g(245; 225; 200) x 1.3" Size="0.4" Pos="(2.47; 1.17; -0.89)" />
+			<Flare _template="HeadLight" Color="g(245; 225; 200) x 1.3" Size="0.4" Pos="(2.47; 1.17; 0.89)" />
+			<Flare _template="BlueStreak" Color="g(220; 220; 255) x 0.1" Pos="(2.47; 1.17; 0.89)" />
+			<Flare _template="BlueStreak" Color="g(220; 220; 255) x 0.1" Pos="(2.47; 1.17; -0.89)" />
+		</HeadLight>
+	</ModelAttachments>
+	<Landmark Mesh="landmarks/tatra_805_lmk" MinScale="1.8" MaxScale="3.8" />
+	<HeadLight _template="Default" Pos="(2.6; 1.17; 0)" />
+	<GameData
+		Country="EU"
+		Price="24000"
+		Recallable="true"
+		UnlockByExploration="false"
+		UnlockByRank="1"
+		RecoveryPrice="2600"
+	>
+		<GarageCamera InterestPosition="(5; 0; 0)" />
+		<WinchSocket Pos="(2.45; 0.80; 0.42)" />
+		<WinchSocket Pos="(2.45; 0.80; -0.42)" />
+		<WinchSocket Pos="(-2.74; 0.81; 0.0)" />
+		<UiDesc
+			UiDesc="In 1965 the Alpenlooper works built the Wanderer 440XC for the rescue crews of the high passes: a cab set over the front axle to turn on a switchback, coil springs where rivals still ran leaves, and a box on the back for a stretcher party. Few were made and fewer came down. This one did, with the rust to show for it."
+			UiIcon30x30="offroadVehicleImg30"
+			UiIcon328x458="shopImgTatra805"
+			UiIcon576x640="shopImgTatra805Exp"
+			UiIcon40x40="offroadVehicleImg"
+			UiIconLogo="TatraLogo80"
+			UiName="1965 Alpenlooper Wanderer 440XC"
+		/>
+		<CustomizationCameras>
+			<CameraPos FOV="32" Name="default" Position="(14.5; 2.0; -4.0)" InterestPosition="(6.0; 1.0; 0.3)" MaxXRotation="360" MaxYRotation="360" MaxZoom="2" />
+			<CameraPos FOV="32" Name="roof" Position="(10.5; 5.5; -2.5)" InterestPosition="(6.2; 2.0; 0.0)" MaxXRotation="360" MaxYRotation="360" MaxZoom="2" />
+			<CameraPos FOV="32" Name="wheels" Position="(4.2; 0.5; -3.2)" InterestPosition="(6.0; 0.5; -0.4)" MaxXRotation="360" MaxYRotation="360" MaxZoom="2" />
+			<CameraPos FOV="32" Name="side_l" Position="(-3; 5.5; -6)" InterestPosition="(5.4467; 1.1937; -0.75)" MaxXRotation="360" MaxYRotation="360" MaxZoom="2" />
+			<CameraPos FOV="32" Name="side_r" Position="(12; 2.0; 7)" InterestPosition="(5.0; 1.1937; 0.25)" MaxXRotation="360" MaxYRotation="360" MaxZoom="2" />
+		</CustomizationCameras>
+		<AddonSockets _template="DefaultHonkName">
+			<Socket Names="honk" ParentFrame="ChassisBone_cdt" />
+		</AddonSockets>
+	</GameData>
+</Truck>

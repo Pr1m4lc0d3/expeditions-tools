@@ -1,0 +1,643 @@
+{
+ "name": "alpine_rescue",
+ "ui_name": "1965 Alpenlooper Wanderer 440XC",
+ "mod_id": "9100002",
+ "category": "offroad",
+ "body_glb": "E:\\Expeditions\\models\\tripo\\alpine_rescue_body.glb",
+ "body_rust": "F:\\Expeditions\\Custom 3D Assets\\Scratch Truck - Working Files\\textures\\alpine_rescue_body_rust.png",
+ "truck_xml": "../templates/alpine_rescue.xml",
+ "suspension_xml": "../templates/s_alpine_rescue.xml",
+ "ui_shot": {
+  "shot": "F:\\Expeditions\\Custom 3D Assets\\Scratch Truck - Working Files\\ui shots\\alpine_rescue_customize.png",
+  "base": "AlpineRescue",
+  "box": [
+   1660,
+   300,
+   3300,
+   1610
+  ],
+  "safe": [
+   1790,
+   330,
+   3840,
+   1780
+  ]
+ },
+ "ui_badge": "AL",
+ "paint_skin": "alpine_paint",
+ "headlamps": [
+  [
+   2.47,
+   0.89,
+   1.17
+  ],
+  [
+   2.47,
+   -0.89,
+   1.17
+  ]
+ ],
+ "paints": [
+  [
+   "Factory",
+   null,
+   null
+  ],
+  [
+   "Alpine White / Rescue Red",
+   [
+    236,
+    236,
+    232
+   ],
+   [
+    190,
+    22,
+    18
+   ]
+  ],
+  [
+   "Rescue Red / White",
+   [
+    182,
+    24,
+    20
+   ],
+   [
+    236,
+    236,
+    230
+   ]
+  ],
+  [
+   "Rescue Orange / White",
+   [
+    226,
+    96,
+    18
+   ],
+   [
+    236,
+    236,
+    230
+   ]
+  ],
+  [
+   "Safety Yellow / Black",
+   [
+    228,
+    184,
+    30
+   ],
+   [
+    32,
+    32,
+    34
+   ]
+  ],
+  [
+   "Glacier Blue / White",
+   [
+    58,
+    108,
+    168
+   ],
+   [
+    236,
+    236,
+    230
+   ]
+  ],
+  [
+   "Navy / Orange",
+   [
+    30,
+    42,
+    72
+   ],
+   [
+    226,
+    96,
+    18
+   ]
+  ],
+  [
+   "Mountain Green / White",
+   [
+    52,
+    84,
+    52
+   ],
+   [
+    236,
+    236,
+    230
+   ]
+  ],
+  [
+   "Olive Drab / Black",
+   [
+    86,
+    90,
+    44
+   ],
+   [
+    32,
+    32,
+    34
+   ]
+  ],
+  [
+   "Desert Tan / Brown",
+   [
+    190,
+    160,
+    116
+   ],
+   [
+    96,
+    70,
+    46
+   ]
+  ],
+  [
+   "Graphite / Red",
+   [
+    62,
+    64,
+    68
+   ],
+   [
+    190,
+    22,
+    18
+   ]
+  ],
+  [
+   "Black / Orange",
+   [
+    30,
+    30,
+    32
+   ],
+   [
+    226,
+    96,
+    18
+   ]
+  ],
+  [
+   "Silver / Blue",
+   [
+    172,
+    174,
+    178
+   ],
+   [
+    32,
+    72,
+    150
+   ]
+  ],
+  [
+   "All White",
+   [
+    236,
+    236,
+    232
+   ],
+   [
+    236,
+    236,
+    232
+   ]
+  ],
+  [
+   "All Red",
+   [
+    182,
+    24,
+    20
+   ],
+   [
+    182,
+    24,
+    20
+   ]
+  ]
+ ],
+ "size_limits": {
+  "length": [
+   4.7,
+   5.8
+  ],
+  "width": [
+   2.4,
+   3.3
+  ],
+  "roof": [
+   2.5,
+   2.85
+  ]
+ },
+ "cargo_name": "Rescue Box Cargo",
+ "cargo_desc": "Room in the rescue box for heavy cargo.",
+ "rear_door": [
+  0.97,
+  0.88,
+  2.42
+ ],
+ "rear_door_seals": true,
+ "rusty_glass": true,
+ "tail_lamps": true,
+ "sb": 5.0,
+ "hub_y": 0.54,
+ "tyre_max": 0.58,
+ "arch_rise": 0.5,
+ "hub_f_x": 1.35,
+ "hub_r_x": -1.15,
+ "track": 1.05,
+ "floor": 1.018,
+ "ch_zones": {
+  "cut_f": 1.64,
+  "cut_r": -1.95,
+  "axle_half": 0.42,
+  "axle_top": 0.78,
+  "link_x": [
+   -0.73,
+   0.48
+  ],
+  "link_top": 0.76,
+  "link_y": 0.62,
+  "widen": [
+   0.6,
+   0.7,
+   0.054
+  ],
+  "mounts": [
+   -0.6,
+   -0.2,
+   0.2,
+   0.6
+  ]
+ },
+ "rail_y": [
+  0.44,
+  0.505
+ ],
+ "rail_top": [
+  [
+   -2.4,
+   1.018
+  ],
+  [
+   -0.98,
+   1.018
+  ],
+  [
+   -0.8,
+   0.94
+  ],
+  [
+   0.88,
+   0.94
+  ],
+  [
+   1.08,
+   1.022
+  ],
+  [
+   2.2,
+   1.022
+  ],
+  [
+   2.4,
+   0.82
+  ],
+  [
+   2.62,
+   0.82
+  ]
+ ],
+ "rail_depth": 0.15,
+ "cross": [
+  [
+   -1.75,
+   0.91,
+   1.01
+  ],
+  [
+   -1.28,
+   0.9,
+   1.0
+  ],
+  [
+   -0.52,
+   0.81,
+   0.9
+  ],
+  [
+   0.25,
+   0.81,
+   0.9
+  ],
+  [
+   1.32,
+   0.91,
+   1.0
+  ],
+  [
+   1.62,
+   0.88,
+   1.0
+  ]
+ ],
+ "nerf": {
+  "mounts": [
+   -0.05,
+   0.5
+  ],
+  "out": 1.32,
+  "z": 0.6,
+  "r": 0.035
+ },
+ "coilover": {
+  "F": {
+   "coil": [
+    1.42,
+    0.655
+   ],
+   "shock": [
+    1.3,
+    0.645
+   ]
+  },
+  "R": {
+   "coil": [
+    -1.25,
+    0.65
+   ],
+   "shock": [
+    -1.11,
+    0.645
+   ]
+  }
+ },
+ "coil_z": [
+  0.63,
+  0.975
+ ],
+ "shock_z": [
+  0.6,
+  0.975
+ ],
+ "rail_x": [
+  -2.4,
+  2.62
+ ],
+ "bumper_r": [
+  -2.3,
+  -2.54,
+  0.72,
+  0.96,
+  1.28
+ ],
+ "tail": [
+  1.05,
+  0.88
+ ],
+ "shaft_a": [
+  0.3,
+  0.66,
+  0.0
+ ],
+ "shaft_b": [
+  1.025,
+  0.54,
+  0.0
+ ],
+ "shaft_ra": [
+  -0.08,
+  0.66,
+  0.0
+ ],
+ "shaft_rb": [
+  -0.825,
+  0.54,
+  0.0
+ ],
+ "palette": {
+  "steel": [
+   38,
+   38,
+   40
+  ],
+  "rubber": [
+   16,
+   16,
+   17
+  ],
+  "chrome": [
+   165,
+   165,
+   170
+  ],
+  "lens": [
+   236,
+   234,
+   222
+  ],
+  "red": [
+   175,
+   18,
+   12
+  ],
+  "amber": [
+   225,
+   120,
+   18
+  ],
+  "tread": [
+   88,
+   88,
+   90
+  ],
+  "shackle": [
+   165,
+   28,
+   22
+  ],
+  "worn": [
+   38,
+   38,
+   40
+  ],
+  "dash": [
+   44,
+   45,
+   48
+  ],
+  "gauge": [
+   13,
+   13,
+   15
+  ],
+  "white": [
+   226,
+   226,
+   216
+  ],
+  "needle": [
+   235,
+   110,
+   20
+  ],
+  "seat": [
+   60,
+   55,
+   50
+  ]
+ },
+ "glass": [
+  52,
+  62,
+  64,
+  70
+ ],
+ "link_z": 0.4725,
+ "link_pivot_y": 0.7,
+ "link_pivot_x": {
+  "F": 0.4,
+  "R": -0.18
+ },
+ "root": [
+  0.0,
+  1.0,
+  0.0
+ ],
+ "steer": [
+  1.62,
+  1.9,
+  0.6
+ ],
+ "cockpit": [
+  1.32,
+  2.32,
+  0.6
+ ],
+ "default_bumper": "tuz_stock",
+ "stock_bumpers": {
+  "Tuz": [
+   [
+    "tuz_stock",
+    "trucks/tuning/tuz_16_tuning",
+    "tuz_16_actaeon_bumper_default",
+    "BoneDefaulBumper_cdt",
+    25,
+    0,
+    "Stock Bumper",
+    [
+     0.15,
+     -0.25,
+     0.0
+    ]
+   ],
+   [
+    "tuz_02",
+    "trucks/tuning/tuz_16_tuning",
+    "tuz_16_front_bumper_02",
+    "BoneFrontBumper_02_cdt",
+    60,
+    1000,
+    "Tuz 16 Reinforced Bumper",
+    [
+     0.2,
+     -0.25,
+     0.0
+    ]
+   ]
+  ]
+ },
+ "spare_wheel": [
+  "tuz_16_tuning",
+  "tuz_16_front_bumper_02_spare_wheel",
+  "BoneFronBumper_02_SpareWheel_cdt",
+  "tuz_02"
+ ],
+ "gear_racks": {
+  "yar": [
+   0.45,
+   0.06,
+   0.0
+  ],
+  "krs": [
+   -3.4,
+   -0.55,
+   0.0
+  ]
+ },
+ "gear_rack": "yar",
+ "cab_racks": {
+  "tuz16": [
+   0.15,
+   -0.04,
+   0.0
+  ]
+ },
+ "black_racks": {
+  "krs": "krs_58_bandit_tuning",
+  "tuz16": "tuz_16_tuning"
+ },
+ "cab_lights": {
+  "tatra_805_spot_light_01": "Spotlight",
+  "tatra_805_spot_light_02": "SpotlightLed"
+ },
+ "cab_light_offset": [
+  0.14,
+  0.42,
+  0.0
+ ],
+ "metal_detector": [
+  -0.35,
+  2.66,
+  0.0
+ ],
+ "sideboard_slots": 4,
+ "body_length": 4.899,
+ "body_front": "-y",
+ "cut_cab": true,
+ "bumper_worn": true,
+ "cab_dx": 0.0,
+ "cab_dz": 0.0,
+ "cab_ys": 1.0,
+ "glass_fit": null,
+ "nose_x": 2.45,
+ "tail_x": -2.45,
+ "half_width": 1.19,
+ "cdt_body": [
+  [
+   -2.42,
+   1.0100000000000002,
+   -1.22
+  ],
+  [
+   2.42,
+   2.63,
+   1.22
+  ]
+ ],
+ "cdt_frame": [
+  [
+   -2.4,
+   0.66,
+   -0.65
+  ],
+  [
+   2.62,
+   1.018,
+   0.65
+  ]
+ ],
+ "ui_desc": "In 1965 the Alpenlooper works built the Wanderer 440XC for the rescue crews of the high passes: a cab set over the front axle to turn on a switchback, coil springs where rivals still ran leaves, and a box on the back for a stretcher party. Few were made and fewer came down. This one did, with the rust to show for it.",
+ "roof_y": 2.65
+}
