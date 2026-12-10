@@ -13,7 +13,7 @@ Not affiliated with or endorsed by Saber Interactive.
 
 ## Why it needs you
 
-Sticker Maker only works on the game's own trucks, on purpose. Every mod truck's body is modelled
+Sticker Maker only works on the game's own trucks, on purpose. Every mod truck's body is modeled
 differently, and no program can tell by itself whether a spot sits on clean paint or across a door
 gap, a badge, or a door the truck can swap out. So this tool **proposes, draws, and waits**: you
 look at the picture, say where each spot should go, and only then does it install.
@@ -52,7 +52,7 @@ python sticker_spots.py remove  --mod 3815132 --truck Toyota_Tundra  take them o
 
 The plan and the picture go to `Documents\My Games\Expeditions\StickerSpots\`. The picture shows
 the truck from the left, top and right, shaded so that **door gaps, panel edges, badges and
-handles show as dark lines**, with rulers in metres. Each spot is a box: green over clear paint,
+handles show as dark lines**, with rulers in meters. Each spot is a box: green over clear paint,
 amber when something is under it (the printed `LOOK:` note says what). The first scan of a
 detailed body can take a few minutes; every redraw after that takes a second or two.
 
@@ -63,7 +63,7 @@ In the game: garage, the truck, **Accessories > Exterior stickers**.
 - **A mod.io update of the truck replaces its files, and the spots go with it.** Your plan is
   kept: run `install` again after an update, before loading a save that wears one of the stickers.
 - **The spots are on your PC only.** A co-op partner without them sees no sticker there.
-- **Never upload someone else's truck** with spots added unless you made it or its licence allows it.
+- **Never upload someone else's truck** with spots added unless you made it or its license allows it.
 - `remove` refuses while a save has a sticker fitted on one of the spots: take it off in the
   garage first.
 - The first `install` leaves a copy of the mod's file beside it, `<name>.pak.stickerspots_bak`.

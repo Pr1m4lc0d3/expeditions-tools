@@ -210,7 +210,7 @@ model read cleanly every time. The fix that reads every letter:
 python rebake_from_hd.py <brand>.glb <brand>_rb.glb          # our collapse + colour baked from full detail
 python glb_to_fbx.py <brand>_rb.glb --name <brand> --high <brand>.glb --apply --check ...
 ```
-`fob_projects/model_pipeline.py rebake|build` does both. The rebake carries colour
+`fob_projects/model_pipeline.py rebake|build` does both. The rebake carries color
 only; the converter supplies a flat shading map. Seen in game on Tuck's shop: letters
 correct. A part bolted ON a sign still collapses into a face: keep signs clear.
 Specialist FOBs built this way: see fob_projects/specialist_fobs.py.
@@ -233,7 +233,7 @@ Meshy textures the whole model from ONE picture, then the remesh cuts it to 30k.
 fetched through the API. Generate through `meshy.py`; the task id lands in
 `tasks.json` and the model can be rebuilt later.
 
-`target_polycount` is ignored on image-to-3d; the remesh honours it. Never decimate
+`target_polycount` is ignored on image-to-3d; the remesh honors it. Never decimate
 a Meshy model in Blender: it collapses the UV atlas and the texture scrambles.
 
 ## Import facts that still hold
@@ -256,10 +256,10 @@ conversion reproduces byte-identically.
 
 ## Choosing between the two paths
 
-| | recolour | custom model |
+| | recolor | custom model |
 |---|---|---|
 | time | one command | Meshy, then this recipe |
-| result | vanilla shape, your colour | your shape |
+| result | vanilla shape, your color | your shape |
 | sells and disappears | **no** | **no** |
 
 Both carry the limitation in `known-limits.md`.

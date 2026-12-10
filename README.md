@@ -6,14 +6,14 @@ Not affiliated with or endorsed by Saber Interactive.
 
 | Tool | What it does | Where |
 |---|---|---|
-| **FOB module tools** | Builds custom base modules: a vanilla model with your own stats and price, a recoloured vanilla model, or your own 3D model, with the descriptor, store art and packing. | [fob-modules](fob-modules/) in this repository |
+| **FOB module tools** | Builds custom base modules: a vanilla model with your own stats and price, a recolored vanilla model, or your own 3D model, with the descriptor, store art and packing. | [fob-modules](fob-modules/) in this repository |
 | **Map model tools** | Puts your own 3D models on a map: one-command import from `.glb`, and the fix to run after every Pack terrain so the map loads. | [map-models](map-models/) in this repository |
 | **Map tools** | Builds and fixes maps from the command line: objectives and story chains from one plan file, earning a custom truck and its parts, gateways and regions, the fix to run after every pack, packing checks, real-world terrain, roads, rivers and placed models. | [map-tools](map-tools/) in this repository |
 | **Overlay tools** | Pictures for your own roads, fences and guardrails in the map editor's overlay list, and the 41-byte editor fix without which the editor never shows a custom piece's picture. How to make the overlays themselves is in [the guide](https://pr1m4lc0d3.github.io/expeditions-map-guide/20-land/making-overlays.html). | [overlay-tools](overlay-tools/) in this repository |
-| **Rock lights** | Adds a five-colour rock-light kit to any truck: your own truck in the editor, or on your own PC an installed truck mod. Places the pods from the truck's wheels and mounts them on its own frame. Players who want rock lights on the stock trucks can get the [Doc's Rocks Rock Lights mod](https://mod.io/g/expeditions/m/rock-lights) instead; how it works is in [the guide](https://pr1m4lc0d3.github.io/expeditions-map-guide/65-vehicles/rock-lights.html). | [rock-lights](rock-lights/) in this repository |
+| **Rock lights** | Adds a five-color rock-light kit to any truck: your own truck in the editor, or on your own PC an installed truck mod. Places the pods from the truck's wheels and mounts them on its own frame. Players who want rock lights on the stock trucks can get the [Doc's Rocks Rock Lights mod](https://mod.io/g/expeditions/m/rock-lights) instead; how it works is in [the guide](https://pr1m4lc0d3.github.io/expeditions-map-guide/65-vehicles/rock-lights.html). | [rock-lights](rock-lights/) in this repository |
 | **Sticker spots** | Gives a truck from a mod its own exterior sticker spots, so the garage's sticker menu works on it with every stock sticker and [Sticker Maker](https://mod.io/g/expeditions/m/docs-rocks-sticker-maker)'s My Sticker 1-10. Made to be run by an AI assistant: it proposes spots from the truck's own body and draws them, a person places them by eye, then it installs. How it works is in [the guide](https://pr1m4lc0d3.github.io/expeditions-map-guide/65-vehicles/sticker-spots.html). | [sticker-spots](sticker-spots/) in this repository |
 | **Engine ghost** | Puts a truck's engine ghost (the see-through engine shown at start-up and on engine damage) in its engine bay. Reads the truck's own mesh, finds the bay, reports what is wrong, draws a picture and writes the new place into an installed mod or an editor project. How the game places the ghost is in [the guide](https://pr1m4lc0d3.github.io/expeditions-map-guide/65-vehicles/engine-ghost.html). | [engine-ghost](engine-ghost/) in this repository |
-| **Vehicle importer** | Ports SnowRunner trucks into Expeditions: textures, bumpers, tyres, store artwork and engine sound handled, plus the Expeditions systems a SnowRunner truck lacks (gear limit, supplies cameras, garage tabs) and a guide to fitting each vehicle a rack for its gear. | [expeditions-vehicle-importer](https://github.com/Pr1m4lc0d3/expeditions-vehicle-importer) |
+| **Vehicle importer** | Ports SnowRunner trucks into Expeditions: textures, bumpers, tires, store artwork and engine sound handled, plus the Expeditions systems a SnowRunner truck lacks (gear limit, supplies cameras, garage tabs) and a guide to fitting each vehicle a rack for its gear. | [expeditions-vehicle-importer](https://github.com/Pr1m4lc0d3/expeditions-vehicle-importer) |
 | **Specialist builder** | Builds custom specialists: portraits, abilities, balance and mod.io publishing. | [expeditions-specialist](https://github.com/Pr1m4lc0d3/expeditions-specialist) |
 | **Map and modding guide** | A plain-language guide to building maps and mods. | [expeditions-map-guide](https://pr1m4lc0d3.github.io/expeditions-map-guide/) |
 
@@ -27,6 +27,6 @@ you install.
 The tools are also listed on mod.io:
 [Expeditions Modding Tools](https://mod.io/g/expeditions/m/expeditions-modding-tools-specialists-trucks).
 
-## Licence
+## License
 
 MIT. See [LICENSE](LICENSE).

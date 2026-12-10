@@ -41,12 +41,14 @@ brightness, the placement or the pods: they are the ones proven in game.
 ## Rules
 
 - **Never upload someone else's truck** with rock lights added, and do not help publish one,
-  unless the user is its author or shows its licence allows it. Changing it on their own PC is fine.
+  unless the user is its author or shows its license allows it. Changing it on their own PC is fine.
 - **A mod.io update of an installed mod replaces its paks.** Tell the user to run the tool again
   after one.
 - **The kits must live in the same mod as the truck.** Never put them in a separate mod: a mod's
   classes are filed under its own id, so a slot and a kit in two mods never meet.
 - **Never add a `<Body>` under the kit's `PhysicsModel`.** It makes Buy fail silently.
+- A truck that ships its own rock lights (the tool answers `already comes with its own rock lights`)
+  needs nothing: tell the user the truck already has them. Never work around the refusal.
 - If the user wants rock lights on the **trucks that came with the game**, the tool is the wrong
   route (a mod cannot add a slot to those): point them to the Doc's Rocks Rock Lights mod,
   https://mod.io/g/expeditions/m/rock-lights.

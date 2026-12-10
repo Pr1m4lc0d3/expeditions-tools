@@ -19,7 +19,7 @@ the repository.
 ## Before you install: what you set up yourself
 
 **Importing a model you already have needs only Python, Blender and the game.**
-Making a model from a picture needs outside services that are not part of this
+Making a model from a picture needs outside services (Meshy or Tripo, and an image generator) that are not part of this
 repository. These tools do not include them, do not install them, and cannot set
 them up for you.
 
@@ -28,21 +28,22 @@ them up for you.
 | **Expeditions**, installed | Everything: the tools use the game's own `ResourceConverter` | Install the game and run the editor once | You own it |
 | **[Python](https://www.python.org/) 3.10+** | Everything | Install it, then `pip install -r ../fob-modules/requirements.txt` | Free |
 | **[Blender](https://www.blender.org/)** | Converting the model (`import_model.py` runs it in the background) | Install it. The tools find it, or set `BLENDER` | Free |
-| **[Meshy](https://www.meshy.ai/)** (a 3D model generator, a third-party web service) | Only if you want a model made from a picture: `../fob-modules/meshy.py` | Create a Meshy account, get API access, and save your API key (see [the FOB tools README](../fob-modules/README.md#requirements)) | **Paid.** Billed by Meshy in credits: 30 to generate and 5 to remesh, 35 per model as these tools build it. `meshy.py` starts a new task on every run; some Meshy plans include free retries, but whether those cover API runs is Meshy's call, so check your plan |
+| **[Meshy](https://www.meshy.ai/)** (a 3D model generator, a third-party web service) | Only if you want a model made from a picture: `../fob-modules/generate_model.py --with meshy` | Create a Meshy account, get API access, and save your API key (see [the FOB tools README](../fob-modules/README.md#requirements)) | **Paid.** Billed by Meshy in credits: 30 to generate and 5 to remesh, 35 per model as these tools build it. `meshy.py` starts a new task on every run; some Meshy plans include free retries, but whether those cover API runs is Meshy's call, so check your plan |
+| **[Tripo](https://studio.tripo3d.ai/)** (a 3D model generator, a third-party web service) | Only if you want a model made from a picture, instead of Meshy (`tripo_studio.py`, through `generate_model.py --with tripo`) | Create a Tripo Studio account with credits, start Chrome with remote debugging (`chrome.exe --remote-debugging-port=9222 --user-data-dir=<folder>`) and sign in to Tripo in it once; the tool drives that page | **Paid.** Billed by Tripo in credits from your Studio plan. One model at the settings `tripo_studio.py` documents (2K texture, lighting removed, 40,000 triangles) costed 45 credits in October 2026; the tool refuses to generate if the price shown is higher. Each result has a **free retry** (`tripo_studio.py retry`). Studio credits are not Tripo API credits |
 | **An image generator** of your choice | Only if you want a concept picture to feed Meshy | Any tool that makes a picture of one object on a plain background. The FOB tools can drive OpenAI's Codex CLI for this; it needs its own install and an OpenAI account | Depends on the tool |
 
 Read these before you spend anything:
 
 - **Your images leave your computer** when you use Meshy or an online image
   generator. Their terms, privacy policies and rules on who owns the output
-  apply, not this repository's licence. Read them first, especially if you plan
+  apply, not this repository's license. Read them first, especially if you plan
   to sell or publish what you make.
 - **Credits are spent the moment a command runs.** A failed or ugly result is
   still billed, and nothing here asks before calling Meshy.
-- **This project is not affiliated with Meshy, OpenAI or any model library.**
+- **This project is not affiliated with Meshy, Tripo, OpenAI or any model library.**
   If a service changes its API, plans or prices, the matching step can stop
   working until it is updated.
-- **Downloaded models carry their own licences.** A CC BY model needs its credit
+- **Downloaded models carry their own licenses.** A CC BY model needs its credit
   shipped with your map.
 
 ## Import a model
@@ -58,7 +59,7 @@ with no second restart.
 
 | Option | Use it when |
 |---|---|
-| `--height 4` or `--length 12` | Always. Imported models arrive at any scale; give the real size in metres |
+| `--height 4` or `--length 12` | Always. Imported models arrive at any scale; give the real size in meters |
 | `--two-sided` | You can see through walls from inside. Generated models are often single-sided |
 | `--keep-origin` | Kit pieces meant to line up when placed at the same point (a chute and the trestle under it). Leave it off and the model is set on the ground |
 | `--collider box` | The automatic collision shape fails or is too lumpy |
@@ -111,6 +112,6 @@ else's machine.
 python -m pytest
 ```
 
-## Licence
+## License
 
 MIT. See [../LICENSE](../LICENSE).

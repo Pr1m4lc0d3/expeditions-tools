@@ -38,7 +38,7 @@ the save's `baseBuildings` and `expeditionStat` for what the run actually holds.
 The ability runs in `UpdateAntennasForLevel`, which walks that registry. The
 registry is compiled SSL script, not native code, and no descriptor field creates
 an entry in it. The route left is patching `initial_release.sslbundle` inside
-`initial.pak`, which the author explicitly authorised on 2026-10-24.
+`initial.pak`, which the author explicitly authorized on 2026-10-24.
 
 ⛔ There is NO ban on patching `initial.pak`. The 10-15 memory line "do not
 patch initial.pak again" is an AI note about the refuted mesh-registration
@@ -99,7 +99,7 @@ the brand came from a mod.
 
 ## It is not about your model's content
 
-The cheapest possible test was run on 2026-10-16. A **recoloured vanilla**
+The cheapest possible test was run on 2026-10-16. A **recolored vanilla**
 module was built whose geometry is byte-identical to the stock mesh, whose class
 XML is copied verbatim, and whose only internal difference is the albedo paths
 inside the mesh header. It rendered correctly and **it still stayed on the map
@@ -127,7 +127,7 @@ itself. Nobody has proved it.
 | `<Landmark Mesh>` declared, pointing at a vanilla mesh | same |
 | per-level `pak.load_list` registration | registered, model still stayed |
 | `--mod-convert` through the in-game Mod manager | mod flipped to Converted, model still stayed |
-| recolouring a vanilla model instead of making one | rendered correctly, model still stayed |
+| recoloring a vanilla model instead of making one | rendered correctly, model still stayed |
 
 Seven attempts. The author closed it as unrepairable on 2026-10-17.
 
@@ -159,7 +159,7 @@ every time.
 - The refund. It arrives.
 - Deploying at a main base or an outpost.
 - Telling your module apart from a vanilla one, which is the whole point of
-  recolouring it.
+  recoloring it.
 
 ## Why it will not be fixed upstream
 

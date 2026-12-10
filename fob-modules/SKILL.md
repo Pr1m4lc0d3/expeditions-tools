@@ -1,6 +1,6 @@
 ---
 name: expeditions-fob
-description: Use when building, recolouring, or debugging a custom FOB module for Expeditions - a BaseUpgradeDesc mod, a recoloured vanilla module, or a module carrying a custom 3D model made in Meshy or similar. Covers the two ways to make a module visually distinct (recolour a vanilla model, or import your own), the proven step-by-step custom-model recipe, the descriptor and its identity rules, the texture publishing step the runtime requires, and the one permanent limitation every custom FOB has. Also use when a deployed module renders flat red, black, blurry or smeared, see-through, floating, or too small, when black triangles appear under it, when trucks go ghostly during the build animation, when the Base modules panel comes up empty, or when a sold module will not disappear from the map.
+description: Use when building, recoloring, or debugging a custom FOB module for Expeditions - a BaseUpgradeDesc mod, a recolored vanilla module, or a module carrying a custom 3D model made in Meshy or similar. Covers the two ways to make a module visually distinct (recolor a vanilla model, or import your own), the proven step-by-step custom-model recipe, the descriptor and its identity rules, the texture publishing step the runtime requires, and the one permanent limitation every custom FOB has. Also use when a deployed module renders flat red, black, blurry or smeared, see-through, floating, or too small, when black triangles appear under it, when trucks go ghostly during the build animation, when the Base modules panel comes up empty, or when a sold module will not disappear from the map.
 ---
 
 # Custom FOB modules for Expeditions
@@ -13,7 +13,7 @@ modules, and they sit side by side:
 
 | | what you get | effort | reference |
 |---|---|---|---|
-| **A. Recolour** | a vanilla module in another colour, same shape | one command | `docs/recolour.md` |
+| **A. Recolor** | a vanilla module in another color, same shape | one command | `docs/recolour.md` |
 | **B. Custom model** | your own 3D asset | image to 3D, then import | `docs/custom-model.md` |
 
 Both produce a module the player builds and sees at a base. Both share the
@@ -26,7 +26,7 @@ sold.** The sale otherwise completes correctly: the record is removed, the zone
 is freed, the slot becomes reusable, the refund arrives. Only the model object
 stays behind.
 
-This is true for a fully custom model and equally true for a recoloured vanilla
+This is true for a fully custom model and equally true for a recolored vanilla
 one. It is not true for a module that points at a stock model brand.
 
 Seven fixes have been tried and refuted, including `DynamicModel="false"`,
@@ -67,7 +67,7 @@ name), or no `moduleId` at all (Nom Nom's Drone Delivery).
 ### 2. The runtime reads `.pct`, never `.tga`, and a missing texture is RED
 
 Ship only source TGAs and every affected surface renders **flat, detail-free
-red**. It reads like a colour bug and it is a missing file.
+red**. It reads like a color bug and it is a missing file.
 
 ⛔ Mod Manager's CONVERT did not publish them. Measured: the mod folder gained
 no `prebuild/textures/` and no `RebuildLog` at all, and `LegacyLog.txt` stayed
@@ -89,7 +89,7 @@ modelAnimated            medium build animation
 modelAdditionalAnimated  small build animation
 ```
 
-`defaultDeployPoint` picks between medium and small. Recolour or replace only
+`defaultDeployPoint` picks between medium and small. Recolor or replace only
 the medium and every outpost deployment stays vanilla. 12 of the 13 module
 families have a small twin; `fob_module_storage` has none. A custom module may
 point `modelIdAdditional` at its main brand (Gimbo's does).
@@ -103,7 +103,7 @@ The level's saved state names every standing model by brand, and a missing one
 crashes the game in `Game.LoadSave` on load (confirmed 2026-10-24). To retire a
 brand, stop pointing the descriptor at it and leave its files in the pak.
 
-## Path A, recolour a vanilla module
+## Path A, recolor a vanilla module
 
 ```
 python recolor_fob.py reach <module>              # which colours each paint map can take
@@ -112,7 +112,7 @@ python recolor_fob.py build <module> <colour> --out <dir> \
     --descriptor-from <a working .pak> --ui-name "My Module"
 ```
 
-Colours: `red orange olive green carbon black grey blue purple white`. On amber
+Colors: `red orange olive green carbon black grey blue purple white`. On amber
 paint only red, orange, olive, green, carbon and black can work.
 
 It works because a converted Saber mesh is `[u32 len][CombineXMesh XML][geometry]`
@@ -127,7 +127,7 @@ game** (measured 2026-10-31): the engine logs
 built through the converter (Path B) loads its own textures fine.
 
 A tint can only darken a channel, and it hits every pixel of the texture, so a
-map whose greys would pick up a colour cast is left amber and named in the
+map whose grays would pick up a color cast is left amber and named in the
 output. See `docs/recolour.md`.
 
 ## Path B, a custom 3D model

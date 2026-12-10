@@ -1,7 +1,7 @@
 # Rock lights
 
 Adds a rock-light kit to any truck in *Expeditions: A MudRunner Game*: eight 2 in LED pods
-lighting the ground round the truck, in five colours, fitted from the garage.
+lighting the ground round the truck, in five colors, fitted from the garage.
 
 Not affiliated with or endorsed by Saber Interactive.
 
@@ -75,17 +75,21 @@ It edits that mod's paks in place after one backup of each (`*.rocklights_bak`),
 run the tool again afterwards. The kits go inside the same mod as the truck, because a slot and
 a kit in two different mods never meet (each mod's classes are filed under its own id).
 
+A truck whose author already built rock lights into it (a `RockLights` slot this tool did not
+add, such as the Canyon Raider) is left alone: adding would give it a second slot and overwrite
+its own kit, and `--remove` would delete the author's lights. The tool says so and changes nothing.
+
 ## Sharing
 
 Changing a truck on your own PC is yours to do. **Uploading someone else's truck with rock
-lights on it needs their permission or their licence.** If the truck is yours, ship the kit
+lights on it needs their permission or their license.** If the truck is yours, ship the kit
 with it like any other add-on.
 
 ## What has been checked
 
 - The kit (lights, brightness, pods, mounting) is the one released as the Doc's Rocks Rock
   Lights mod, checked in game on the trucks that came with the game.
-- On all 39 of those trucks, `pods.py` reproduces the released placement to the millimetre.
+- On all 39 of those trucks, `pods.py` reproduces the released placement to the millimeter.
 - On installed truck mods, the output has been checked file by file: five add-ons, the slot, the
   pods and their texture, and `--remove` giving back the original paks byte for byte.
 - **Checked in game on a truck mod** (November 2026): a tube-frame buggy from mod.io got its kits

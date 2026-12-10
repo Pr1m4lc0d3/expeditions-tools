@@ -9,10 +9,10 @@ damage) to sit in the truck's engine bay. Do the whole job; the user's only task
   class, attached to `<Sounds ParentFrame>` if it has one. Read in Expeditions.exe: the drawer takes
   the world transform of the truck's engine-sound object. `<Steam Origin>` and the engine
   `<DamageArea>` do NOT move it; both were tried in game and failed. Do not change them to move the ghost.
-- Coordinates are truck space: x forward, y up, z sideways, metres.
+- Coordinates are truck space: x forward, y up, z sideways, meters.
 - The ghost model is `EngineIconMesh` (generic: `env/engine_small`, `env/engine_default`,
   `env/engine_big`), sized by `EngineIconScale`. A truck-specific ghost (`env/engine_<truck>`) is
-  modelled in its own truck's space and will not fit another body: switch to a generic one.
+  modeled in its own truck's space and will not fit another body: switch to a generic one.
 - A truck replacement (`classes/truck_replacements/<name>.xml`, e.g. a lift kit's) has its own
   `EngineIconMesh` and `<Sounds>`. If the user's truck has one, place both.
 - The game must be closed before writing to a mod's `.pak`.
@@ -28,7 +28,7 @@ damage) to sit in the truck's engine bay. Do the whole job; the user's only task
    `--bay X_FIREWALL X_RADIATOR` read off the picture.
 3. Write it: add `--apply` (close the game first).
 4. Ask the user to start the truck in game and say whether the ghost should go up, down, forward
-   or back. Apply their words as `--raise/--lower/--forward` in metres (a "few centimetres" is 0.04),
+   or back. Apply their words as `--raise/--lower/--forward` in meters (a "few centimeters" is 0.04),
    always together with `--set` at the current place, so nudges do not stack on a new suggestion:
    `python engine_ghost.py --mod ... --truck <name> --apply --set X Y Z --raise 0.04`
 5. If the truck's builder writes the class XML from a recipe or script, put the final numbers there

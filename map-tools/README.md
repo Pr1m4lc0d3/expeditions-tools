@@ -112,6 +112,6 @@ python test_vehicle_unlocks.py
 They check the tools against setups that worked in game, kept in `fixtures/`. A test whose
 input is not on your machine reports `skipped` and names the file.
 
-## Licence
+## License
 
 MIT. See [LICENSE](../LICENSE).

@@ -5,7 +5,7 @@ spots on a truck from a mod: places in the garage's **Exterior stickers** menu w
 any sticker the game has. You do the reading and the commands. **The user decides where every
 spot goes.** You never install a spot they have not seen in the picture and agreed to.
 
-Why a person has to look: every mod body is modelled differently. A spot the scan proposes can
+Why a person has to look: every mod body is modeled differently. A spot the scan proposes can
 cross a door gap, sit on a badge, or land on a door the truck can lose. The tool marks what it
 can see; only the user can say it looks right.
 
@@ -45,7 +45,7 @@ can see; only the user can say it looks right.
 3. **Show the user the picture.** Open the `.png` (or send it to them) and look at it yourself.
    It has three views: LEFT side, TOP, RIGHT side. Each is shaded by the angle of the surface,
    so **door gaps, panel edges, badges, handles, vents and creases show as dark lines**. Rulers
-   are in metres. Each spot is a box: **green** = clear paint under it, **amber** = something
+   are in meters. Each spot is a box: **green** = clear paint under it, **amber** = something
    under it, explained by the `LOOK:` note. Amber is not an error; it is a reason to look.
 
 4. **Ask the user where the spots should go,** then move them. Good places, and what to say:
@@ -65,12 +65,12 @@ can see; only the user can say it looks right.
    python sticker_spots.py add  --mod <id> --truck <name> --spot tailgate --view top --centre -2.4 0 --size 0.5
    python sticker_spots.py drop --mod <id> --truck <name> --spot roof
    ```
-   **Coordinates:** metres in the truck's own space, read off the rulers. In the LEFT and RIGHT
+   **Coordinates:** meters in the truck's own space, read off the rulers. In the LEFT and RIGHT
    views, x runs along the truck (front is +x; the LEFT view is drawn mirrored so the front points
    left) and y is height. In the TOP view, x runs along the truck and y across it (+y is the
    truck's left side). Mirror a door spot to the other side by keeping the same x and y.
 
-   **To centre a spot on a panel,** read the panel's two dark edge lines off the ruler and take the
+   **To center a spot on a panel,** read the panel's two dark edge lines off the ruler and take the
    middle: a front door from x 0.36 to 1.49 has its middle at 0.925. Do the same for height
    between the window line and the bottom edge. Do not trust the scan's first guess for doors:
    on a four-door cab it can straddle the gap between the doors.
@@ -109,7 +109,7 @@ The first install also leaves a copy of the mod's pak beside it, `<pak>.stickers
 - **The spots exist only on this PC.** In co-op, a partner without the same spots sees no
   sticker there. Untested beyond that.
 - **Never upload someone else's truck** with spots added, and do not help publish one, unless the
-  user is its author or shows its licence allows it. Changing it on their own PC is fine.
+  user is its author or shows its license allows it. Changing it on their own PC is fine.
 - One truck at a time. Spots on two trucks of the same mod are kept apart by the truck's name.
 - Do not change the sticker add-on class the tool writes (camera, price, category): the garage's
   sticker menu only offers stickers on add-ons that look like the stock ones.

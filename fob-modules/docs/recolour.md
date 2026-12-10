@@ -1,4 +1,4 @@
-# Path A: recolouring a vanilla module
+# Path A: recoloring a vanilla module
 
 ```
 python recolor_fob.py reach <module>                 # which colours each paint map can take
@@ -9,7 +9,7 @@ python pack_fob_module.py <dir> -o "<Documents>\My Games\Expeditions\Media\Mods"
 python check_fob_module.py <dir>
 ```
 
-Colours: `red orange olive green carbon black grey blue purple white`. On
+Colors: `red orange olive green carbon black grey blue purple white`. On
 Saber's amber paint only the first six can work; see "What a tint can reach".
 
 ## How it works
@@ -31,30 +31,30 @@ The vanilla FOB module meshes in `shared.pak` carry their material list as
 
 A material may also carry `DiffuseMultiplier="g(r; g; b; a)"`, which the
 engine multiplies into the albedo. Saber uses it themselves: the vanilla
-helicopter's yellow and red panels are one grey texture under two multipliers.
+helicopter's yellow and red panels are one gray texture under two multipliers.
 
-So the recolour is: measure the amber paint in each of the module's albedo
-maps, work out the multiplier that turns that paint into the target colour,
+So the recolor is: measure the amber paint in each of the module's albedo
+maps, work out the multiplier that turns that paint into the target color,
 and write it onto every material that uses the map. **Saber's own textures stay
 in place and the mod ships no textures at all**, only the four edited meshes
 (medium, small, and their two `_objective` build animations). Geometry is
 copied byte-identical; `split_mesh(join_mesh(...))` is checked on every brand.
 
 The module comes out under new brand names (`<module>_<colour>`), so a stock
-module and a recoloured one stand side by side and read as different modules.
+module and a recolored one stand side by side and read as different modules.
 
 ## Why a tint and not new textures
 
 ⛔ **New textures on an edited vanilla mesh draw black.** Measured in game on
 2026-10-31: a vanilla mesh whose header names textures shipped in the mod logs
 `Info| Failed to load texture textures/models/<name>.tga.` for every one of
-them and draws those parts black. That held whatever the colour, the texture
+them and draws those parts black. That held whatever the color, the texture
 names, the pak size, or whether the normal and shading maps came along. A
 custom model built through the converter loaded its own textures in the same
 session with no failures. The mechanism is not known.
 
 ✅ Saber's own textures under a `DiffuseMultiplier` render correctly. The
-Crow's Nest helipad mod went carbon grey and olive this way.
+Crow's Nest helipad mod went carbon gray and olive this way.
 
 ## What a tint can reach
 
@@ -63,16 +63,16 @@ A multiplier works channel by channel and cannot go above 1.0, so it can only
 blue:
 
 - **Reachable:** red, orange, olive, green, carbon, black.
-- **Not reachable:** blue, purple, white, light grey. There is not enough blue
+- **Not reachable:** blue, purple, white, light gray. There is not enough blue
   in amber to build them from.
 
-`build` measures every paint map and refuses a colour it cannot reach (worst
+`build` measures every paint map and refuses a color it cannot reach (worst
 channel more than 12% off) rather than ship a muddy approximation.
 
-### The colour cast
+### The color cast
 
-A multiplier hits **every pixel** of the texture, not only the paint. Cancelling
-amber takes far more blue than red, so a map that also carries greys, whites or
+A multiplier hits **every pixel** of the texture, not only the paint. Canceling
+amber takes far more blue than red, so a map that also carries grays, whites or
 decals turns those blue under carbon or black. `build` measures that cast on
 each map's unpainted pixels. A map that would pick up a visible cast is
 **left at Saber's amber** and named in the output, and the rest of the module is
@@ -83,12 +83,12 @@ python recolor_fob.py reach fob_module_workshop
 ```
 
 prints one row per paint map: `ok`, `cast` (the paint is reachable but the
-map's greys would turn colour) or `--` (out of reach).
+map's grays would turn color) or `--` (out of reach).
 
 If a map you care about is marked `cast`, the Crow's Nest shows the way round
-it: point that material at a neutral grey texture Saber already ships (the
+it: point that material at a neutral gray texture Saber already ships (the
 helicopter used `heli_tile__d`) and tint that instead. It loses the map's own
-printed detail and gains a clean colour.
+printed detail and gains a clean color.
 
 ## Rules carried over from the modules that work
 
