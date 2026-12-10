@@ -90,6 +90,17 @@ def truck_mesh_ref(xml: str) -> str:
     return m.group(1)
 
 
+def built_in(xml: str) -> bool:
+    """the truck ships its own rock lights (a RockLights slot this tool did not add, e.g. the Canyon Raider):
+    adding would duplicate the slot and overwrite the truck's own kit, removing would delete it"""
+    return bool(re.search(r'Socket Names="RockLights', xml)) and MARK not in xml
+
+
+def refuse_built_in(xml: str, truck: str) -> None:
+    if built_in(xml):
+        raise SystemExit(f"{truck} already comes with its own rock lights from its author; nothing changed")
+
+
 def add_socket(xml: str, truck: str, frame: str | None) -> str:
     if MARK in xml:
         return xml
@@ -238,6 +249,7 @@ def media_mode(truck: str, media: Path, a) -> None:
     raw = cls.read_bytes()
     bom = raw.startswith(BOM)
     xml = raw.decode("utf-8-sig")
+    refuse_built_in(xml, truck)
     save = lambda text: cls.write_bytes((BOM if bom else b"") + text.encode("utf-8"))   # as it was
     kits = media / "classes" / "trucks" / "rock_lights"
     if a.remove:
@@ -306,6 +318,7 @@ def mod_mode(truck: str, mod: Path, a) -> None:
     kit_members = {f"{kit_dir}/{kit_name(truck, k)}.xml" for k in COLOURS}
     mesh_member = f"prebuild/meshes/trucks_{mesh_name(truck)}"
     xml = zipfile.ZipFile(main).read(cls).decode("utf-8-sig")
+    refuse_built_in(xml, truck)
     if a.remove:
         rewrite(main, {cls: remove_socket(xml).encode("utf-8")}, kit_members | {mesh_member})
         with zipfile.ZipFile(main) as z:

@@ -88,3 +88,16 @@ def test_pod_mesh_is_mirrored_and_closed():
     V = np.array(mesh.v)
     assert np.isclose(V[:, 2].max(), -V[:, 2].min())
     assert len(mesh.f) == len(mesh.sw)
+
+
+def test_truck_with_its_own_rock_lights_is_left_alone():
+    import add_rock_lights as ar
+    own = '<Truck><GameData><AddonSockets><Socket Names="RockLightsCanyonRaider" /></AddonSockets></GameData></Truck>'
+    assert ar.built_in(own)
+    try:
+        ar.refuse_built_in(own, "canyon_raider")
+        raise AssertionError("should refuse")
+    except SystemExit:
+        pass
+    mine = ar.add_socket("<Truck><GameData></GameData></Truck>", "fj", None)
+    assert not ar.built_in(mine)
