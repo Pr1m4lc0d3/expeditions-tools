@@ -40,7 +40,7 @@ AFTER_STAGE = {0: "REWARD", 1: "DETACH", 2: "DESTROY", 3: "DO_NOTHING"}
 
 # the eight Expeditions substage sections, per stages_in_expeditions.md
 SUBSTAGES = ("objectConstruction", "takeInventory", "truckDelivery", "visitAllZones",
-             "minigameInfo", "scoutingInfo", "seismographSettings", "freeRoamInfo")
+             "minigameInfo", "scoutingInfo", "makeActionInZone", "freeRoamInfo")
 
 # classes the docs mark "Not used in Expeditions; To be deleted"
 DEAD_REWARDS = ("ContestResultRewards", "ObjectveRewardAddItemsToZone",
@@ -124,7 +124,7 @@ def check_stage(rep, obj_name, i, st, names, is_expedition, this_level):
         v = st[k]
         recs = v if isinstance(v, list) else (
             v.get("zones") or v.get("zoneToFill") or v.get("zoneToTakeInvFrom")
-            or v.get("scoutingsProp") or [])
+            or v.get("scoutingsProp") or v.get("minigames") or [])
         for r in (recs or []):
             if isinstance(r, dict):
                 subs.append(r)
@@ -152,6 +152,14 @@ def check_stage(rep, obj_name, i, st, names, is_expedition, this_level):
                            "- a Free Roam Expedition must have exactly one stage "
                            "containing only freeRoamInfo",
                     "expeditions_and_contracts.md")
+
+    # makeActionInZone (seismic) has the visitAllZones shape: vanilla
+    # SIDE_SK_01_01_SEISMOVIBRATOR_A, initial.cache_block (2026-11-13)
+    for key in ("makeActionInZone", "minigameInfo"):
+        for rec in (st.get(key) or {}).get("zones" if key == "makeActionInZone" else "minigames") or []:
+            w = f"{where} {key} {rec.get('uiDesc') or '?'!r}"
+            g, k = zref(rec)
+            check_zone_ref(rep, w, g, names, k)
 
     for rec in (st.get("visitAllZones") or {}).get("zones") or []:
         w = f"{where} visitAllZones {rec.get('uiDesc') or '?'!r}"

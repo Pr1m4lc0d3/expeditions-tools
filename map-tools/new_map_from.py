@@ -212,6 +212,10 @@ def main() -> int:
                     help="carry the source map's painted rasters as-is. Off by "
                          "default: a painted raster is registered to the landform "
                          "it was painted on, so on new terrain it is noise.")
+    ap.add_argument("--no-plants", action="store_true",
+                    help="skip the source's dstr_* plant-density rasters. A new map has no "
+                         "distributions yet, and on Wolverine they are 4.9 of its 5.3 GB "
+                         "(11-16, C: had 4.4 GB free).")
     ap.add_argument("--apply", action="store_true", help="actually write. Default is a dry run.")
     a = ap.parse_args()
 
@@ -230,6 +234,9 @@ def main() -> int:
         return print(f"{dst} already exists; refusing to overwrite a map project") or 2
 
     take, drop = plan(src)
+    if a.no_plants:
+        drop += [(r, "dstr_* plant layer (--no-plants)") for r in take if Path(r).name.startswith("dstr_")]
+        take = [r for r in take if not Path(r).name.startswith("dstr_")]
     mb = sum((src / r).stat().st_size for r in take) / 1e6
     dropped_mb = sum((src / r).stat().st_size for r, _ in drop) / 1e6
 

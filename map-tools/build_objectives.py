@@ -41,6 +41,9 @@ zone that hands it out. A stage may hold several of these, done in any order:
                "text", "message"}]                              bring things to a zone
   "truck":   [{"truck", "name", "zone", "after", "text", "message"}]  bring a placed truck
 
+Gear stages (seismic, metal detector search circles, area survey, photo, inspection, drone
+scan) and an objective's required gear, kit and specialists: see gear_stages.py.
+
 `item` and `type` are an inventory id and its type number. A delivery of a custom
 item names it and gives a type that has a default item, such as 14. It needs the
 named delivery patch in initial.pak (RE\scripts\patch_named_delivery.py), proven
@@ -87,6 +90,8 @@ import re
 import subprocess
 import sys
 
+import gear_stages
+
 MEDIA = os.path.join(os.path.expanduser('~'), 'Documents', 'My Games', 'Expeditions', 'Media')
 LEVELS = os.path.join(MEDIA, 'levels')
 TAG = '~#@%$`*'
@@ -125,7 +130,7 @@ TASK = {
 }
 # afterStageFinished as saved. Saber: objectives in Expeditions use destroy.
 AFTER = {'reward': 0, 'detach': 1, 'destroy': 2, 'nothing': 3}
-STAGE_KEYS = ('visit', 'take', 'deliver', 'truck')
+STAGE_KEYS = ('visit', 'take', 'deliver', 'truck') + gear_stages.GEAR_KEYS
 NO_DEFAULT_ITEM = {2, 7, 42, 86, 87}   # typeDescs entries that are blank or null, read from a live dump
 HIDDEN = {
     '$type': 'ZoneDiscoveryState', 'discoverableByBinocular': True, 'discoverableByDrone': True,
@@ -263,6 +268,13 @@ def stage_doc(s, home):
         stage['objectConstruction'] = deliver_stage(s, home)
     if 'truck' in s:
         stage['truckDelivery'] = truck_stage(s, home)
+    ref = lambda r: zone_id(*split_zone(r, home))  # noqa: E731
+    if 'seismic' in s:
+        stage['makeActionInZone'] = gear_stages.seismic_stage(s['seismic'], ref)
+    if 'survey' in s:
+        stage['scoutingInfo'] = gear_stages.survey_stage(s['survey'], ref)
+    if 'minigame' in s:
+        stage['minigameInfo'] = gear_stages.minigame_stage(s['minigame'], ref)
     stage['rewards'] = rewards_of(s, home)
     return stage
 
@@ -279,7 +291,7 @@ def visit_stage(stage, home):
             'mayVisitZoneWithDrone': False,
             'notification': {'$type': 'NotificationBase', 'image': '',
                              'textFrames': [v['message']] if v.get('message') else [], 'timeout': 10},
-            'radiusSett': None, 'truckUid': '', 'uiDesc': v.get('text', ''),
+            'radiusSett': gear_stages.search_circle(v), 'truckUid': '', 'uiDesc': v.get('text', ''),
             'visitWithDroneOnly': False})
     settings = None
     if radius is not None:
@@ -333,6 +345,7 @@ def contract(obj, region, task_maps=None):
     else:
         c['stages'] = [stage_doc(s, obj['map']) for s in obj.get('stages', [])]
     c['rewards'] = rewards_of(obj, obj['map'])
+    c.update(gear_stages.requirements(obj))
     c.update(copy.deepcopy(obj.get('fields', {})))
     return c
 
@@ -440,6 +453,8 @@ def problems(plan, zones):
                 level, zone = split_zone(o['giver'], o['map'])
                 if zone not in zones.get(level, {}):
                     fails.append('%s: %s has no zone called %s' % (o['name'], level, zone))
+        fails += gear_stages.problems(
+            o['name'], o, lambda r, m=o['map']: split_zone(r, m)[1] in zones.get(split_zone(r, m)[0], {}))
         if o.get('free_roam'):
             continue
         if not o.get('stages'):
@@ -573,6 +588,12 @@ def build(plan, levels=LEVELS):
             if o.get('kind') == 'task':
                 lv, zone = split_zone(o['giver'], o['map'])
                 add_giver_prop(zone_doc(lv), zone)
+            for s in o.get('stages', []):
+                for v in s.get('minigame', []):
+                    lv, zone = split_zone(v['zone'], o['map'])
+                    ref = lambda r, m=o['map']: zone_id(*split_zone(r, m))  # noqa: E731
+                    zs = {z['name']: z for z in zone_doc(lv)['SslValue']['zoneDesc']}
+                    zs[zone].setdefault('props', {})['ZonePropertyMinigame'] =                         gear_stages.minigame_prop(v, ref)
     return files, fails, warns
 
 
