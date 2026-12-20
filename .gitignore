@@ -12,3 +12,4 @@ fob_build/
 # dated working backups (file.ext.pre_<what>_<date>)
 *.pre_*
 skid-steer/plugin/build/
+docs-traxx/plugin/build/
