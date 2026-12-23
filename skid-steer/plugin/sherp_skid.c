@@ -10,6 +10,9 @@
  * Hook: 0x140CF5CF9 inside the drivetrain sub_140CF5010 (13 bytes: movaps xmm0,xmm10 + movss xmm9,[mask]) is
  * replaced by a jmp to tramp.asm, which calls skid_adjust() with the wheel's drive torque. The 13 bytes are checked
  * first: on any other game build the plugin changes nothing and says so in the log.
+ * v12 (12-19): plus a BODY TWIST at speed: a yaw impulse on the truck body sized by road speed (Yaw in the ini).
+ * Control (v11, 12-19): v9's fixed push, but gear-independent and scaled by road speed: gentle standing still,
+ *   stronger as the truck goes faster (StandPush -> FastPush over 0..FullSpeed rad/s mean wheel spin).
  * Control (v9, verified in game 12-17): a FIXED push while the player steers, no feedback loop:
  *   push = side * steer * K * Tref / nDriven, capped at Cap * Tref / nDriven per wheel, 0 the moment steering is let go.
  *   A wheel already WMax rad/s ahead of the truck's mean spin in its push direction gets no more (fades from 0.7*WMax),
@@ -83,17 +86,22 @@ static int g_any = 0;                 /* AnyTruck=1: every truck (old F9 test mo
 /* Auto mode: a truck counts as a skid truck when its wheels stay parallel (yaw within 1 deg) for 30 straight samples
  * of |steering input| >= 0.5. One non-parallel sample (a steering wheel) turns it back off. So a vehicle built with
  * SteeringAngle 0 on every wheel (Axolotl "Skid Steer" set) is skid steered, every normal truck is left alone. */
-typedef struct { char *act; int skid; int evid; int anti; int returning; int settle; int step; float prevA, u, diff, target, uw[8]; } TRUCKSTATE;
+typedef struct { char *act; int skid; int evid; int anti; int returning; int settle; int step; float prevA, u, diff, target, uw[8], spd, sf, yaw, s0, ptgt; int gear, held, drv, pivot; } TRUCKSTATE;
 static TRUCKSTATE g_tr[16];
+/* v12 body twist: the game's own "wake body" helper, taken from its call at RVA 0xCF5F3C (E8 rel32) at install time */
+typedef void (*BODYFN)(void *);
+typedef void (*ANGFN)(void *, const float *);
+static BODYFN g_wake = 0;
+static float g_yaw = 0.1f, g_hold = 0.2f;
 static TRUCKSTATE *state_of(char *act)
 {
     int i, free_i = -1;
     for (i = 0; i < 16; i++) { if (g_tr[i].act == act) return &g_tr[i]; if (!g_tr[i].act && free_i < 0) free_i = i; }
     if (free_i < 0) { free_i = (int)(((ULONG_PTR)act >> 4) & 15); }
-    g_tr[free_i].act = act; g_tr[free_i].skid = 0; g_tr[free_i].evid = 0; g_tr[free_i].anti = 0; g_tr[free_i].returning = 0; g_tr[free_i].settle = 0; g_tr[free_i].step = 0; memset(g_tr[free_i].uw, 0, sizeof g_tr[free_i].uw); g_tr[free_i].prevA = g_tr[free_i].u = g_tr[free_i].diff = g_tr[free_i].target = 0;
+    g_tr[free_i].act = act; g_tr[free_i].skid = 0; g_tr[free_i].evid = 0; g_tr[free_i].anti = 0; g_tr[free_i].returning = 0; g_tr[free_i].settle = 0; g_tr[free_i].step = 0; g_tr[free_i].held = g_tr[free_i].drv = g_tr[free_i].pivot = 0; g_tr[free_i].s0 = g_tr[free_i].ptgt = 0; memset(g_tr[free_i].uw, 0, sizeof g_tr[free_i].uw); g_tr[free_i].prevA = g_tr[free_i].u = g_tr[free_i].diff = g_tr[free_i].target = 0;
     return &g_tr[free_i];
 }
-static float g_settle = 1.0f, g_K = 0.225f, g_wmax = 5.0f, g_cap = 0.3f, g_dz = 0.15f, g_flip = 1.0f;
+static float g_settle = 1.0f, g_tq0 = 125000.0f, g_sstand = 0.5f, g_sfast = 1.6f, g_vfull = 10.0f, g_lstand = 2.5f, g_K = 0.225f, g_wmax = 5.0f, g_cap = 0.3f, g_dz = 0.15f, g_flip = 1.0f;
 static volatile LONG g_calls = 0, g_push = 0, g_gov = 0, g_err = 0;
 static HMODULE g_self;
 
@@ -118,7 +126,7 @@ float skid_adjust(char *act, char *wheel, char *rbp, float torque)
     __try {
         char *truck = *(char **)(act + 0x30);
         char *ctl = *(char **)(truck + 128);
-        float steer = *(float *)(ctl + 64), a = fabsf(steer), st, cx = 0, cz = 0, ax, az, d, tref, wv, wsum = 0, wmean, add, cap;
+        float sf = 1.0f, wlim = 5.0f, steer = *(float *)(ctl + 64), a = fabsf(steer), st, cx = 0, cz = 0, ax, az, d, tref, wv, wsum = 0, wmean, add, cap;
         char **v0, **v1, *me_side_w = 0, *w0;
         int n, i, nd = 0, side = 0;
         TRUCKSTATE *ts;
@@ -177,19 +185,58 @@ float skid_adjust(char *act, char *wheel, char *rbp, float torque)
         ax = *(float *)(w0 + 388); az = *(float *)(w0 + 396);
         d = (*(float *)(wheel + 364) - cx) * ax + (*(float *)(wheel + 372) - cz) * az;
         side = d >= 0 ? 1 : -1;
-        tref = fabsf(*(float *)(act + 0xCC)) * fabsf(*(float *)(act + 0xD8)) * fabsf(*(float *)(rbp - 0x80));
         wv = *(float *)(wheel + 412);
         wmean = wsum / n;
+        /* v11 SPEED-SCALED PUSH (owner 12-19 10:00: "tone it down when in first gear or in low. And as the gears increase,
+         * the amount of side to side torque must increase ... no matter the speed").
+         * Traces 12-19: the v9 push followed the CURRENT GEAR's multiplier [rbp-0x80] (125000 in 1st, ~93000 in 3rd), so
+         * it was strongest standing still (violent pivot, split +-2.96 rad/s) and weakest in top gear (split 0.8-1.0).
+         * Now: the gear multiplier is replaced by a fixed TorqueRef, and the push is scaled by road speed
+         * (truck's mean wheel spin): StandPush at a standstill rising to FastPush at FullSpeed rad/s and above.
+         * The pivot's spin limit also rises with speed, StandLimit -> WMax, so a standing pivot stays slow. */
+        {
+            float v = fabsf(wmean), f = v / g_vfull;
+            if (f > 1.0f) f = 1.0f;
+            sf = g_sstand + (g_sfast - g_sstand) * f;
+            wlim = g_lstand + (g_wmax - g_lstand) * f;
+            tref = fabsf(*(float *)(act + 0xCC)) * fabsf(*(float *)(act + 0xD8)) * g_tq0 * sf;
+            if (wheel == w0) { ts->spd = v; ts->sf = sf; ts->gear = *(int *)(act + 116); }
+        }
         {
             int wi = 0, active;
             float in = g_input, ain = fabsf(in), target = 0, raw = 0, e;
             for (i = 0; i < n; i++) if (*(char **)(v0[i] + 712) == wheel) wi = i;
             if (wi > 7) wi = 7;
             if (wheel == w0) {
+                int held = ain >= g_dz;
                 ts->step++;
-                active = ain >= g_dz;
+                /* v13 DRIVEN-TRUCK GATE (12-20): g_input is the player's keys/stick, read globally, so a parked skid
+                 * truck spun while he drove a drone or the snowmobile. The 12-20 trace (trace_1220a) shows the game's
+                 * own steering position (ctl+64) follows the input only on the truck he is driving: it heads for -1
+                 * on input +1 (and +1 on input -1) at about 3/s; on a truck he left, it stays frozen or creeps under
+                 * 0.07/s. So a press counts only once ctl+64 has moved 0.15 toward that end since the press began,
+                 * or already sits at it. Replayed on the trace: 0 of 409 held drone samples push, 237 of 268 in the
+                 * Axolotl (the misses are the first tenth of a second of each press). */
+                if (held) {
+                    float tg = in > 0 ? -1.0f : 1.0f;
+                    if (!ts->held || tg != ts->ptgt) { ts->drv = 0; ts->s0 = steer; ts->ptgt = tg; }
+                    if (fabsf(steer - tg) < 0.02f || (steer - ts->s0) * tg >= 0.15f) ts->drv = 1;
+                } else ts->drv = 0;
+                ts->held = held;
+                active = held && ts->drv;
+                /* v14 PIVOT HOLD (12-20 owner: standing turn "wanders and continues to turn after letting go").
+                 * trace_1220a: in a standing pivot the sides ran unequal (L -6.8, R +0.5 rad/s: the truck rolled back
+                 * ~2 rad/s while turning), and on release the plugin added 0 with brake 0 and throttle 0, so the wheels
+                 * coasted 0.6-1 s. A pivot = a press that starts slow (mean spin < 1.5 rad/s) with no throttle; it ends
+                 * on any throttle or when Settle runs out. See the hold below. */
+                {
+                    float thr = fabsf(*(float *)(ctl + 68));
+                    if (active && !ts->returning && !ts->pivot) ts->pivot = thr <= 0.05f && ts->spd < 1.5f;
+                    if (thr > 0.05f) ts->pivot = 0;
+                }
                 if (active) ts->settle = (int)(60 * g_settle);
                 else if (ts->settle > 0) ts->settle--;
+                if (!active && ts->settle <= 0) ts->pivot = 0;
                 ts->returning = active;                              /* reused: 1 = input held */
             }
             active = ts->returning;
@@ -204,14 +251,43 @@ float skid_adjust(char *act, char *wheel, char *rbp, float torque)
              * direction gets no more (fades out from 0.7*WMax), so it can't spin up or roll the truck (12-14 rollover). */
             if (active) {
                 float dir = target >= 0 ? 1.0f : -1.0f, lead = (wv - wmean) * dir, lim = 1.0f;
-                if (lead > g_wmax) lim = 0.0f;
-                else if (lead > 0.7f * g_wmax) lim = (g_wmax - lead) / (0.3f * g_wmax);
+                if (lead > wlim) lim = 0.0f;
+                else if (lead > 0.7f * wlim) lim = (wlim - lead) / (0.3f * wlim);
                 raw = g_K * tref / nd * (target / g_wmax) * lim;
             }
             (void)e;
             ts->uw[wi] = active ? raw : 0.0f;
             add = ts->uw[wi];
+            /* v14 hold: pure speed damping (torque against spin, nothing to overshoot, unlike the v5-v8 target loops).
+             * Turning: every wheel gets -kd * mean spin, so the shared roll dies and the truck turns about its middle.
+             * Released: each wheel gets -kd * its own spin for Settle seconds, so the pivot stops. */
+            if (ts->pivot && g_hold > 0) {
+                float kd = g_hold * tref / nd / g_wmax;
+                if (active) add -= kd * wmean;
+                else if (ts->settle > 0) add = -kd * wv;
+            }
             if (wheel == w0) { ts->diff = in; ts->target = target; ts->u = add; }
+            /* v12 BODY TWIST (owner 12-19 10:35 "Body twist"): at speed the wheel split went into tire slip (trace 3: 6 rad/s
+             * split, truck would not turn), so turning at speed now comes from a yaw impulse on the truck body itself,
+             * through the same Havok call the game uses for wheel spin ((body+0x150)->vfunc+0xC8, angular impulse,
+             * world vector, per step = torque/60). Size: Yaw * TorqueRef * steer * (K/0.225) * speed fraction (0 at a
+             * standstill, full at FullSpeed), so a standing pivot is still the wheels' job. Yaw sign: the wheel pushes
+             * u_i = side*st*... give a body yaw about +Y of -sum(u_i*d_i), so the twist is -flip*st (same as the pushes). */
+            if (wheel == w0) ts->yaw = 0;
+            if (wheel == w0 && active && g_wake && g_yaw > 0) {
+                char *body = *(char **)(wheel + 0x10);
+                float f = ts->spd / g_vfull;
+                if (f > 1.0f) f = 1.0f;
+                if (body && f > 0.01f) {
+                    __declspec(align(16)) float imp[4];
+                    float y = -g_flip * st * g_yaw * g_tq0 * (g_K / 0.225f) * f;
+                    void **vt = *(void ***)(body + 0x150);
+                    imp[0] = 0; imp[1] = y / 60.0f; imp[2] = 0; imp[3] = 0;
+                    g_wake(body);
+                    ((ANGFN)vt[0xC8 / 8])(body + 0x150, imp);
+                    ts->yaw = y;
+                }
+            }
             if ((ts->step % 6) == 0) {
                 trace_row(act, ctl, wi, side, wheel, torque, add, ts->uw[wi], in, wmean + target, active, ts->settle);
                 if (wheel == w0) ctl_row(ctl, in);
@@ -281,7 +357,7 @@ static DWORD WINAPI key_thread(LPVOID p)
         }
         if (++tick % 200 == 0 && g_on) {                   /* every ~10 s while on */
             slog("stat 10s: calls=%ld push=%ld err=%ld K=%.3f", g_calls, g_push, g_err, g_K);
-            { int q; for (q = 0; q < 16; q++) if (g_tr[q].act && g_tr[q].skid) slog("   truck %p: side diff %.2f rad/s, target %.2f, push %.0f", g_tr[q].act, g_tr[q].diff, g_tr[q].target, g_tr[q].u); }
+            { int q; for (q = 0; q < 16; q++) if (g_tr[q].act && g_tr[q].skid) slog("   truck %p: input %.2f, target %.2f, push %.0f, gear %d, speed %.1f rad/s, strength x%.2f, body twist %.0f", g_tr[q].act, g_tr[q].diff, g_tr[q].target, g_tr[q].u, g_tr[q].gear, g_tr[q].spd, g_tr[q].sf, g_tr[q].yaw); }
             g_calls = g_push = g_gov = 0;
         }
     }
@@ -317,6 +393,14 @@ static int install(void)
     g_nanmask = (unsigned long long)(base + RVA_NANMASK);
     g_return = (unsigned long long)(base + RVA_RETURN);
 
+    {   /* body-twist helper: the game's call at RVA 0xCF5F3C must be E8 rel32 followed by lea rcx,[rbx+0x150] */
+        static const unsigned char after[] = { 0x48, 0x8D, 0x8B, 0x50, 0x01, 0x00, 0x00 };
+        unsigned char *c = base + 0xCF5F3C;
+        if (c[0] == 0xE8 && memcmp(c + 5, after, sizeof after) == 0) {
+            g_wake = (BODYFN)(c + 5 + *(int *)(c + 1));
+            slog("body twist ready: wake helper at %p, Yaw=%.3f", (void *)g_wake, g_yaw);
+        } else slog("body twist OFF: game code at the helper call differs");
+    }
     stub = (unsigned char *)alloc_near(site, 64);
     if (!stub) { slog("no memory near the exe for the jump stub: hook NOT installed"); return 0; }
     stub[0] = 0xFF; stub[1] = 0x25; *(DWORD *)(stub + 2) = 0;    /* jmp qword ptr [rip+0] */
@@ -361,7 +445,7 @@ BOOL WINAPI DllMain(HINSTANCE inst, DWORD why, LPVOID r)
         if (!ver_init()) return FALSE;
         GetModuleFileNameA(inst, g_dir, sizeof g_dir);
         slash = strrchr(g_dir, '\\'); if (slash) *slash = 0;
-        g_K = ini_f("K", 0.225f); g_settle = ini_f("Settle", 1.0f); g_wmax = ini_f("WMax", 5.0f); g_cap = ini_f("Cap", 0.3f);
+        g_K = ini_f("K", 0.225f); g_settle = ini_f("Settle", 1.0f); g_tq0 = ini_f("TorqueRef", 125000.0f); g_sstand = ini_f("StandPush", 0.5f); g_sfast = ini_f("FastPush", 1.6f); g_vfull = ini_f("FullSpeed", 10.0f); if (g_vfull < 0.5f) g_vfull = 0.5f; g_lstand = ini_f("StandLimit", 2.5f); g_yaw = ini_f("Yaw", 0.1f); g_hold = ini_f("Hold", 0.2f); g_wmax = ini_f("WMax", 5.0f); g_cap = ini_f("Cap", 0.3f);
         g_dz = ini_f("DeadZone", 0.15f); g_on = ini_f("StartOn", 1.0f) != 0.0f; g_any = ini_f("AnyTruck", 0.0f) != 0.0f; g_flip = ini_f("Flip", 1.0f) < 0 ? -1.0f : 1.0f; g_tracing = ini_f("Trace", 0.0f) != 0.0f;
         if (g_wmax < 0.5f) g_wmax = 0.5f;
         if (install()) CloseHandle(CreateThread(NULL, 0, key_thread, NULL, 0, NULL));

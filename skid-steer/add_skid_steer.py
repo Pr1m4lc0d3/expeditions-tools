@@ -24,7 +24,7 @@ WHAT IT DOES TO A TRUCK
 WHAT THE PLUGIN DOES
   version.dll + SherpSkid.ini go next to Expeditions.exe (Sources\\Bin). The game loads it at start. While you drive
   a truck whose wheels cannot steer, steering pushes the wheels on one side forward and the other side back, so the
-  truck turns on the spot. Let go and the push stops. It checks the game's code before it changes anything and does
+  truck turns on the spot. Let go and it stops. It checks the game's code before it changes anything and does
   nothing on a game build it does not know. Keys while driving: F9 on/off, F10 stronger, F11 weaker, F8 flip
   direction. Settings: SherpSkid.ini. Without the plugin, a Skid Steer truck drives straight and cannot turn.
 
