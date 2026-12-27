@@ -3,3 +3,5 @@ Pillow
 scipy
 defusedxml
 opencv-python    # make_sign.py only
+soundfile        # level_songs.py only
+pyloudnorm       # level_songs.py only

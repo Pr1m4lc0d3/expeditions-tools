@@ -113,6 +113,15 @@ Guide: [Vegetation](https://pr1m4lc0d3.github.io/expeditions-map-guide/30-dressi
 | `stock_models.py`, `fetch_blendkit.py` | Fill the asset library with free CC0 models from BlendKit |
 | `camo_from_source.py` | Turns a camouflage photo into a truck skin |
 
+## Music
+
+| Tool | What it does |
+|---|---|
+| `level_songs.py <songs>` | Gets finished songs ready for a map: even loudness, no clipping, a fade to silence at the end, 16-bit stereo WAV. Your source files are not changed |
+
+Guide: [Music and sound](https://pr1m4lc0d3.github.io/expeditions-map-guide/30-dressing/sound.html),
+[Ambient sound](https://pr1m4lc0d3.github.io/expeditions-map-guide/30-dressing/ambient-sound.html).
+
 ## Pak repair
 
 | Tool | What it does |
